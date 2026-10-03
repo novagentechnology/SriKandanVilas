@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+  <title>Culinary Heritage & Ritual | Kandan Heritage Villas</title>
+  <meta name="description" content="Discover the ancestral culinary lineage, stone-ground ingredients, and serving ritual of our signature dishes." />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="images/logo.png" />
+  <meta name="theme-color" content="#0A1612" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            forest: {
+              950: '#060E0C',
+              900: '#0A1612',
+              800: '#10211B',
+              700: '#162E25',
+            },
+            leaf: {
+              DEFAULT: '#3B7032',
+              light: '#4E8A42',
+            },
+            gold: {
+              300: '#E6C875',
+              400: '#D4AF37',
+              500: '#C59D42',
+            }
+          },
+          fontFamily: {
+            serif: ['Cormorant Garamond', 'Georgia', 'serif'],
+            display: ['Playfair Display', 'Georgia', 'serif'],
+            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="bg-[#0A1612] text-[#FAF7F0] selection:bg-[#D4AF37] selection:text-[#0A1612] min-h-screen flex flex-col justify-between">
+
+  <!-- Header / Navigation -->
+  <header class="py-6 px-6 md:px-12 border-b border-neutral-900 bg-[#0A1612]/90 sticky top-0 z-40 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3.5">
+        <div class="w-9 h-9 rounded-full border border-[#D4AF37]/50 p-1 flex items-center justify-center bg-[#10211B] shadow-lg">
+          <span class="font-serif-luxury text-lg font-bold text-[#E6C875]">KV</span>
+        </div>
+        <div>
+          <span class="font-serif-luxury text-lg md:text-xl font-bold text-white tracking-wider">KANDAN VILLAS</span>
+          <span class="block text-[8px] uppercase tracking-[0.25em] text-[#D4AF37] font-semibold">Gastronomic Heritage</span>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-4">
+        <!-- Language Selector -->
+        <div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#10211B] border border-neutral-800 text-xs">
+          <button type="button" data-lang="en" class="lang-btn px-2 py-0.5 rounded text-brass-400 font-semibold border-b border-brass-400">EN</button>
+          <span class="text-neutral-600">|</span>
+          <button type="button" data-lang="ta" class="lang-btn px-2 py-0.5 rounded text-neutral-400 hover:text-white">தமிழ்</button>
+          <span class="text-neutral-600">|</span>
+          <button type="button" data-lang="si" class="lang-btn px-2 py-0.5 rounded text-neutral-400 hover:text-white">සිංහල</button>
+        </div>
+
+        <a href="index.html#culinary-menu" class="text-xs uppercase tracking-widest text-[#E6C875] hover:text-white transition-colors flex items-center gap-1.5 font-medium">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+          <span class="hidden sm:inline">Return to Menu</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Dynamic Detail Container -->
+  <main class="flex-1 py-12 md:py-20 px-6 md:px-12">
+    <div class="max-w-6xl mx-auto space-y-16">
+      
+      <!-- Top Breadcrumb -->
+      <nav class="flex items-center gap-2 text-xs text-neutral-400 uppercase tracking-widest">
+        <a href="index.html" class="hover:text-[#E6C875]">Home</a>
+        <span>/</span>
+        <a href="index.html#culinary-menu" class="hover:text-[#E6C875]">Culinary Menu</a>
+        <span>/</span>
+        <span id="detail-breadcrumb" class="text-[#E6C875]">Dish Detail</span>
+      </nav>
+
+      <!-- Main Dish Showcase Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        
+        <!-- Left Hero Dish Image -->
+        <div class="lg:col-span-6 relative">
+          <div class="relative overflow-hidden rounded-3xl border border-[#D4AF37]/30 shadow-2xl bg-[#10211B] p-2">
+            <img 
+              id="detail-image" 
+              src="images/story_dosa.jpg" 
+              alt="Dish Image" 
+              class="w-full h-[400px] md:h-[500px] object-cover rounded-2xl"
+            />
+            <div class="absolute top-6 left-6 flex gap-2">
+              <span id="detail-category" class="px-3.5 py-1.5 rounded-full bg-black/80 backdrop-blur-md border border-[#D4AF37]/40 text-[#E6C875] text-xs font-semibold uppercase tracking-wider">
+                Category
+              </span>
+              <span id="detail-diet" class="px-3.5 py-1.5 rounded-full bg-[#3B7032]/90 backdrop-blur-md text-emerald-100 text-xs font-medium">
+                Pure Veg
+              </span>
+            </div>
+            <div class="absolute bottom-6 right-6">
+              <span id="detail-price" class="font-serif-luxury text-3xl font-bold text-[#E6C875] bg-black/85 backdrop-blur-md px-4 py-2 rounded-xl border border-[#D4AF37]/40">
+                LKR 450
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Dish Heritage & Trilingual Details -->
+        <div class="lg:col-span-6 space-y-8">
+          
+          <div class="space-y-2 border-b border-neutral-800 pb-6">
+            <h1 id="detail-title-en" class="font-serif-luxury text-4xl sm:text-5xl text-white font-normal leading-tight">
+              Royal Ghee Roast Dosai
+            </h1>
+            <div class="flex flex-wrap gap-4 pt-1 text-sm text-[#E6C875]">
+              <span id="detail-title-ta" class="font-tamil font-medium">நெய் ரோஸ்ட் தோசை</span>
+              <span class="text-neutral-600">•</span>
+              <span id="detail-title-si" class="font-sinhala font-medium">ගිතෙල් රෝස්ට් තෝසේ</span>
+            </div>
+          </div>
+
+          <div class="space-y-4">
+            <div class="p-5 rounded-2xl bg-[#10211B] border border-neutral-800 space-y-3">
+              <span class="text-[11px] uppercase tracking-widest text-[#D4AF37] font-semibold block">
+                Culinary Description
+              </span>
+              <p id="detail-desc" class="text-[#FAF7F0]/90 text-base leading-relaxed font-light">
+                Crispy golden crepe roasted with pure cultured ghee, served with three stone-ground chutneys and Jaffna sambar.
+              </p>
+            </div>
+          </div>
+
+          <!-- Stone-Ground Ingredients -->
+          <div class="space-y-3">
+            <span class="text-xs uppercase tracking-widest text-[#E6C875] font-semibold block">
+              Hand-Selected Ingredients
+            </span>
+            <div id="detail-ingredients" class="flex flex-wrap gap-2"></div>
+          </div>
+
+          <!-- Cultural Significance -->
+          <div class="p-6 rounded-2xl bg-gradient-to-r from-[#162E25] to-[#10211B] border border-[#3B7032]/40 space-y-2">
+            <div class="flex items-center gap-2 text-xs uppercase tracking-widest text-[#E6C875] font-semibold">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+              <span>Cultural Significance</span>
+            </div>
+            <p id="detail-heritage" class="text-xs md:text-sm text-neutral-300 font-light leading-relaxed">
+              Handcrafted using a 50-year-old sourdough fermentation lineage passed down across generations.
+            </p>
+          </div>
+
+          <!-- Serving Ritual -->
+          <div class="p-6 rounded-2xl bg-[#10211B] border border-neutral-800 space-y-2">
+            <div class="flex items-center gap-2 text-xs uppercase tracking-widest text-[#D4AF37] font-semibold">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
+              <span>Traditional Serving Ritual</span>
+            </div>
+            <p id="detail-ritual" class="text-xs md:text-sm text-neutral-300 font-light leading-relaxed">
+              Served steaming hot directly on a washed green banana leaf with side cups of fresh coconut and tomato chutney.
+            </p>
+          </div>
+
+          <!-- Reserve Action -->
+          <div class="pt-4">
+            <a 
+              id="detail-whatsapp-btn" 
+              href="https://wa.me/94775124170" 
+              target="_blank" 
+              class="w-full py-4 rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#E6C875] text-[#0A1612] font-bold text-xs uppercase tracking-widest shadow-xl flex items-center justify-center gap-2 hover:scale-[1.02] transition-transform">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/></svg>
+              <span>Reserve Table for this Dish</span>
+            </a>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- More from our kitchen -->
+      <div class="pt-16 border-t border-neutral-900 space-y-8">
+        <div class="flex items-center justify-between">
+          <h2 class="font-serif-luxury text-3xl text-white">More From Our Ancestral Kitchen</h2>
+          <a href="index.html#culinary-menu" class="text-xs uppercase tracking-widest text-[#E6C875] hover:underline">
+            View All Dishes
+          </a>
+        </div>
+        <div id="related-dishes-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="bg-[#0A1612] border-t border-neutral-900 py-8 px-6 text-center text-xs text-neutral-500">
+    © 2026 Kandan Heritage Villas & Sanctuary. All rights reserved.
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      loadDishDetail();
+    });
+
+    function loadDishDetail() {
+      if (!window.KandanApp) return;
+      const { MENU_ITEMS, RESTAURANT_INFO, getLanguage } = window.KandanApp;
+      
+      const urlParams = new URLSearchParams(window.location.search);
+      let itemId = urlParams.get('item');
+      
+      let item = MENU_ITEMS.find(i => i.id === itemId);
+      if (!item) item = MENU_ITEMS[0];
+
+      const lang = getLanguage ? getLanguage() : 'en';
+
+      document.title = `${item.name} | Kandan Heritage Gastronomy`;
+      const breadcrumb = document.getElementById('detail-breadcrumb');
+      if (breadcrumb) breadcrumb.textContent = item.name;
+      
+      const img = document.getElementById('detail-image');
+      if (img) {
+        img.src = item.image;
+        img.alt = item.name;
+      }
+      
+      const cat = document.getElementById('detail-category');
+      if (cat) cat.textContent = item.categoryLabel[lang] || item.categoryLabel.en;
+      
+      const diet = document.getElementById('detail-diet');
+      if (diet) diet.textContent = item.isVeg ? 'Pure Veg' : 'Non-Veg';
+      
+      const price = document.getElementById('detail-price');
+      if (price) price.textContent = item.priceFormatted;
+
+      const titleEn = document.getElementById('detail-title-en');
+      if (titleEn) titleEn.textContent = item.name;
+      
+      const titleTa = document.getElementById('detail-title-ta');
+      if (titleTa) titleTa.textContent = item.tamilName;
+      
+      const titleSi = document.getElementById('detail-title-si');
+      if (titleSi) titleSi.textContent = item.sinhalaName;
+
+      const desc = document.getElementById('detail-desc');
+      if (desc) desc.textContent = item.description[lang] || item.description.en;
+      
+      const heritage = document.getElementById('detail-heritage');
+      if (heritage) heritage.textContent = item.heritageStory || 'Handcrafted using sacred culinary traditions passed down through generations.';
+      
+      const ritual = document.getElementById('detail-ritual');
+      if (ritual) ritual.textContent = item.servingRitual || 'Served steaming hot on a fresh washed banana leaf.';
+
+      const ingContainer = document.getElementById('detail-ingredients');
+      if (ingContainer && item.ingredients) {
+        ingContainer.innerHTML = item.ingredients.map(ing => `
+          <span class="px-3 py-1.5 rounded-xl bg-[#10211B] border border-neutral-800 text-xs text-neutral-300">
+            ${ing}
+          </span>
+        `).join('');
+      }
+
+      const waBtn = document.getElementById('detail-whatsapp-btn');
+      if (waBtn) {
+        const waMsg = `Hello Kandan Villas Concierge, I would like to reserve a table to experience the *${item.name}* (${item.priceFormatted}).`;
+        waBtn.href = `https://wa.me/${RESTAURANT_INFO.whatsapp}?text=${encodeURIComponent(waMsg)}`;
+      }
+
+      const related = MENU_ITEMS.filter(i => i.id !== item.id).slice(0, 3);
+      const relatedGrid = document.getElementById('related-dishes-grid');
+      if (relatedGrid) {
+        relatedGrid.innerHTML = related.map(rel => `
+          <a href="menu.html?item=${rel.id}" class="group bg-[#10211B] border border-neutral-800 rounded-2xl overflow-hidden hover:border-[#D4AF37]/50 transition-all p-4 flex gap-4 items-center">
+            <img src="${rel.image}" alt="${rel.name}" class="w-20 h-20 rounded-xl object-cover group-hover:scale-105 transition-transform" />
+            <div>
+              <span class="text-[10px] uppercase text-[#D4AF37] font-medium tracking-wider">${rel.categoryLabel[lang] || rel.categoryLabel.en}</span>
+              <h4 class="font-serif-luxury text-lg text-white group-hover:text-[#E6C875] transition-colors leading-snug">${rel.name}</h4>
+              <span class="text-xs text-[#E6C875] font-mono mt-1 block">${rel.priceFormatted}</span>
+            </div>
+          </a>
+        `).join('');
+      }
+    }
+
+    window.addEventListener('kandan:languageChanged', () => {
+      loadDishDetail();
+    });
+  </script>
+</body>
+</html>
