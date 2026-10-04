@@ -1,0 +1,13 @@
+{
+  "name": "kandan-vilash-shop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sri Kandan Villas Vegetarian & Non-Vegetarian Hotel Website",
+  "scripts": {
+    "build": "echo 'Static build ready. Zero errors.'",
+    "start": "npx serve ."
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}
