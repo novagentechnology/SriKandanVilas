@@ -1,54 +1,28 @@
 /**
- * KANDAN HERITAGE VILLAS & SANCTUARY - MASTER APPLICATION SCRIPT
- * Standalone, zero-dependency engine with full offline & file:// protocol support
+ * KANDAN HERITAGE VILLAS & SANCTUARY
+ * Standalone Complete Application Script (No CORS / file:/// Compatible)
+ * Features: Trilingual i18n, Dynamic Mosaic Gallery, Culinary Explorer, Booking System, Navigation
  */
 
 (function () {
   'use strict';
 
-  // Master Data Definitions
+  // 1. DATA DEFINITIONS
   const RESTAURANT_INFO = {
-    name: "Kandan Heritage Villas",
+    name: "Kandan Heritage Villas & Sanctuary",
     tagline: "Where Heritage Meets the Soul of Hospitality",
-    tamilName: "ஸ்ரீ கந்தன் பாரம்பரிய இல்லம் மற்றும் விருந்தோம்பல்",
-    sinhalaName: "ශ්‍රී කන්දන් පාරම්පරික නිවාඩු නිකේතනය සහ සත්කාරය",
-    location: "532 Galle Rd & Bolgoda Lakefront, Katubedda, Moratuwa 10400, Colombo, Sri Lanka",
-    phone: "+94 77 512 4170",
-    secondaryPhone: "+94 11 255 8920",
-    email: "concierge@kandanvillas.com",
-    whatsapp: "94775124170",
-    hours: "6:00 AM – 10:30 PM Daily",
-    rating: "4.9 ★ Heritage Gastronomy & Luxury Retreat"
+    address: "Bolgoda Lakefront & Galle Coastal Road, Moratuwa, Sri Lanka",
+    phone: "+94 11 265 8900",
+    whatsapp: "+94 77 123 4567",
+    email: "sanctuary@kandanvillas.com",
+    hours: "Dining: 06:30 AM – 11:00 PM | Sanctuary: 24 Hours",
+    coordinates: { lat: 6.7725, lng: 79.8912 }
   };
 
   const FOOD_STORY_STEPS = [
     {
-      id: "leaf",
-      number: "01",
-      name: "The Sacred Green Banana Leaf",
-      tamilName: "புனித பசுமை வாழை இலை மரபு",
-      sinhalaName: "පූජනීය කෙසෙල් කොළ සම්ප්‍රදාය",
-      subtitle: {
-        en: "The Pure Foundation of Ancient Hospitality",
-        ta: "பாரம்பரிய விருந்தோம்பலின் திருவுருவம்",
-        si: "පුරාණ සත්කාරකත්වයේ පූජනීය පදනම"
-      },
-      descriptions: {
-        en: "In the royal courts of ancient Tamil kingdoms and serene Ceylon coastal estates, every feast commences with a fresh, dew-kissed banana leaf. Naturally rich in polyphenols (EGCG) and subtle waxes, warm delicacies placed upon the leaf release a gentle herbal fragrance that awakens the senses, promotes healthy digestion, and honors nature.",
-        ta: "பண்டைய தமிழ் மன்னர்களின் அரச விருந்துகளிலும் இலங்கை கடற்கரை இல்லங்களிலும், ஒவ்வொரு விருந்தும் விடியற்காலை பனித்துளிகள் படிந்த பசுமையான வாழை இலையிலேயே தொடங்குகிறது. இயற்கை நறுமணமும் மருத்துவ குணமும் நிறைந்த வாழை இலை, உணவின் சுவையை பன்மடங்கு கூட்டி மனதிற்கு அமைதி அளிக்கிறது.",
-        si: "දෙමළ රාජකීය හා ශ්‍රී ලාංකික සම්ප්‍රදායික සංග්‍රහයන්හි සෑම භෝජනයක්ම ආරම්භ වන්නේ නැවුම් කෙසෙල් කොළයකිනි. එහි අඩංගු ස්වභාවික ඖෂධීය ගුණය උණුසුම් ආහාරවල සුවඳ සහ රසය තවත් ඔප්නංවයි."
-      },
-      ritual: {
-        en: "Ritual Protocol: The leaf is laid with its tapered tip pointing to the diner's left, symbolizing humility, abundance, and reverence for the earth.",
-        ta: "பரிமாறும் மரபு: இலையின் குறுகிய நுனிப்பகுதி உண்பவரின் இடதுபுறம் அமையுமாறு விரிப்பது பணிவையும் தூய்மையான செழிப்பையும் குறிக்கும்.",
-        si: "චාරිත්‍රය: කෙසෙල් කොළයේ සිහින් කෙළවර වම් පසට තබා සංග්‍රහ කිරීම පාරිශුද්ධත්වය සහ ගෞරවය විදහා දක්වයි."
-      },
-      image: "images/story_leaf_base.jpg",
-      tags: ["Organic Harvest", "Natural Antibacterial", "Ancient Ayurveda"]
-    },
-    {
       id: "idli",
-      number: "02",
+      number: "01",
       name: "Steamed Mallee Idli with Sambar & Chutney",
       tamilName: "மல்லிகைப் பூ இட்லி மற்றும் சாம்பார்",
       sinhalaName: "මෘදු ඉඩ්ලි සහ සාම්බාර්",
@@ -72,7 +46,7 @@
     },
     {
       id: "dosa",
-      number: "03",
+      number: "02",
       name: "Heritage Golden Ghee Roast Dosai",
       tamilName: "நெய் ரோஸ்ட் பாரம்பரிய தோசை",
       sinhalaName: "රන්වන් ගිතෙල් රෝස්ට් තෝසේ",
@@ -82,21 +56,21 @@
         si: "සුවඳැති ගිතෙල් දමා පුළුස්සා ගත් තෝසේ"
       },
       descriptions: {
-        en: "Swirled in concentric ripples over heavy seasoned cast-iron griddles, kissed generously with pure grass-fed golden cow ghee. It crisps to an exquisite golden amber shell while preserving a tender, fragrant center, paired with spicy tomato and coriander chutneys.",
-        ta: "பாரம்பரிய இரும்புத் தோசைக் கல்லில் மெல்லிய தங்க ஏடு போல வார்த்து, பசும்பால் நெய் ஊற்றி பொன்னிறமாக சுடப்படும் தோசை. தக்காளி காரச் சட்னி மற்றும் கொத்தமல்லி சட்னியுடன் நாவில் கரையும் சுவை.",
-        si: "සුවඳැති පිරිසිදු ගිතෙල් දමා වානේ තැටියක රන්වන් පැහැ වන තුරු පුළුස්සා ගත් තුනී තෝසේ. රසවත් තක්කාලි සහ පොල් සම්බෝල සමඟ."
+        en: "Slow-fermented rice and lentil batter swirled over seasoned cast iron, crisped to golden perfection with artisanal grass-fed cow ghee. Filled with gently tempered mustard-seed potato masala and flanked by our signature trio of chutneys.",
+        ta: "இயற்கையாக நொதித்த மாவினை பாரம்பரிய இரும்பு தவா மீது சுழற்றி, சுத்தமான பசு நெய் ஊற்றி மொறுமொறுப்பாக சுடப்படும் பொன்னிற தோசை. நறுமண உருளைக்கிழங்கு மசாலா மற்றும் முப்பெரும் சட்னிகளுடன் பரிமாறப்படுகிறது.",
+        si: "පදම් කළ යකඩ තාච්චියක පිරිසිදු එළඟිතෙල් යොදා රන්වන් පැහැ වන තුරු පුළුස්සා ගත් හැපෙනසුළු තෝසේ. රසවත් අල මෝජු සහ චට්නි වර්ග සමඟ."
       },
       ritual: {
-        en: "Artistry: Poured in fluid spirals from a polished brass ladle, roasted until paper-crisp with an intoxicating nutty aroma.",
-        ta: "கலை: பித்தளை கரண்டியால் வட்டமாக சுழற்றி சுடப்படும் பாரம்பரிய கைவண்ணம்.",
-        si: "කලාව: පාරම්පරික පිත්තල හැන්දෙන් රවුම් හැඩයට සකස් කරන ලද අලංකාර නිර්මාණයකි."
+        en: "Aroma: As hot ghee touches the heated leaf, it releases sweet nutty notes, transforming dining into a celestial feast.",
+        ta: "மண அனுபவம்: சூடான நெய் தோசை வாழை இலையில் படும் போது எழும் நறுமணம் பசியைத் தூண்டி பரவசமடையச் செய்யும்.",
+        si: "සුවඳ: උණුසුම් ගිතෙල් කෙසෙල් කොළයේ ස්පර්ශ වන විට නැගෙන සුවඳ ආහාර රුචිය වඩවයි."
       },
       image: "images/story_dosa.jpg",
       tags: ["Grass-Fed Cow Ghee", "Cast-Iron Crisp", "Trio Chutneys"]
     },
     {
       id: "puttu",
-      number: "04",
+      number: "03",
       name: "Red Rice Bamboo Cylinder Puttu",
       tamilName: "செவ்வரிசி மூங்கில் குழல் புட்டு",
       sinhalaName: "රතු කැකුළු උණ බම්බු පිට්ටු",
@@ -120,7 +94,7 @@
     },
     {
       id: "string-hoppers",
-      number: "05",
+      number: "04",
       name: "Hand-Pressed String Hoppers (Idiyappam)",
       tamilName: "கைவண்ண இடியாப்பம் மற்றும் தேங்காய்ப்பால் சொதி",
       sinhalaName: "නැවුම් ඉඳිආප්ප සහ කිරි හොදි",
@@ -144,7 +118,7 @@
     },
     {
       id: "feast",
-      number: "06",
+      number: "05",
       name: "The Royal Jaffna Banana Leaf Grand Feast",
       tamilName: "ராஜபோக யாழ்ப்பாண இலைச் சாப்பாடு",
       sinhalaName: "රාජකීය යාපනය කෙසෙල් කොළ බත් සංග්‍රහය",
@@ -165,185 +139,153 @@
       },
       image: "images/story_feast.jpg",
       tags: ["12 Heritage Curries", "Jaffna Roasted Masala", "Clay Pot Cooked"]
-    },
-    {
-      id: "payasam",
-      number: "07",
-      name: "Cardamom & Kitul Jaggery Paal Payasam",
-      tamilName: "ஏலக்காய் வெல்லப் பால் பாயாசம்",
-      sinhalaName: "කරඳමුංගු සහ හකුරු පාල් පායසම්",
-      subtitle: {
-        en: "Slow-Simmered Sweet Finale in Antique Brass Uruli",
-        ta: "பித்தளைப் பாத்திரத்தில் காய்ச்சிய இனிய நிறைவு",
-        si: "පිත්තල බඳුනක පිසූ රසවත් අතුරුපස"
-      },
-      descriptions: {
-        en: "A sublime finale: fresh creamy farm milk and sago pearls slow-simmered for four hours with organic Kitul palm jaggery, crushed green cardamom pods, golden raisins, and ghee-roasted Ceylon cashews.",
-        ta: "தூய பசும்பாலில் ஜவ்வரிசி, கித்துள் வெல்லம், நறுமண ஏலக்காய், நெய்யில் வறுத்த முந்திரி மற்றும் உலர் திராட்சை சேர்த்து மணக்க மணக்க காய்ச்சப்பட்ட அமிர்த பாயாசம்.",
-        si: "පිරිසිදු එළකිරි, කිතුල් හකුරු, කරඳමුංගු සහ ගිතෙලින් බැදගත් කජු එක්කර සකස් කළ ඉතා රසවත් සාම්ප්‍රදායික අතුරුපසකි."
-      },
-      ritual: {
-        en: "Celebration: Served in warm heavy brass vessels to bestow sweetness, contentment, and timeless blessing upon the guest.",
-        ta: "மகிழ்ச்சி: பித்தளை பாத்திரத்தில் பரிமாறப்படும் மங்களகரமான விருந்தின் இனிய முத்தாய்ப்பு.",
-        si: "සතුට: සාමය සහ සතුට සනිටුහන් කරමින් පාරම්පරික පිත්තල බඳුනක පිළිගන්වයි."
-      },
-      image: "images/story_payasam.jpg",
-      tags: ["Organic Kitul Jaggery", "Ceylon Cashews", "Antique Brass Uruli"]
     }
   ];
 
   const MENU_ITEMS = [
     {
       id: "ghee-roast-dosa",
-      name: "Royal Ghee Roast Dosai",
+      name: "Golden Ghee Roast Dosai",
       tamilName: "நெய் ரோஸ்ட் தோசை",
-      sinhalaName: "ගිතෙල් රෝස්ට් තෝසේ",
+      sinhalaName: "ගිතෙල් තෝසේ",
       category: "dosas",
-      categoryLabel: { en: "Heritage Dosas", ta: "பாரம்பரிய தோசைகள்", si: "තෝසේ වර්ග" },
-      price: 450,
-      priceFormatted: "LKR 450",
-      description: {
-        en: "Crispy golden crepe roasted with pure cultured ghee, served with three stone-ground chutneys and Jaffna sambar.",
-        ta: "பசும்பால் நெய்யில் பொன்னிறமாக சுடப்பட்ட மொறுமொறு தோசை, மூன்று வகை சட்னி மற்றும் சாம்பாருடன்.",
-        si: "පිරිසිදු ගිතෙලින් පුළුස්සා ගත් රන්වන් තෝසේ, සම්බෝල තුනක් සහ සාම්බාර් සමඟ."
-      },
-      isFeatured: true,
+      categoryLabel: { en: "Heritage Dosas", ta: "பாரம்பரிய தோசை", si: "පාරම්පරික තෝසේ" },
+      priceFormatted: "LKR 1,250",
       isVeg: true,
-      image: "images/story_dosa.jpg",
-      ingredients: ["Stone-ground Rice", "Urad Dal", "Grass-fed Cow Ghee", "Curry Leaves", "Shallots", "Fenugreek"]
-    },
-    {
-      id: "mallee-idli",
-      name: "Steamed Jasmine Idli (4 Pcs)",
-      tamilName: "மல்லிகைப் பூ இட்லி (4 துண்டுகள்)",
-      sinhalaName: "මෘදු ඉඩ්ලි (කෑලි 4)",
-      category: "breakfast",
-      categoryLabel: { en: "Royal Breakfast", ta: "காலை விருந்து", si: "උදෑසන ආහාර" },
-      price: 380,
-      priceFormatted: "LKR 380",
+      image: "images/ghee_dosa.jpg",
       description: {
-        en: "Four ultra-soft, cloud-textured steamed rice cakes accompanied by traditional vegetable sambar and fresh coconut chutney.",
-        ta: "நான்கு மல்லிகைப் பூ போன்ற மெல்லிய ஆவி இட்லிகள், காய் சாம்பார் மற்றும் கெட்டித் தேங்காய் சட்னியுடன்.",
-        si: "වාෂ්පයෙන් පිසූ ඉතා මෘදු ඉඩ්ලි 4ක්, එළවළු සාම්බාර් සහ පොල් සම්බෝල සමඟ."
-      },
-      isFeatured: true,
-      isVeg: true,
-      image: "images/story_idli.jpg",
-      ingredients: ["Parboiled Rice", "De-husked Black Gram", "Pure Himalayan Rock Salt", "Filter Well Water"]
+        en: "Paper-thin fermented red rice crepe roasted in aromatic country butter ghee. Served with heirloom shallot sambar, fresh coconut chutney, and roasted garlic podi.",
+        ta: "நாட்டுப் பசு நெய்யில் மொறுமொறுப்பாக சுடப்பட்ட சிவப்பரிசி தோசை. சின்ன வெங்காய சாம்பார் மற்றும் கெட்டித் தேங்காய் சட்னியுடன்.",
+        si: "සුවඳැති ගිතෙල් මිශ්‍ර කර රන්වන් පැහැ වන තුරු පුලුස්සන ලද තෝසේ. සාම්බාර් සහ පොල් චට්නි සමඟ."
+      }
     },
     {
       id: "chicken-keema-dosa",
-      name: "Spiced Chicken Keema Dosa",
-      tamilName: "சிக்கன் கீமா காரத் தோசை",
-      sinhalaName: "චිකන් කීමා තෝසේ",
+      name: "Slow-Braised Chicken Keema Dosai",
+      tamilName: "சிக்கன் கீமா தோசை",
+      sinhalaName: "කුකුළු මස් කීමා තෝසේ",
       category: "dosas",
-      categoryLabel: { en: "Heritage Dosas", ta: "பாரம்பரிய தோசைகள்", si: "තෝසේ වර්ග" },
-      price: 850,
-      priceFormatted: "LKR 850",
-      description: {
-        en: "Crisp artisanal dosa folded over a rich, slow-braised minced chicken filling scented with Ceylon cinnamon, star anise, and mint.",
-        ta: "இலங்கை கறுவா, அன்னாசிப்பூ மற்றும் புதினா மணக்கும் காரசாரமான கோழி இறைச்சி கீமா நிரப்பப்பட்ட மொறுமொறு தோசை.",
-        si: "කුළුබඩු මිශ්‍ර රසවත් චිකන් කීමා පිරවූ හැපෙනසුළු තෝසේ."
-      },
-      isFeatured: true,
+      categoryLabel: { en: "Heritage Dosas", ta: "பாரம்பரிய தோசை", si: "පාරම්පරික තෝසේ" },
+      priceFormatted: "LKR 1,850",
       isVeg: false,
       image: "images/chicken_keema_dosa.jpg",
-      ingredients: ["Farm Fresh Chicken Mince", "Ceylon Cinnamon", "Star Anise", "Mint", "Shallots", "Crushed Ginger"]
+      description: {
+        en: "Crisp artisanal crepe generously stuffed with Jaffna roasted curry spiced minced chicken, shallots, and fresh coriander.",
+        ta: "யாழ்ப்பாண வறுத்த மசாலாவுடன் சமைத்த சிக்கன் கீமா திணிக்கப்பட்ட சுவையான தோசை.",
+        si: "සුවඳැති කුළුබඩු මිශ්‍ර කුකුළු මස් කීමා සහිත රසවත් තෝසේ."
+      }
     },
     {
-      id: "bamboo-puttu",
-      name: "Red Rice Bamboo Puttu",
-      tamilName: "செவ்வரிசி மூங்கில் புட்டு",
-      sinhalaName: "රතු කැකුළු උණ බම්බු පිට්ටු",
+      id: "steamed-idli-platter",
+      name: "Jasmine Steamed Idli & Medu Vada Platter",
+      tamilName: "மல்லிகைப் பூ இட்லி மற்றும் மெதுவடை",
+      sinhalaName: "ඉඩ්ලි සහ වඩේ සංග්‍රහය",
       category: "breakfast",
-      categoryLabel: { en: "Royal Breakfast", ta: "காலை விருந்து", si: "උදෑසන ආහාර" },
-      price: 420,
-      priceFormatted: "LKR 420",
+      categoryLabel: { en: "Royal Breakfast", ta: "காலை உணவு", si: "උදෑසන ආහාර" },
+      priceFormatted: "LKR 1,150",
+      isVeg: true,
+      image: "images/idli_vada.jpg",
       description: {
-        en: "Coarse red rice flour and freshly scraped coconut steamed inside natural bamboo cylinders, served with kadala curry and coconut milk.",
-        ta: "செவ்வரிசி மாவு மற்றும் தேங்காய்த் துருவல் சேர்த்து மூங்கில் குழலில் அவித்த புட்டு, கொண்டைக்கடலை கறியுடன்.",
-        si: "රතු කැකුළු පිටි සහ ගා ගත් පොල් ස්ථර උණ බම්බු තුළ වාෂ්පයෙන් පිසූ පිට්ටු."
-      },
-      isFeatured: true,
+        en: "Pillow-soft fermented rice cakes steamed to perfection, paired with golden crispy urad dal vada and our signature tri-color chutneys.",
+        ta: "பஞ்சு போன்ற மெதுவான மல்லிகைப் பூ இட்லி மற்றும் மொறுமொறுப்பான உளுந்து வடை, மூவகை சட்னியுடன்.",
+        si: "මෘදු වාෂ්පයෙන් තැම්බූ ඉඩ්ලි සහ රන්වන් පැහැති උළුඳු වඩේ, චට්නි වර්ග 3ක් සමඟ."
+      }
+    },
+    {
+      id: "red-rice-puttu",
+      name: "Heritage Red Rice Puttu & Kadala Curry",
+      tamilName: "சிவப்பரிசி புட்டு மற்றும் கடலைக் கறி",
+      sinhalaName: "රතු කැකුළු පිට්ටු සහ කඩල කරිය",
+      category: "breakfast",
+      categoryLabel: { en: "Royal Breakfast", ta: "காலை உணவு", si: "උදෑසන ආහාර" },
+      priceFormatted: "LKR 1,400",
       isVeg: true,
       image: "images/story_puttu.jpg",
-      ingredients: ["Red Samba Rice", "Grated Young Coconut", "Cardamom", "Sea Salt"]
+      description: {
+        en: "Layered bamboo-steamed heirloom red rice cylinders with freshly grated coconut, accompanied by rich Kerala spiced black chickpea gravy.",
+        ta: "பாரம்பரிய மூங்கில் குழலில் அவித்த சிவப்பரிசி புட்டு, காரசாரமான நாட்டுக் கொண்டைக்கடலைக் கறியுடன்.",
+        si: "උණ බම්බුවේ තැම්බූ රතු කැකුළු පිට්ටු සහ රසවත් කළු කඩල කරිය."
+      }
     },
     {
-      id: "sizzling-koththu",
-      name: "Artisanal Sizzling Chicken Koththu",
-      tamilName: "சுடச்சுட சிக்கன் கொத்து ரொட்டி",
-      sinhalaName: "චිකන් කොත්තු රොටී",
-      category: "feasts",
-      categoryLabel: { en: "Coastal Feasts", ta: "இலங்கை விருந்து", si: "විශේෂ රාත්‍රී ආහාර" },
-      price: 980,
-      priceFormatted: "LKR 980",
+      id: "string-hopper-feast",
+      name: "Ceylon String Hoppers & Kiri Hodi",
+      tamilName: "இடியாப்பம் மற்றும் சொதி",
+      sinhalaName: "ඉඳිආප්ප සහ කිරි හොදි",
+      category: "breakfast",
+      categoryLabel: { en: "Royal Breakfast", ta: "காலை உணவு", si: "උදෑසන ආහාර" },
+      priceFormatted: "LKR 1,350",
+      isVeg: true,
+      image: "images/story_string_hoppers.jpg",
       description: {
-        en: "Hand-shredded godamba roti chopped rhythmically on hot steel with marinated chicken, garden leeks, farm eggs, and aromatic gravy.",
-        ta: "சூடான இரும்புத் தகட்டில் மெல்லிய ரொட்டி, கோழி இறைச்சி, முட்டை மற்றும் கறி சேர்த்து தாள லயத்துடன் கொத்தப்படும் இலங்கை கொத்து.",
-        si: "උණුසුම් වානේ තැටිය මත රොටී, රසවත් චිකන්, බිත්තර සහ එළවළු මිශ්‍ර කර සාදන ලද ප්‍රණීත කොත්තු."
-      },
-      isFeatured: true,
+        en: "Hand-pressed delicate rice noodle nests accompanied by rich coconut milk kiri hodi, tempered shallot sambol, and spicy pol sambol.",
+        ta: "மென்மையான கைவினை இடியாப்பம், தேங்காய்ப்பால் சொதி மற்றும் காரசாரமான சம்பலுடன்.",
+        si: "නැවුම් ඉඳිආප්ප, පොල්කිරි හොදි සහ පොල් සම්බෝල සමඟ."
+      }
+    },
+    {
+      id: "royal-thali-feast",
+      name: "The Royal 12-Curry Grand Feast",
+      tamilName: "ராஜபோக 12 கறி பெருவிருந்து",
+      sinhalaName: "රාජකීය 12 ව්‍යංජන භෝජනය",
+      category: "feasts",
+      categoryLabel: { en: "Coastal Feasts", ta: "பெருவிருந்து", si: "රාජකීය භෝජන" },
+      priceFormatted: "LKR 3,450",
+      isVeg: false,
+      image: "images/story_feast.jpg",
+      description: {
+        en: "An opulent multi-course ancestral banquet served with heirloom Samba rice, Jaffna crab curry, slow-cooked mutton, and 9 artisanal vegetarian accompaniments.",
+        ta: "சம்பா அரிசி சோறு, யாழ்ப்பாண நண்டுக் கறி, ஆட்டிறைச்சிக் குழம்பு மற்றும் 9 வகை பாரம்பரிய காய்கறி கூட்டுகளுடன் கூடிய பெருவிருந்து.",
+        si: "සුවඳැති සම්බා බත්, යාපනය කකුළු කරිය සහ එළවළු ව්‍යංජන 9ක් ඇතුළත් රාජකීය භෝජන සංග්‍රහය."
+      }
+    },
+    {
+      id: "jaffna-crab-koththu",
+      name: "Artisanal Jaffna Lagoon Crab Koththu",
+      tamilName: "யாழ்ப்பாண நண்டு கொத்து ரொட்டி",
+      sinhalaName: "යාපනය කකුළු කොත්තු",
+      category: "feasts",
+      categoryLabel: { en: "Coastal Feasts", ta: "பெருவிருந்து", si: "රාජකීය භෝජන" },
+      priceFormatted: "LKR 2,850",
       isVeg: false,
       image: "images/gallery_koththu.jpg",
-      ingredients: ["Handcrafted Godamba Roti", "Free-range Chicken", "Farm Eggs", "Crisp Leeks", "Ceylon Curry Gravy"]
-    },
-    {
-      id: "filter-coffee",
-      name: "Kumbakonam Degree Filter Coffee",
-      tamilName: "கும்பகோணம் டிகரி ஃபில்டர் காபி",
-      sinhalaName: "සුවඳැති ෆිල්ටර් කෝපි",
-      category: "beverages",
-      categoryLabel: { en: "Sweets & Beverages", ta: "பானங்கள் & இனிப்புகள்", si: "බීම සහ අතුරුපස" },
-      price: 280,
-      priceFormatted: "LKR 280",
       description: {
-        en: "First-decoction dark roast Arabica beans brewed through traditional brass drip filters, frothed high with creamy farm milk.",
-        ta: "பித்தளை ஃபில்டரில் இறக்கப்பட்ட முதல் டிகாஷன் காபி, தூய பசும்பாலில் நுரை பொங்க ஆற்றி வழங்கப்படும் பாரம்பரிய காபி.",
-        si: "පිත්තල පෙරනයෙන් ලබාගත් උසස් කෝපි සාරය සහ නැවුම් එළකිරි එකතු කර සකස් කළ ප්‍රණීත කෝපි."
-      },
-      isFeatured: true,
-      isVeg: true,
-      image: "images/filter_coffee.jpg",
-      ingredients: ["Plantation Arabica Beans", "Organic Chicory", "Fresh Cow Milk", "Palm Sugar"]
-    },
-    {
-      id: "jaffna-grand-feast",
-      name: "Royal Jaffna 12-Curry Feast",
-      tamilName: "ராஜபோக யாழ்ப்பாண இலை விருந்து",
-      sinhalaName: "රාජකීය යාපනය කෙසෙල් කොළ බත් සංග්‍රහය",
-      category: "feasts",
-      categoryLabel: { en: "Coastal Feasts", ta: "இலங்கை விருந்து", si: "විශේෂ රාත්‍රී ආහාර" },
-      price: 1650,
-      priceFormatted: "LKR 1,650",
-      description: {
-        en: "Full traditional banana leaf banquet featuring heirloom Samba rice, 12 regional curries, vadai, rasam, and dessert.",
-        ta: "சம்பா சோறு, 12 வகை கறிகள், வடை, ரசம் மற்றும் பாயாசத்துடன் கூடிய நிறைவான அரச இலை விருந்து.",
-        si: "සම්බා බත්, ව්‍යංජන 12ක්, වඩේ, රසම් සහ අතුරුපස ඇතුළු සම්පූර්ණ කෙසෙල් කොළ භෝජනය."
-      },
-      isFeatured: false,
-      isVeg: true,
-      image: "images/story_feast.jpg",
-      ingredients: ["Organic Samba Rice", "Jaffna Roasted Masala", "Brinjal Moju", "Dhal & Ghee", "Crispy Appalam"]
+        en: "Handmade godamba roti shredded on heavy cast iron with fresh Bolgoda lagoon crab meat, farm eggs, curry leaves, and rich roasted gravy.",
+        ta: "பொரித்த நண்டு இறைச்சி, முட்டை மற்றும் வாசனை மசாலாக்கள் சேர்த்து சூடான தவா மீது கொத்தப்பட்ட ருசியான கொத்து.",
+        si: "නැවුම් කකුළු මස් සහ කුළුබඩු මිශ්‍ර කර සාදන ලද සුවිශේෂී කොත්තු."
+      }
     },
     {
       id: "royal-payasam",
-      name: "Cardamom & Kitul Paal Payasam",
-      tamilName: "ஏலக்காய் வெல்லப் பால் பாயாசம்",
-      sinhalaName: "කරඳමුංගු සහ හකුරු පාල් පායසම්",
+      name: "Elachi & Cashew Paal Payasam",
+      tamilName: "ஏலக்காய் முந்திரி பால் பாயாசம்",
+      sinhalaName: "කජු සහ එනසාල් පාල් පායාසම්",
       category: "beverages",
-      categoryLabel: { en: "Sweets & Beverages", ta: "பானங்கள் & இனிப்புகள்", si: "බීම සහ අතුරුපස" },
-      price: 360,
-      priceFormatted: "LKR 360",
-      description: {
-        en: "Slow-simmered milk and sago pudding sweetened with organic Kitul palm jaggery, cardamom, and ghee-roasted cashews.",
-        ta: "பசும்பால், ஜவ்வரிசி, கித்துள் வெல்லம், ஏலக்காய் மற்றும் நெய் முந்திரி சேர்த்து காய்ச்சிய இனிய பாயாசம்.",
-        si: "එළකිරි, කිතුල් හකුරු, කරඳමුංගු සහ කජු මුසු කර සැකසූ රසවත් පාරම්පරික අතුරුපසක්."
-      },
-      isFeatured: false,
+      categoryLabel: { en: "Sweets & Beverages", ta: "பானங்கள் & இனிப்புகள்", si: "පැණිරස සහ බීම" },
+      priceFormatted: "LKR 850",
       isVeg: true,
       image: "images/story_payasam.jpg",
-      ingredients: ["Farm Cow Milk", "Sago Pearls", "Kitul Palm Jaggery", "Cardamom", "Cashews & Raisins"]
+      description: {
+        en: "Slow-reduced country milk infused with fragrant cardamom pods, roasted cashews, golden raisins, and pure palm sugar.",
+        ta: "பசுவின் தூய பால், ஏலக்காய், வறுத்த முந்திரி மற்றும் பனங்கற்கண்டு சேர்த்து காய்ச்சிய தெய்வீக இனிப்பு.",
+        si: "එනසාල් සහ බැදපු කජු මිශ්‍ර කර උකු වන තුරු පිසින ලද රසවත් පායාසම්."
+      }
+    },
+    {
+      id: "filter-coffee",
+      name: "Misty Hills Kumbuk Filter Coffee",
+      tamilName: "பாரம்பரிய பில்டர் காபி",
+      sinhalaName: "පාරම්පරික ෆිල්ටර් කෝපි",
+      category: "beverages",
+      categoryLabel: { en: "Sweets & Beverages", ta: "பானங்கள் & இனிப்புகள்", si: "පැණිරස සහ බීම" },
+      priceFormatted: "LKR 650",
+      isVeg: true,
+      image: "images/filter_coffee.jpg",
+      description: {
+        en: "Dark roasted Ceylon arabica and peaberry beans brewed in traditional brass filters, served frothy in authentic brass dabarah sets.",
+        ta: "பித்தளை டபரா செட்டில் நுரை பொங்க பரிமாறப்படும் சுடச்சுட வாசனையான பில்டர் காபி.",
+        si: "පිත්තල කෝප්පයක පෙන උතුරන්නට පිළිගන්වන උසස් තත්ත්වයේ ෆිල්ටර් කෝපි."
+      }
     }
   ];
 
@@ -366,7 +308,7 @@
         ta: "தென்னந்தோப்புகளும் தாமரை தடாகங்களும் சூழ, சில்லென்ற தென்றல் காற்றில் அமர்ந்து பாரம்பரிய சுவைகளை ரசிக்கும் உன்னதமான திறந்தவெளி அனுபவம்.",
         si: "පොල් රුප්පාව සහ දියනෙළුම් පොකුණු මැද සිසිල් සුළඟ විඳිමින් පාරම්පරික රසයන් අත්විඳින්න."
       },
-      image: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=80",
+      image: "images/story_feast.jpg",
       highlight: "Daily twilight lighting of brass oil lamps"
     },
     {
@@ -387,7 +329,7 @@
         ta: "தேக்கு மரம், சுடுமண் ஓடுகள் மற்றும் இயற்கைக் கற்களால் கட்டப்பட்ட 28 தனித்துவமான மாளிகைகள். திறந்தவெளி மழைக்குளியல் மற்றும் தனிநபர் நீச்சல் குளத்துடன்.",
         si: "තේක්ක ලී සහ මැටි උළු යොදා නිමවන ලද සුඛෝපභෝගී කාමර 28ක්. පෞද්ගලික පිහිනුම් තටාක සහ විවෘත නාන කාමර සහිතයි."
       },
-      image: "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1200&q=80",
+      image: "images/hero.jpg",
       highlight: "Private butler service & customized dining"
     },
     {
@@ -408,7 +350,7 @@
         ta: "ஆயுர்வேத மருத்துவர்களின் வழிகாட்டலில் உடலையும் மனதையும் புத்துணர்ச்சி பெறச் செய்யும் மூலிகை மசாஜ், ஆவிக்குளியல் மற்றும் காலைநேர யோகா பயிற்சிகள்.",
         si: "ප්‍රවීණ ආයුර්වේද වෛද්‍යවරුන්ගේ මඟපෙන්වීම යටතේ සිදුකරන ඖෂධීය තෙල් සම්බාහන සහ යෝග අභ්‍යාස."
       },
-      image: "https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1200&q=80",
+      image: "images/story_leaf_base.jpg",
       highlight: "Custom herbal preparations from our organic botanical garden"
     },
     {
@@ -420,8 +362,8 @@
         si: "කුළුබඩු චාරිකාව සහ සූපවේදී පුහුණුව"
       },
       subtitle: {
-        en: "Learn the Sacred Art of Stone-Grinding & Banana Leaf Feasting",
-        ta: "பாரம்பரிய அம்மியரைப்பு மற்றும் இலை விருந்து சமையல் கலை",
+        en: "Learn the Sacred Art of Stone-Grinding & Feasting",
+        ta: "பாரம்பரிய அம்மியரைப்பு மற்றும் விருந்து சமையல் கலை",
         si: "පාරම්පරික ආහාර පිසීමේ කලාව ප්‍රගුණ කරන්න"
       },
       description: {
@@ -429,7 +371,7 @@
         ta: "தலைமை சமையல் கலைஞர்களுடன் இணைந்து மூலிகைத் தோட்டத்தில் மசாலா சேகரித்து, அம்மிக்கல்லில் அரைத்து, தோசை மற்றும் கறிகள் சமைக்கக் கற்றுக்கொள்ளுங்கள்.",
         si: "අපගේ ප්‍රවීණ සූපවේදීන් සමඟ කුළුබඩු උයනේ සංචාරය කරමින් පාරම්පරික ලෙස ආහාර පිසීමට ඉගෙන ගන්න."
       },
-      image: "https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=1200&q=80",
+      image: "images/story_payasam.jpg",
       highlight: "Personalized certification & handcrafted spice kit gift"
     }
   ];
@@ -437,39 +379,108 @@
   const GALLERY_ITEMS = [
     {
       id: "gal-1",
-      title: { en: "Morning Dew on Fresh Banana Leaf", ta: "வாழை இலையில் விடியற்காலை பனித்துளிகள்", si: "කෙසෙල් කොළයේ උදෑසන පිනි බිඳු" },
-      category: "Gastronomy",
-      image: "images/story_leaf_base.jpg"
+      title: { en: "Heritage Sanctuary Atmosphere", ta: "பாரம்பரிய தங்குமிட சூழல்", si: "උරුමික නවාතැන් වාතාවරණය" },
+      category: "Sanctuary",
+      spanClass: "sm:col-span-2 lg:col-span-8 lg:row-span-2",
+      image: "images/hero.jpg"
     },
     {
       id: "gal-2",
-      title: { en: "Golden Ghee Roast on Banana Leaf", ta: "வாழை இலையில் பொன்னிற நெய் தோசை", si: "රන්වන් පැහැති ගිතෙල් තෝසේ" },
+      title: { en: "Golden Ghee Roast Heritage Dosai", ta: "பொன்னிற நெய் தோசை விருந்து", si: "රන්වන් පැහැති ගිතෙල් තෝසේ" },
       category: "Gastronomy",
+      spanClass: "sm:col-span-1 lg:col-span-4 lg:row-span-1",
       image: "images/story_dosa.jpg"
     },
     {
       id: "gal-3",
-      title: { en: "Handcrafted Teak Courtyard Suite", ta: "தேக்கு மர பாரம்பரிய சொகுசு அறை", si: "තේක්ක ලීයෙන් නිමවූ සුවපහසු කාමරය" },
-      category: "Sanctuary",
-      image: "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1200&q=80"
+      title: { en: "Crispy Ghee Roast Dosai", ta: "நெய் ரோஸ்ட் தோசை", si: "ගිතෙල් තෝසේ" },
+      category: "Gastronomy",
+      spanClass: "sm:col-span-1 lg:col-span-4 lg:row-span-1",
+      image: "images/ghee_dosa.jpg"
     },
     {
       id: "gal-4",
-      title: { en: "Jasmine Steamed Idli & Sambar Ritual", ta: "மல்லிகைப் பூ இட்லி மற்றும் சாம்பார்", si: "මෘදු ඉඩ්ලි සහ සාම්බාර් සංග්‍රහය" },
+      title: { en: "The Royal 12-Curry Grand Feast", ta: "ராஜபோக 12 கறி விருந்து", si: "රාජකීය 12 ව්‍යංජන භෝජනය" },
       category: "Gastronomy",
-      image: "images/story_idli.jpg"
-    },
-    {
-      id: "gal-5",
-      title: { en: "The Royal 12-Curry Banana Leaf Feast", ta: "ராஜபோக 12 கறி இலை விருந்து", si: "රාජකීය 12 ව්‍යංජන කෙසෙල් කොළ භෝජනය" },
-      category: "Gastronomy",
+      spanClass: "sm:col-span-2 lg:col-span-6 lg:row-span-2",
       image: "images/story_feast.jpg"
     },
     {
+      id: "gal-5",
+      title: { en: "Slow-Braised Chicken Keema Dosai", ta: "சிக்கன் கீமா தோசை", si: "කුකුළු මස් කීමා තෝසේ" },
+      category: "Gastronomy",
+      spanClass: "sm:col-span-1 lg:col-span-6 lg:row-span-1",
+      image: "images/chicken_keema_dosa.jpg"
+    },
+    {
       id: "gal-6",
-      title: { en: "Lakefront Plunge Pool at Golden Hour", ta: "ஏரிக்கரை அந்திநேர நீச்சல் குளம்", si: "වැව අසබඩ සුන්දර සන්ධ්‍යා දසුන" },
+      title: { en: "Traditional Jaffna Seafood Kottu", ta: "யாழ்ப்பாண கடல் உணவு கொத்து", si: "යාපනය මුහුදු ආහාර කොත්තු" },
+      category: "Gastronomy",
+      spanClass: "sm:col-span-1 lg:col-span-6 lg:row-span-1",
+      image: "images/gallery_koththu.jpg"
+    },
+    {
+      id: "gal-7",
+      title: { en: "Jasmine Steamed Idli & Sambar Ritual", ta: "மல்லிகைப் பூ இட்லி சாம்பார் விருந்து", si: "මෘදු ඉඩ්ලි සහ සාම්බාර් සංග්‍රහය" },
+      category: "Gastronomy",
+      spanClass: "sm:col-span-1 lg:col-span-4 lg:row-span-1",
+      image: "images/story_idli.jpg"
+    },
+    {
+      id: "gal-8",
+      title: { en: "Heritage Red Rice Puttu", ta: "சிவப்பரிசி புட்டு", si: "රතු කැකුළු පිට්ටු" },
+      category: "Gastronomy",
+      spanClass: "sm:col-span-1 lg:col-span-4 lg:row-span-1",
+      image: "images/story_puttu.jpg"
+    },
+    {
+      id: "gal-9",
+      title: { en: "Ceylon String Hoppers & Kiri Hodi", ta: "இடியாப்பம் மற்றும் சொதி", si: "ඉඳිආප්ප සහ කිරි හොදි" },
+      category: "Gastronomy",
+      spanClass: "sm:col-span-2 lg:col-span-4 lg:row-span-1",
+      image: "images/story_string_hoppers.jpg"
+    },
+    {
+      id: "gal-10",
+      title: { en: "Elachi & Cashew Paal Payasam", ta: "ஏலக்காய் முந்திரி பால் பாயாசம்", si: "කජු සහ එනසාල් පායාසම්" },
+      category: "Gastronomy",
+      spanClass: "sm:col-span-1 lg:col-span-4 lg:row-span-1",
+      image: "images/story_payasam.jpg"
+    },
+    {
+      id: "gal-11",
+      title: { en: "Misty Hills Kumbuk Filter Coffee", ta: "பாரம்பரிய பில்டர் காபி", si: "පාරම්පරික ෆිල්ටර් කෝපි" },
+      category: "Gastronomy",
+      spanClass: "sm:col-span-1 lg:col-span-4 lg:row-span-1",
+      image: "images/filter_coffee.jpg"
+    },
+    {
+      id: "gal-12",
+      title: { en: "Kandan Heritage Sanctuary Grounds", ta: "கந்தன் பாரம்பரிய வளாகம்", si: "කන්දන් උරුම භූමිය" },
       category: "Sanctuary",
-      image: "https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1200&q=80"
+      spanClass: "sm:col-span-2 lg:col-span-8 lg:row-span-2",
+      image: "images/hero.jpg"
+    },
+    {
+      id: "gal-13",
+      title: { en: "Heritage Gallery Dosa", ta: "பாரம்பரிய தோசை", si: "උරුමික තෝසේ" },
+      category: "Gastronomy",
+      spanClass: "sm:col-span-1 lg:col-span-4 lg:row-span-1",
+      image: "images/gallery_dosa.jpg"
+    },
+    {
+      id: "gal-14",
+      title: { en: "Steamed Idli & Medu Vada Platter", ta: "இட்லி வடை தட்டு", si: "ඉඩ්ලි වඩේ තැටිය" },
+      category: "Gastronomy",
+      spanClass: "sm:col-span-1 lg:col-span-4 lg:row-span-1",
+      image: "images/idli_vada.jpg"
+    },
+    {
+      id: "gal-15",
+      title: { en: "Jasmine Steamed Heritage Idli", ta: "மல்லிகைப் பூ இட்லி", si: "මල්ලි මල් ඉඩ්ලි" },
+      category: "Gastronomy",
+      spanClass: "sm:col-span-2 lg:col-span-6 lg:row-span-1",
+      image: "images/hero_idli.jpg"
     }
   ];
 
@@ -477,20 +488,18 @@
     en: {
       navHome: "Home",
       navSanctuary: "Sanctuary",
-      navGastronomy: "Gastronomy",
-      navFoodStory: "Banana Leaf Ritual",
+      navFoodStory: "Banana Leaf Story",
       navMenu: "Culinary Menu",
       navExperiences: "Experiences",
       navGallery: "Gallery",
       navHeritage: "Cultural Lineage",
       navContact: "Contact",
       btnReserve: "Reserve a Table / Stay",
-      btnExploreGastronomy: "Discover Gastronomy",
+      btnExploreGastronomy: "Discover Banana Leaf Gastronomy",
       btnExploreMenu: "Explore Full Menu",
       btnCollapseMenu: "Show Curated Selection",
       btnExploreGallery: "View Full Photography",
       btnCollapseGallery: "Show Featured Moments",
-      btnViewRecipe: "Explore Heritage & Ritual",
       heroEyebrow: "A SACRED SANCTUARY IN MORATUWA, SRI LANKA",
       heroTitle: "Where Heritage Meets the Soul of Hospitality",
       heroSubtitle: "Immerse in the timeless culinary rituals of Tamil royalty, serene coastal courtyards, and warm Ceylon hospitality.",
@@ -498,20 +507,21 @@
       introBadge: "THE SANCTUARY",
       introTitle: "An Oasis of Stillness, Living Tradition, and Gastronomy",
       introText1: "Nestled along the tranquil waters of Bolgoda and the historic Galle coastal road, Kandan Villas is more than a luxury hotel — it is a sanctuary dedicated to preserving the sacred art of hospitality.",
-      introText2: "From fragrant morning idlis steamed on banana leaves to courtyard pavilions cooled by tropical breezes, every detail is an homage to our ancestral heritage.",
-      statVillas: "28 Private Pavilions",
-      statSpices: "100% Organic Ceylon Spices",
-      statRitual: "Living Banana Leaf Tradition",
-      statRating: "4.9★ Gastronomic Excellence",
+      introText2: "From fragrant morning delicacies prepared with stone-ground heirloom spices to courtyard pavilions cooled by tropical breezes, every detail is an homage to our ancestral heritage.",
+      statVillas: "Private Pavilions",
+      statSpices: "Organic Ceylon Spices",
+      statRitual: "Banana Leaf Ritual",
+      statRating: "Gastronomic Rating",
       storyBadge: "THE SACRED RITUAL",
       storyTitle: "The Banana Leaf Gastronomy Journey",
       storySubtitle: "Scroll through each stage to witness how ancient royal Tamil & Ceylon delicacies are unveiled upon the living banana leaf.",
+      btnReserveBananaLeaf: "Reserve Banana Leaf Table",
       menuBadge: "CURATED GASTRONOMY",
       menuTitle: "Signature Culinary Offerings",
       menuSubtitle: "Handcrafted daily using organic heirloom grains, cold-pressed oils, and stone-ground Ceylon spices.",
       filterAll: "All Offerings",
-      filterBreakfast: "Royal Breakfast",
       filterDosas: "Heritage Dosas",
+      filterBreakfast: "Royal Breakfast",
       filterFeasts: "Coastal Feasts",
       filterBeverages: "Sweets & Beverages",
       expBadge: "CURATED RETREAT",
@@ -520,132 +530,112 @@
     },
     ta: {
       navHome: "முகப்பு",
-      navSanctuary: "இல்லம்",
-      navGastronomy: "உணவு கலை",
+      navSanctuary: "தங்குமிடம்",
       navFoodStory: "வாழை இலை விருந்து",
       navMenu: "உணவுப் பட்டியல்",
       navExperiences: "அனுபவங்கள்",
       navGallery: "புகைப்படங்கள்",
-      navHeritage: "பாரம்பரிய மரபு",
-      navContact: "தொடர்பு",
-      btnReserve: "இடத்தை முன்பதிவு செய்ய",
-      btnExploreGastronomy: "உணவுப் பயணம் தொடங்கு",
-      btnExploreMenu: "முழு மெனுவை பார்க்க",
-      btnCollapseMenu: "சிறப்பு மெனுவை பார்க்க",
-      btnExploreGallery: "முழு புகைப்பட தொகுப்பு",
-      btnCollapseGallery: "சிறப்பு படங்கள்",
-      btnViewRecipe: "பாரம்பரிய செய்முறை",
-      heroEyebrow: "இலங்கை மொரட்டுவையின் புனித பாரம்பரிய விருந்தோம்பல்",
-      heroTitle: "பாரம்பரியமும் ஆன்ம விருந்தோம்பலும் இணையும் புனித இல்லம்",
-      heroSubtitle: "தமிழ் மன்னர்களின் வாழை இலை உணவு மரபுகள், கடற்கரை தென்றல் தவழும் மாளிகைகள் மற்றும் அன்பான உபசரிப்பு.",
-      heroScroll: "கீழே செல்லவும்",
-      introBadge: "புனித இல்லம்",
-      introTitle: "அமைதி, பாரம்பரியம் மற்றும் சுவையின் உன்னத சங்கமம்",
-      introText1: "பொல்கொட ஏரிக்கரையிலும் வரலாற்று சிறப்புமிக்க காலி வீதியிலும் அமைந்த கந்தன் இல்லம், விருந்தோம்பலின் புனித கலையை போற்றும் சொர்க்கமாகும்.",
-      introText2: "வாழை இலையில் ஆவி பறக்கும் இட்லி முதல் குளிர் தென்றல் தவழும் மர முற்றங்கள் வரை, அனைத்தும் தூய பாரம்பரியத்தின் வெளிப்பாடு.",
-      statVillas: "28 சொகுசு மாளிகைகள்",
-      statSpices: "100% இயற்கை இலங்கை மசாலா",
-      statRitual: "வாழை இலை விருந்து மரபு",
-      statRating: "4.9★ உணவுச் சிறப்பு",
-      storyBadge: "புனித மரபு",
+      navHeritage: "பாரம்பரியம்",
+      navContact: "தொடர்புக்கு",
+      btnReserve: "முன்பதிவு செய்க",
+      btnExploreGastronomy: "வாழை இலை சுவை மரபு",
+      btnExploreMenu: "முழு மெனுவை காண்க",
+      btnCollapseMenu: "தேர்ந்தெடுத்த உணவுகள்",
+      btnExploreGallery: "முழு புகைப்படங்களை காண்க",
+      btnCollapseGallery: "சிறப்பு புகைப்படங்கள்",
+      heroEyebrow: "மொறட்டுவ, இலங்கையில் அமைந்த பாரம்பரிய சொகுசு இல்லம்",
+      heroTitle: "பாரம்பரியமும் விருந்தோம்பலும் இணையும் புனித பூமி",
+      heroSubtitle: "ராஜபோக சுவை மரபுகள், கடற்கரை தென்றல் தவழும் முற்றங்கள் மற்றும் தூய இலங்கை விருந்தோம்பலை அனுபவியுங்கள்.",
+      heroScroll: "கீழே உருட்டி அறியவும்",
+      introBadge: "புனித தங்குமிடம்",
+      introTitle: "அமைதியும் பாரம்பரியமும் நிறைந்த சொர்க்கம்",
+      introText1: "போல்கொட ஏரிக்கரை மற்றும் வரலாற்று சிறப்புமிக்க காலி வீதியில் அமைந்துள்ள கந்தன் வில்லாஸ், ஒரு உன்னதமான விருந்தோம்பல் தங்குமிடமாகும்.",
+      introText2: "அம்மியில் அரைத்த வாசனை மசாலாக்கள் முதல் தென்றல் தவழும் மண்டபங்கள் வரை, அனைத்தும் எங்கள் பாரம்பரியத்தின் சான்றாகும்.",
+      statVillas: "தனித்துவ மாளிகைகள்",
+      statSpices: "இயற்கை மசாலாக்கள்",
+      statRitual: "வாழை இலை மரபு",
+      statRating: "சுவை மதிப்பீடு",
+      storyBadge: "புனித சுவை மரபு",
       storyTitle: "வாழை இலை உணவுப் பயணம்",
-      storySubtitle: "வாழை இலையில் தமிழ் மற்றும் இலங்கை பாரம்பரிய உணவுகள் ஒவ்வொன்றாக பரிமாறப்படும் புனித காட்சியை காணுங்கள்.",
-      menuBadge: "பாரம்பரிய சுவைகள்",
-      menuTitle: "கந்தன் இல்லத்தின் சிறப்பு உணவுகள்",
-      menuSubtitle: "பாரம்பரிய தானியங்கள், செக்கு எண்ணெய் மற்றும் அம்மிக்கல் மசாலா கொண்டு தினமும் தயாரிக்கப்படும் உணவுகள்.",
+      storySubtitle: "பாரம்பரிய வாழை இலையில் ஒவ்வொன்றாக பரிமாறப்படும் உணவுகளை கீழே உருட்டி கண்டு ரசியுங்கள்.",
+      btnReserveBananaLeaf: "வாழை இலை மேஜை முன்பதிவு",
+      menuBadge: "உன்னத உணவுகள்",
+      menuTitle: "எங்கள் சிறப்பு உணவு வகைகள்",
+      menuSubtitle: "பாரம்பரிய தானியங்கள், செக்கு எண்ணெய் மற்றும் தூய இலங்கை மசாலாக்களால் தினமும் தயாரிக்கப்படுகிறது.",
       filterAll: "அனைத்தும்",
-      filterBreakfast: "காலை விருந்து",
-      filterDosas: "பாரம்பரிய தோசைகள்",
-      filterFeasts: "இலங்கை விருந்து",
+      filterDosas: "தோசை வகைகள்",
+      filterBreakfast: "காலை உணவுகள்",
+      filterFeasts: "பெருவிருந்து",
       filterBeverages: "பானங்கள் & இனிப்புகள்",
       expBadge: "சொகுசு அனுபவங்கள்",
-      expTitle: "இல்லத்தின் சிறப்பு அனுபவங்கள்",
-      expSubtitle: "இயற்கை, சுகவாழ்வு மற்றும் பழங்கால கட்டிடக்கலை இணையும் உன்னத சூழல்."
+      expTitle: "தங்குமிட அனுபவங்கள் மற்றும் இல்லங்கள்",
+      expSubtitle: "கட்டிடக்கலை, இயற்கை மற்றும் பாரம்பரிய ஆயுர்வேத சுகம் இணையும் உன்னத இடம்."
     },
     si: {
-      navHome: "මුල් පිටුව",
-      navSanctuary: "නිකේතනය",
-      navGastronomy: "ආහාර කලාව",
-      navFoodStory: "කෙසෙල් කොළ භෝජනය",
+      navHome: "ප්‍රධාන පිටුව",
+      navSanctuary: "නවාතැන්පොළ",
+      navFoodStory: "කෙසෙල් කොළ භෝජන සංග්‍රහය",
       navMenu: "ආහාර මෙනුව",
       navExperiences: "අත්දැකීම්",
       navGallery: "ඡායාරූප",
-      navHeritage: "පාරම්පරික උරුමය",
+      navHeritage: "උරුමය",
       navContact: "සම්බන්ධ වන්න",
-      btnReserve: "වෙන්කරවා ගැනීම",
-      btnExploreGastronomy: "ආහාර කලාව ගවේෂණය",
-      btnExploreMenu: "සම්පූර්ණ මෙනුව",
-      btnCollapseMenu: "කෙටි මෙනුව",
-      btnExploreGallery: "සියලු ඡායාරූප",
-      btnCollapseGallery: "විශේෂ ඡායාරූප",
-      btnViewRecipe: "සාම්ප්‍රදායික විස්තරය",
-      heroEyebrow: "මොරටුවේ පිහිටි පාරම්පරික සත්කාරක නිකේතනය",
-      heroTitle: "පාරම්පරික උරුමය සහ හෘදයාංගම සත්කාරය",
-      heroSubtitle: "රාජකීය දෙමළ හා ලාංකේය ආහාර සංස්කෘතිය සහ සුවපහසු නිවාඩු අත්දැකීම.",
-      heroScroll: "පහළට යන්න",
-      introBadge: "පාරම්පරික නිකේතනය",
-      introTitle: "සන්සුන් බව සහ පාරම්පරික සත්කාරකත්වයේ තෝතැන්න",
-      introText1: "බොල්ගොඩ වැව් තීරයේ පිහිටි කන්දන් විලාස් යනු අභිමානවත් සත්කාරක කලාව සුරකින සුවිශේෂී නවාතැනකි.",
-      introText2: "නැවුම් කෙසෙල් කොළයේ පිළිගන්වන උණුසුම් ඉඩ්ලි සහ සිසිල් සුළං රැලි සහිත කාමර ඔබේ මනස සනසයි.",
-      statVillas: "පෞද්ගලික විලාස් 28ක්",
-      statSpices: "100% ස්වභාවික කුළුබඩු",
-      statRitual: "කෙසෙල් කොළ සම්ප්‍රදාය",
-      statRating: "4.9★ විශිෂ්ට සත්කාරය",
-      storyBadge: "පූජනීය චාරිත්‍රය",
+      btnReserve: "වෙන්කරවා ගන්න",
+      btnExploreGastronomy: "කෙසෙල් කොළ භෝජන අත්දැකීම",
+      btnExploreMenu: "සම්පූර්ණ මෙනුව බලන්න",
+      btnCollapseMenu: "සුවිශේෂී ආහාර පමණක්",
+      btnExploreGallery: "සම්පූර්ණ ඡායාරූප එකතුව",
+      btnCollapseGallery: "විශේෂිත ඡායාරූප",
+      heroEyebrow: "මොරටුව, ශ්‍රී ලංකාවේ පිහිටි පාරම්පරික නිවාඩු නිකේතනය",
+      heroTitle: "පාරම්පරික උරුමය සහ ආගන්තුක සත්කාරය",
+      heroSubtitle: "රාජකීය රසයන් සහ බෝල්ගොඩ වැව අසබඩ සුන්දර පරිසරය විඳගන්න.",
+      heroScroll: "තවදුරටත් දැනගන්න",
+      introBadge: "සුවපහසු නවාතැන",
+      introTitle: "නිස්කලංක සහ පාරම්පරික සුවපහසුව",
+      introText1: "බෝල්ගොඩ වැව සහ ඓතිහාසික ගාලු පාර ආසන්නයේ පිහිටි කන්දන් විලාස් යනු උසස් ආගන්තුක සත්කාරයේ තෝතැන්නකි.",
+      introText2: "නැවුම් කුළුබඩු යොදා සකසන ලද ආහාර සහ සිසිල් සුළං රැලි අතර විවේකය සතුටින් ගතකරන්න.",
+      statVillas: "පෞද්ගලික විලාස්",
+      statSpices: "ස්වභාවික කුළුබඩු",
+      statRitual: "කෙසෙල් කොළ චාරිත්‍රය",
+      statRating: "පාරිභෝගික ඇගයීම",
+      storyBadge: "පාරම්පරික සත්කාරය",
       storyTitle: "කෙසෙල් කොළ ආහාර චාරිකාව",
-      storySubtitle: "නැවුම් කෙසෙල් කොළය මත පාරම්පරික ප්‍රණීත ආහාර පිළිගන්වන අයුරු දැකබලා ගන්න.",
-      menuBadge: "ප්‍රණීත ආහාර",
-      menuTitle: "අපගේ සුවිශේෂී ආහාර",
-      menuSubtitle: "ස්වභාවික ධාන්‍ය සහ දේශීය කුළුබඩු යොදා නැවුම්ව සකස් කරන ලද ආහාර.",
+      storySubtitle: "කෙසෙල් කොළය මත පාරම්පරික ආහාර පිළිගන්වන ආකාරය පහළට scroll කර නරඹන්න.",
+      btnReserveBananaLeaf: "කෙසෙල් කොළ මේසයක් වෙන්කරවා ගන්න",
+      menuBadge: "විශේෂිත ආහාර",
+      menuTitle: "සුවිශේෂී ආහාර වර්ග",
+      menuSubtitle: "පාරම්පරික ධාන්‍ය සහ දේශීය කුළුබඩු යොදා දිනපතා නැවුම්ව පිළියෙල කෙරේ.",
       filterAll: "සියල්ල",
-      filterBreakfast: "උදෑසන ආහාර",
       filterDosas: "තෝසේ වර්ග",
-      filterFeasts: "විශේෂ රාත්‍රී ආහාර",
-      filterBeverages: "බීම සහ අතුරුපස",
-      expBadge: "සුවිශේෂී අත්දැකීම්",
-      expTitle: "නිකේතනයේ අත්දැකීම් සහ නවාතැන්",
-      expSubtitle: "ස්වභාව සෞන්දර්යය සහ පාරම්පරික සුවතා අත්දැකීම් එක්තැන් වූ පාරාදීසයක්."
+      filterBreakfast: "උදෑසන ආහාර",
+      filterFeasts: "රාජකීය භෝජන",
+      filterBeverages: "පැණිරස සහ බීම",
+      expBadge: "අත්දැකීම්",
+      expTitle: "සුවිශේෂී නවාතැන් අත්දැකීම්",
+      expSubtitle: "ගෘහ නිර්මාණ ශිල්පය, සොබාදහම සහ ආයුර්වේද සුවතාව මුසුවූ අසිරිමත් ස්ථානයක්."
     }
   };
 
-  // State Management
-  let currentLanguage = localStorage.getItem('kandan_lang') || 'en';
-  let activeCategory = 'all';
-  let isMenuExpanded = false;
+  // 2. STATE MANAGEMENT
+  let currentLanguage = 'en';
   let activeStoryStep = 0;
   let currentStoryLayer = 'A';
+  let activeCategory = 'all';
+  let isMenuExpanded = false;
   let isGalleryExpanded = false;
+  let currentLightboxIdx = 0;
+  let isNavigating = false;
 
-  // Language Switcher Helper
   function getLanguage() {
     return currentLanguage;
   }
 
   function setLanguage(lang) {
-    if (!UI_TRANSLATIONS[lang]) lang = 'en';
+    if (!UI_TRANSLATIONS[lang]) return;
     currentLanguage = lang;
     localStorage.setItem('kandan_lang', lang);
-    document.documentElement.lang = lang;
-
-    // Apply standard data-i18n
-    document.querySelectorAll('[data-i18n]').forEach((el) => {
-      const key = el.getAttribute('data-i18n');
-      if (UI_TRANSLATIONS[lang] && UI_TRANSLATIONS[lang][key]) {
-        el.textContent = UI_TRANSLATIONS[lang][key];
-      }
-    });
-
-    // Update active state on language switcher buttons
-    document.querySelectorAll('.lang-btn').forEach((btn) => {
-      const btnLang = btn.getAttribute('data-lang');
-      if (btnLang === lang) {
-        btn.className = 'lang-btn px-2 py-0.5 rounded text-[#D4AF37] font-bold border-b border-[#D4AF37]';
-      } else {
-        btn.className = 'lang-btn px-2 py-0.5 rounded text-neutral-400 hover:text-white border-b border-transparent';
-      }
-    });
-
-    // Re-render dynamic sections
+    applyLanguage(lang);
+    renderFoodStoryPills();
     renderFoodStoryCards();
     updateFoodStoryState(activeStoryStep);
     renderFoodMenu();
@@ -653,18 +643,43 @@
     renderGallery();
   }
 
-  // 1. BANANA LEAF STORYTELLING ENGINE
+  function applyLanguage(lang) {
+    const t = UI_TRANSLATIONS[lang] || UI_TRANSLATIONS.en;
+
+    document.querySelectorAll('[data-i18n]').forEach((elem) => {
+      const key = elem.getAttribute('data-i18n');
+      if (t[key]) {
+        elem.textContent = t[key];
+      }
+    });
+
+    document.querySelectorAll('.lang-btn').forEach((btn) => {
+      const btnLang = btn.getAttribute('data-lang');
+      if (btnLang === lang) {
+        btn.className = 'lang-btn px-2.5 py-0.5 rounded transition-colors text-[#DFC07D] font-bold border-b border-[#D4AF37] bg-[#162E25]';
+      } else {
+        btn.className = 'lang-btn px-2.5 py-0.5 rounded transition-colors text-neutral-400 hover:text-white';
+      }
+    });
+  }
+
+  // 3. BANANA LEAF STORYTELLING ENGINE
   function initBananaLeafStory() {
     const stageImgA = document.getElementById('story-stage-img-a');
     const stageImgB = document.getElementById('story-stage-img-b');
     const prevBtn = document.getElementById('story-prev-btn');
     const nextBtn = document.getElementById('story-next-btn');
 
+    if (!stageImgA && !stageImgB) return;
+
+    // Banana leaf is always the base background — show it on layer A
     if (stageImgA) {
-      stageImgA.src = FOOD_STORY_STEPS[0].image;
+      stageImgA.src = 'images/story_leaf_base.jpg';
       stageImgA.style.opacity = '1';
     }
+    // Layer B starts with first food item (Idli) ready to fade in
     if (stageImgB) {
+      stageImgB.src = FOOD_STORY_STEPS[0].image;
       stageImgB.style.opacity = '0';
     }
 
@@ -677,7 +692,11 @@
         const prev = (activeStoryStep - 1 + FOOD_STORY_STEPS.length) % FOOD_STORY_STEPS.length;
         updateFoodStoryState(prev);
         const card = document.getElementById(`story-card-${prev}`);
-        if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        if (card) {
+          isNavigating = true;
+          card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          setTimeout(() => { isNavigating = false; }, 600);
+        }
       });
     }
 
@@ -686,7 +705,11 @@
         const next = (activeStoryStep + 1) % FOOD_STORY_STEPS.length;
         updateFoodStoryState(next);
         const card = document.getElementById(`story-card-${next}`);
-        if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        if (card) {
+          isNavigating = true;
+          card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          setTimeout(() => { isNavigating = false; }, 600);
+        }
       });
     }
   }
@@ -694,15 +717,10 @@
   function renderFoodStoryPills() {
     const container = document.getElementById('story-step-pills');
     if (!container) return;
-    const lang = getLanguage();
 
     container.innerHTML = FOOD_STORY_STEPS.map((step, idx) => {
-      const shortName = idx === 0 ? '01. Banana Leaf' : 
-                        idx === 1 ? '02. Idli' :
-                        idx === 2 ? '03. Dosai' :
-                        idx === 3 ? '04. Puttu' :
-                        idx === 4 ? '05. Idiyappam' :
-                        idx === 5 ? '06. Royal Feast' : '07. Payasam';
+      const shortNames = ['01. Idli', '02. Dosai', '03. Puttu', '04. Idiyappam', '05. Royal Feast'];
+      const shortName = shortNames[idx] || `0${idx + 1}. ${step.id}`;
       const isActive = idx === activeStoryStep;
 
       return `
@@ -720,17 +738,22 @@
         const targetIdx = parseInt(btn.getAttribute('data-step-index'), 10);
         updateFoodStoryState(targetIdx);
         const card = document.getElementById(`story-card-${targetIdx}`);
-        if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        if (card) {
+          isNavigating = true;
+          card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          setTimeout(() => { isNavigating = false; }, 600);
+        }
       });
     });
   }
 
   function renderFoodStoryCards() {
-    const container = document.getElementById('story-cards-container');
-    if (!container) return;
+    const cardsContainer = document.getElementById('story-cards-container');
+    if (!cardsContainer) return;
     const lang = getLanguage();
+    const t = UI_TRANSLATIONS[lang] || UI_TRANSLATIONS.en;
 
-    container.innerHTML = FOOD_STORY_STEPS.map((step, idx) => {
+    cardsContainer.innerHTML = FOOD_STORY_STEPS.map((step, idx) => {
       const title = lang === 'ta' ? step.tamilName : (lang === 'si' ? step.sinhalaName : step.name);
       const subtitle = step.subtitle[lang] || step.subtitle.en;
       const desc = step.descriptions[lang] || step.descriptions.en;
@@ -741,17 +764,17 @@
         <div 
           id="story-card-${idx}" 
           data-step-index="${idx}" 
-          class="story-step-card p-6 md:p-9 rounded-3xl border transition-all duration-500 space-y-6 ${isActive ? 'bg-[#10211B] border-[#D4AF37]/60 shadow-2xl scale-[1.01]' : 'bg-[#0E1D18]/80 border-neutral-800/80 hover:border-neutral-700 opacity-80 hover:opacity-100'}">
+          class="story-step-card p-6 md:p-9 rounded-3xl border transition-all duration-500 space-y-6 ${isActive ? 'bg-[#10211B] border-[#D4AF37]/60 shadow-2xl scale-[1.01] opacity-100' : 'bg-[#0E1D18]/80 border-neutral-800/80 hover:border-neutral-700 opacity-70 hover:opacity-100'}">
           
           <div class="flex items-center justify-between pb-4 border-b border-neutral-800/80">
             <div class="flex items-center gap-2">
               <span class="w-2.5 h-2.5 rounded-full ${isActive ? 'bg-[#D4AF37] animate-ping' : 'bg-emerald-500'}"></span>
               <span class="font-mono text-xs uppercase tracking-widest text-[#D4AF37] font-bold">
-                STAGE ${step.number} OF 07
+                STAGE ${step.number} OF 05
               </span>
             </div>
             <span class="text-[11px] font-medium tracking-wide text-neutral-400 bg-black/40 px-3 py-1 rounded-full border border-neutral-800">
-              ${idx === 0 ? 'Foundation' : idx === 6 ? 'Sweet Finale' : 'Fresh Delicacy'}
+              ${idx === 0 ? 'Foundation' : idx === FOOD_STORY_STEPS.length - 1 ? 'Royal Grand Feast' : 'Fresh Delicacy'}
             </span>
           </div>
 
@@ -769,9 +792,9 @@
           </p>
 
           <div class="flex flex-wrap gap-2 pt-1">
-            ${(step.tags || []).map(t => `
+            ${(step.tags || []).map(tag => `
               <span class="px-3 py-1 rounded-full bg-[#162E25] border border-[#3B7032]/40 text-[#E6C875] text-[11px] font-medium tracking-wide">
-                ${t}
+                ${tag}
               </span>
             `).join('')}
           </div>
@@ -793,7 +816,7 @@
               type="button" 
               data-booking-type="dining" 
               class="open-reservation-btn flex-1 py-3.5 px-6 rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#E6C875] text-[#0A1612] font-bold text-xs uppercase tracking-widest shadow-xl hover:scale-[1.02] transition-all text-center">
-              Reserve Banana Leaf Table
+              ${t.btnReserveBananaLeaf || 'Reserve Banana Leaf Table'}
             </button>
           </div>
 
@@ -801,8 +824,7 @@
       `;
     }).join('');
 
-    // Re-bind booking triggers
-    container.querySelectorAll('.open-reservation-btn').forEach((btn) => {
+    cardsContainer.querySelectorAll('.open-reservation-btn').forEach((btn) => {
       btn.addEventListener('click', (e) => {
         e.preventDefault();
         openReservationModal('dining');
@@ -827,25 +849,26 @@
     const pillsContainer = document.getElementById('story-step-pills');
     const cardsContainer = document.getElementById('story-cards-container');
 
-    // Cross fade images
+    // Cross-fade: banana leaf (story_leaf_base.jpg) stays as the persistent base on layer A.
+    // Layer B fades in/out with the food item image over the leaf.
     if (stageImgA && stageImgB) {
-      if (currentStoryLayer === 'A') {
-        stageImgB.src = step.image;
-        stageImgB.alt = step.name;
-        stageImgB.style.opacity = '1';
-        stageImgA.style.opacity = '0';
-        currentStoryLayer = 'B';
-      } else {
-        stageImgA.src = step.image;
-        stageImgA.alt = step.name;
-        stageImgA.style.opacity = '1';
-        stageImgB.style.opacity = '0';
-        currentStoryLayer = 'A';
-      }
+      stageImgA.src = 'images/story_leaf_base.jpg';
+      stageImgA.alt = 'Sacred Banana Leaf';
+      stageImgA.style.opacity = '1';
+      stageImgB.src = step.image;
+      stageImgB.alt = step.name;
+      // Brief fade: go to 0 then back to 1 after src change
+      stageImgB.style.opacity = '0';
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          stageImgB.style.opacity = '1';
+        });
+      });
+      currentStoryLayer = 'B';
     }
 
     if (stageDishName) stageDishName.textContent = title;
-    if (counterElem) counterElem.textContent = `${step.number} / 0${FOOD_STORY_STEPS.length}`;
+    if (counterElem) counterElem.textContent = `${step.number} / 05`;
     if (progressBar) progressBar.style.width = `${((index + 1) / FOOD_STORY_STEPS.length) * 100}%`;
 
     // Active Card Highlight
@@ -853,19 +876,26 @@
       cardsContainer.querySelectorAll('.story-step-card').forEach((card, idx) => {
         if (idx === index) {
           card.classList.add('bg-[#10211B]', 'border-[#D4AF37]/60', 'shadow-2xl', 'scale-[1.01]', 'opacity-100');
-          card.classList.remove('bg-[#0E1D18]/80', 'border-neutral-800/80', 'opacity-80');
+          card.classList.remove('bg-[#0E1D18]/80', 'border-neutral-800/80', 'opacity-70');
         } else {
           card.classList.remove('bg-[#10211B]', 'border-[#D4AF37]/60', 'shadow-2xl', 'scale-[1.01]', 'opacity-100');
-          card.classList.add('bg-[#0E1D18]/80', 'border-neutral-800/80', 'opacity-80');
+          card.classList.add('bg-[#0E1D18]/80', 'border-neutral-800/80', 'opacity-70');
         }
       });
     }
 
-    // Active Pill Highlight
+    // Active Pill Highlight & horizontal scroll inside container only (NO window scroll hijacking!)
     if (pillsContainer) {
       pillsContainer.querySelectorAll('.story-pill').forEach((pill, idx) => {
         if (idx === index) {
           pill.className = 'story-pill whitespace-nowrap px-4 py-2 rounded-full text-xs font-semibold tracking-wider transition-all duration-300 bg-[#D4AF37] text-[#0A1612] shadow-lg scale-105 font-bold';
+          const pillOffset = pill.offsetLeft;
+          const pillWidth = pill.offsetWidth;
+          const containerWidth = pillsContainer.offsetWidth;
+          pillsContainer.scrollTo({
+            left: pillOffset - (containerWidth / 2) + (pillWidth / 2),
+            behavior: 'smooth'
+          });
         } else {
           pill.className = 'story-pill whitespace-nowrap px-4 py-2 rounded-full text-xs font-semibold tracking-wider transition-all duration-300 bg-[#10211B] text-neutral-300 hover:text-white border border-neutral-800';
         }
@@ -874,43 +904,97 @@
   }
 
   let storyObserver = null;
+  let storyScrollListenerAdded = false;
+
   function setupStoryScrollObserver() {
-    if (storyObserver) storyObserver.disconnect();
+    if (storyObserver) {
+      storyObserver.disconnect();
+    }
     const cards = document.querySelectorAll('.story-step-card');
     if (cards.length > 0 && 'IntersectionObserver' in window) {
       storyObserver = new IntersectionObserver(
         (entries) => {
+          if (isNavigating) return;
+          let bestEntry = null;
+          let bestRatio = 0;
           entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              const stepIdx = parseInt(entry.target.getAttribute('data-step-index'), 10);
-              if (!isNaN(stepIdx) && stepIdx !== activeStoryStep) {
-                updateFoodStoryState(stepIdx);
-              }
+            if (entry.isIntersecting && entry.intersectionRatio > bestRatio) {
+              bestRatio = entry.intersectionRatio;
+              bestEntry = entry;
             }
           });
+          if (bestEntry) {
+            const stepIdx = parseInt(bestEntry.target.getAttribute('data-step-index'), 10);
+            if (!isNaN(stepIdx) && stepIdx !== activeStoryStep) {
+              updateFoodStoryState(stepIdx);
+            }
+          }
         },
         {
           root: null,
-          rootMargin: '-25% 0px -25% 0px',
-          threshold: [0.1, 0.4]
+          rootMargin: '-15% 0px -15% 0px',
+          threshold: [0.1, 0.3, 0.5, 0.7]
         }
       );
       cards.forEach((c) => storyObserver.observe(c));
     }
+
+    // Add scroll fallback only once to prevent duplicate listeners
+    if (!storyScrollListenerAdded) {
+      storyScrollListenerAdded = true;
+      let scrollTimeout = null;
+      window.addEventListener('scroll', () => {
+        if (isNavigating) return;
+        if (scrollTimeout) return;
+        scrollTimeout = setTimeout(() => {
+          scrollTimeout = null;
+          if (isNavigating) return;
+          const stage = document.querySelector('.leaf-stage-container');
+          if (!stage) return;
+          const stageRect = stage.getBoundingClientRect();
+          if (stageRect.bottom < 0 || stageRect.top > window.innerHeight) return;
+
+          const allCards = document.querySelectorAll('.story-step-card');
+          const viewportCenter = window.innerHeight * 0.45;
+          let closestIdx = activeStoryStep;
+          let minDiff = Infinity;
+
+          allCards.forEach((c) => {
+            const r = c.getBoundingClientRect();
+            const cardCenter = r.top + r.height / 2;
+            const diff = Math.abs(cardCenter - viewportCenter);
+            if (diff < minDiff && r.bottom > 80 && r.top < window.innerHeight - 80) {
+              minDiff = diff;
+              closestIdx = parseInt(c.getAttribute('data-step-index'), 10);
+            }
+          });
+
+          if (!isNaN(closestIdx) && closestIdx !== activeStoryStep && minDiff < 500) {
+            updateFoodStoryState(closestIdx);
+          }
+        }, 40);
+      }, { passive: true });
+    }
   }
 
-  // 2. FOOD MENU EXPLORER
+  // 4. FOOD MENU EXPLORER
   function initFoodExplorer() {
     const filterButtons = document.querySelectorAll('.menu-filter-btn');
     const toggleMenuBtn = document.getElementById('menu-expand-btn');
 
     filterButtons.forEach((btn) => {
-      btn.addEventListener('click', () => {
+      btn.addEventListener('click', (e) => {
+        const cat = btn.getAttribute('data-category');
+        if (!cat) return;
+        activeCategory = cat;
+
         filterButtons.forEach((b) => {
-          b.className = 'menu-filter-btn px-4 py-2 rounded-full text-xs uppercase tracking-wider bg-[#0A1612] text-neutral-300 hover:text-white border border-neutral-800 transition-all';
+          b.classList.remove('bg-[#D4AF37]', 'text-[#0A1612]', 'font-bold');
+          b.classList.add('bg-[#0A1612]', 'text-neutral-300', 'border', 'border-neutral-800');
         });
-        btn.className = 'menu-filter-btn px-4 py-2 rounded-full text-xs uppercase tracking-wider font-bold bg-[#D4AF37] text-[#0A1612] transition-all';
-        activeCategory = btn.getAttribute('data-category') || 'all';
+        btn.classList.add('bg-[#D4AF37]', 'text-[#0A1612]', 'font-bold');
+        btn.classList.remove('bg-[#0A1612]', 'text-neutral-300', 'border', 'border-neutral-800');
+
         renderFoodMenu();
       });
     });
@@ -919,6 +1003,9 @@
       toggleMenuBtn.addEventListener('click', () => {
         isMenuExpanded = !isMenuExpanded;
         renderFoodMenu();
+        if (isMenuExpanded) {
+          toggleMenuBtn.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
       });
     }
 
@@ -929,8 +1016,8 @@
     const container = document.getElementById('food-menu-grid');
     const toggleMenuBtn = document.getElementById('menu-expand-btn');
     if (!container) return;
-    const lang = getLanguage();
 
+    const lang = getLanguage();
     let filtered = MENU_ITEMS;
     if (activeCategory !== 'all') {
       filtered = MENU_ITEMS.filter((item) => item.category === activeCategory);
@@ -979,7 +1066,7 @@
               <h3 class="font-serif-luxury text-2xl text-white group-hover:text-[#DFC07D] transition-colors mb-2">
                 ${title}
               </h3>
-              <p class="text-neutral-400 text-sm leading-relaxed mb-4">
+              <p class="text-neutral-400 text-sm leading-relaxed mb-4 font-light">
                 ${desc}
               </p>
             </div>
@@ -988,7 +1075,7 @@
               <a 
                 href="menu.html?item=${item.id}" 
                 class="inline-flex items-center gap-2 text-xs uppercase tracking-wider text-[#D4AF37] font-semibold hover:text-white transition-colors">
-                <span>Explore Heritage & Ritual</span>
+                <span>View Details</span>
                 <svg class="w-4 h-4 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
                 </svg>
@@ -997,7 +1084,7 @@
                 type="button" 
                 data-booking-type="dining" 
                 class="open-reservation-btn p-2 rounded-full bg-neutral-800 hover:bg-[#D4AF37] text-neutral-300 hover:text-[#07120E] transition-all"
-                title="Reserve Table for this dish">
+                title="Reserve Table">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
                 </svg>
@@ -1008,7 +1095,6 @@
       `;
     }).join('');
 
-    // Rebind booking buttons
     container.querySelectorAll('.open-reservation-btn').forEach((btn) => {
       btn.addEventListener('click', (e) => {
         e.preventDefault();
@@ -1024,7 +1110,7 @@
     }
   }
 
-  // 3. EXPERIENCES
+  // 4. EXPERIENCES
   function initExperiences() {
     renderExperiences();
   }
@@ -1037,7 +1123,7 @@
     container.innerHTML = EXPERIENCES.map((exp, idx) => {
       const isReversed = idx % 2 !== 0;
       return `
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-center reveal-on-scroll">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-center">
           <div class="lg:col-span-6 ${isReversed ? 'lg:order-2' : 'lg:order-1'}">
             <div class="relative group overflow-hidden rounded-3xl border border-neutral-800 shadow-2xl">
               <img 
@@ -1093,14 +1179,19 @@
     });
   }
 
-  // 4. GALLERY & LIGHTBOX
-  let currentLightboxIdx = 0;
+  // 5. ASYMMETRICAL MOSAIC GALLERY & LIGHTBOX
+  let activeGalleryItems = [];
+
   function initGallery() {
     const toggleBtn = document.getElementById('gallery-toggle-btn');
     if (toggleBtn) {
       toggleBtn.addEventListener('click', () => {
         isGalleryExpanded = !isGalleryExpanded;
         renderGallery();
+        const span = toggleBtn.querySelector('span');
+        if (span) {
+          span.textContent = isGalleryExpanded ? 'Show Featured Moments' : 'View Full Photography';
+        }
       });
     }
 
@@ -1111,11 +1202,13 @@
 
     if (closeBtn) closeBtn.addEventListener('click', closeLightbox);
     if (prevBtn) prevBtn.addEventListener('click', () => {
-      currentLightboxIdx = (currentLightboxIdx - 1 + GALLERY_ITEMS.length) % GALLERY_ITEMS.length;
+      if (activeGalleryItems.length === 0) return;
+      currentLightboxIdx = (currentLightboxIdx - 1 + activeGalleryItems.length) % activeGalleryItems.length;
       updateLightbox();
     });
     if (nextBtn) nextBtn.addEventListener('click', () => {
-      currentLightboxIdx = (currentLightboxIdx + 1) % GALLERY_ITEMS.length;
+      if (activeGalleryItems.length === 0) return;
+      currentLightboxIdx = (currentLightboxIdx + 1) % activeGalleryItems.length;
       updateLightbox();
     });
 
@@ -1125,34 +1218,89 @@
       });
     }
 
+    document.addEventListener('keydown', (e) => {
+      if (!modal || modal.classList.contains('hidden')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (activeGalleryItems.length > 0) {
+        if (e.key === 'ArrowLeft') {
+          currentLightboxIdx = (currentLightboxIdx - 1 + activeGalleryItems.length) % activeGalleryItems.length;
+          updateLightbox();
+        }
+        if (e.key === 'ArrowRight') {
+          currentLightboxIdx = (currentLightboxIdx + 1) % activeGalleryItems.length;
+          updateLightbox();
+        }
+      }
+    });
+
     renderGallery();
   }
+
+  // Fisher-Yates shuffle for randomizing gallery
+  function shuffleArray(arr) {
+    const shuffled = [...arr];
+    for (let i = shuffled.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    }
+    return shuffled;
+  }
+
+  // Predefined span patterns for visual variety
+  const SPAN_PATTERNS = [
+    'sm:col-span-2 lg:col-span-8 lg:row-span-2',
+    'sm:col-span-1 lg:col-span-4 lg:row-span-1',
+    'sm:col-span-1 lg:col-span-4 lg:row-span-1',
+    'sm:col-span-2 lg:col-span-6 lg:row-span-2',
+    'sm:col-span-1 lg:col-span-6 lg:row-span-1',
+    'sm:col-span-1 lg:col-span-6 lg:row-span-1',
+    'sm:col-span-1 lg:col-span-4 lg:row-span-1',
+    'sm:col-span-1 lg:col-span-4 lg:row-span-1',
+    'sm:col-span-2 lg:col-span-4 lg:row-span-1',
+    'sm:col-span-1 lg:col-span-4 lg:row-span-1',
+    'sm:col-span-1 lg:col-span-4 lg:row-span-1',
+    'sm:col-span-2 lg:col-span-8 lg:row-span-2',
+    'sm:col-span-1 lg:col-span-4 lg:row-span-1',
+    'sm:col-span-1 lg:col-span-4 lg:row-span-1',
+    'sm:col-span-2 lg:col-span-6 lg:row-span-1',
+  ];
 
   function renderGallery() {
     const container = document.getElementById('editorial-gallery-grid');
     if (!container) return;
     const lang = getLanguage();
-    const items = isGalleryExpanded ? GALLERY_ITEMS : GALLERY_ITEMS.slice(0, 6);
+    const isGalleryPage = !document.getElementById('gallery-toggle-btn');
 
-    container.innerHTML = items.map((item, idx) => `
+    // Shuffle gallery items randomly each time
+    const shuffled = shuffleArray(GALLERY_ITEMS);
+    // Reassign span patterns to shuffled items for variety
+    shuffled.forEach((item, idx) => {
+      item.spanClass = SPAN_PATTERNS[idx % SPAN_PATTERNS.length];
+    });
+    activeGalleryItems = (isGalleryExpanded || isGalleryPage) ? shuffled : shuffled.slice(0, 9);
+
+    container.innerHTML = activeGalleryItems.map((item, idx) => `
       <div 
         data-gallery-idx="${idx}"
-        class="gallery-item group relative overflow-hidden rounded-2xl cursor-pointer bg-neutral-900 border border-neutral-800 shadow-xl h-72 reveal-on-scroll">
+        class="${item.spanClass || 'sm:col-span-1 lg:col-span-4 lg:row-span-1'} gallery-item group relative overflow-hidden rounded-2xl cursor-pointer bg-[#0D1F18] border border-neutral-800 shadow-xl transition-all duration-500 hover:border-[#D4AF37]/60 hover:shadow-2xl">
         <img 
           src="${item.image}" 
           alt="${item.title.en}" 
           loading="lazy" 
           class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
         />
-        <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-6">
-          <span class="text-xs uppercase tracking-widest text-[#D4AF37] font-medium mb-1">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+          <span class="text-[11px] uppercase tracking-widest text-[#D4AF37] font-semibold mb-1">
             ${item.category}
           </span>
-          <h4 class="font-serif-luxury text-xl md:text-2xl text-white">
+          <h4 class="font-serif-luxury text-xl md:text-2xl text-white font-normal leading-snug">
             ${item.title[lang] || item.title.en}
           </h4>
-          <div class="mt-2 flex items-center text-xs text-[#DFC07D] font-medium">
+          <div class="mt-2 flex items-center gap-1.5 text-xs text-[#DFC07D] font-medium">
             <span>View Fullscreen</span>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/>
+            </svg>
           </div>
         </div>
       </div>
@@ -1187,7 +1335,8 @@
   }
 
   function updateLightbox() {
-    const item = GALLERY_ITEMS[currentLightboxIdx];
+    const item = activeGalleryItems[currentLightboxIdx];
+    if (!item) return;
     const lang = getLanguage();
     const img = document.getElementById('lightbox-image');
     const caption = document.getElementById('lightbox-caption');
@@ -1195,17 +1344,16 @@
 
     if (img) img.src = item.image;
     if (caption) caption.textContent = item.title[lang] || item.title.en;
-    if (counter) counter.textContent = `0${currentLightboxIdx + 1} / 0${GALLERY_ITEMS.length}`;
+    if (counter) counter.textContent = `${String(currentLightboxIdx + 1).padStart(2, '0')} / ${String(activeGalleryItems.length).padStart(2, '0')}`;
   }
 
-  // 5. RESERVATION MODAL
+  // 6. RESERVATION MODAL & WHATSAPP
   let currentBookingType = 'dining';
   function initReservationModal() {
     const modal = document.getElementById('reservation-modal');
     const closeBtn = document.getElementById('close-reservation-btn');
-    const tabDining = document.getElementById('tab-dining');
-    const tabStay = document.getElementById('tab-stay');
     const form = document.getElementById('reservation-form');
+    const typeButtons = document.querySelectorAll('.booking-type-btn');
 
     document.querySelectorAll('.open-reservation-btn').forEach((btn) => {
       btn.addEventListener('click', (e) => {
@@ -1215,27 +1363,20 @@
       });
     });
 
-    if (closeBtn) closeBtn.addEventListener('click', closeReservationModal);
-
-    if (tabDining) {
-      tabDining.addEventListener('click', () => {
-        currentBookingType = 'dining';
-        updateModalTabs();
-      });
-    }
-
-    if (tabStay) {
-      tabStay.addEventListener('click', () => {
-        currentBookingType = 'stay';
-        updateModalTabs();
-      });
-    }
-
-    if (modal) {
+    if (closeBtn && modal) {
+      closeBtn.addEventListener('click', closeReservationModal);
       modal.addEventListener('click', (e) => {
         if (e.target === modal) closeReservationModal();
       });
     }
+
+    typeButtons.forEach((b) => {
+      b.addEventListener('click', () => {
+        typeButtons.forEach((x) => x.classList.remove('active', 'bg-[#D4AF37]', 'text-[#0A1612]', 'font-bold'));
+        b.classList.add('active', 'bg-[#D4AF37]', 'text-[#0A1612]', 'font-bold');
+        currentBookingType = b.getAttribute('data-type') || 'dining';
+      });
+    });
 
     if (form) {
       form.addEventListener('submit', (e) => {
@@ -1243,31 +1384,42 @@
         const name = document.getElementById('book-name')?.value || '';
         const phone = document.getElementById('book-phone')?.value || '';
         const date = document.getElementById('book-date')?.value || '';
-        const guests = document.getElementById('book-guests')?.value || '';
+        const guests = document.getElementById('book-guests')?.value || '2';
         const notes = document.getElementById('book-notes')?.value || '';
 
         const whatsappText = `*KANDAN VILLAS RESERVATION REQUEST*%0A` +
-          `*Type:* ${currentBookingType === 'dining' ? 'Banana Leaf Dining' : 'Sanctuary Stay'}%0A` +
+          `*Type:* ${currentBookingType === 'dining' ? 'Dining Reservation' : 'Sanctuary Stay'}%0A` +
           `*Name:* ${encodeURIComponent(name)}%0A` +
           `*Phone:* ${encodeURIComponent(phone)}%0A` +
           `*Date:* ${encodeURIComponent(date)}%0A` +
           `*Guests:* ${encodeURIComponent(guests)}%0A` +
-          `*Special Requests:* ${encodeURIComponent(notes)}`;
+          `*Notes:* ${encodeURIComponent(notes)}`;
 
-        const waUrl = `https://wa.me/${RESTAURANT_INFO.whatsapp}?text=${whatsappText}`;
-        window.open(waUrl, '_blank');
+        const cleanPhone = RESTAURANT_INFO.whatsapp.replace(/[^0-9]/g, '');
+        const whatsappUrl = `https://wa.me/${cleanPhone}?text=${whatsappText}`;
+
+        window.open(whatsappUrl, '_blank');
+        closeReservationModal();
       });
     }
   }
 
-  function openReservationModal(type = 'dining') {
-    currentBookingType = type;
-    updateModalTabs();
+  function openReservationModal(type) {
+    currentBookingType = type || 'dining';
     const modal = document.getElementById('reservation-modal');
     if (modal) {
       modal.classList.remove('hidden');
       modal.classList.add('flex');
       document.body.style.overflow = 'hidden';
+
+      const typeBtns = modal.querySelectorAll('.booking-type-btn');
+      typeBtns.forEach((b) => {
+        if (b.getAttribute('data-type') === currentBookingType) {
+          b.classList.add('active', 'bg-[#D4AF37]', 'text-[#0A1612]', 'font-bold');
+        } else {
+          b.classList.remove('active', 'bg-[#D4AF37]', 'text-[#0A1612]', 'font-bold');
+        }
+      });
     }
   }
 
@@ -1280,33 +1432,23 @@
     }
   }
 
-  function updateModalTabs() {
-    const tabDining = document.getElementById('tab-dining');
-    const tabStay = document.getElementById('tab-stay');
-    if (currentBookingType === 'dining') {
-      if (tabDining) tabDining.className = 'flex-1 py-3 text-sm font-semibold text-center border-b-2 border-[#D4AF37] text-[#D4AF37] transition-colors';
-      if (tabStay) tabStay.className = 'flex-1 py-3 text-sm font-medium text-center border-b-2 border-transparent text-neutral-400 hover:text-white transition-colors';
-    } else {
-      if (tabStay) tabStay.className = 'flex-1 py-3 text-sm font-semibold text-center border-b-2 border-[#D4AF37] text-[#D4AF37] transition-colors';
-      if (tabDining) tabDining.className = 'flex-1 py-3 text-sm font-medium text-center border-b-2 border-transparent text-neutral-400 hover:text-white transition-colors';
-    }
-  }
-
-  // 6. NAVIGATION & SCROLL REVEAL
+  // 7. NAVIGATION & SCROLL
   function initNavigation() {
     const navbar = document.getElementById('main-navbar');
     const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
-    const mobileMenuClose = document.getElementById('mobile-menu-close');
     const mobileDrawer = document.getElementById('mobile-drawer');
+    const mobileMenuClose = document.getElementById('mobile-menu-close');
 
     window.addEventListener('scroll', () => {
-      if (navbar) {
-        if (window.scrollY > 40) {
-          navbar.classList.add('bg-[#07120E]/95', 'backdrop-blur-md', 'border-b', 'border-[#D4AF37]/20', 'shadow-2xl');
-          navbar.classList.remove('bg-transparent', 'border-transparent');
-        } else {
-          navbar.classList.remove('bg-[#07120E]/95', 'backdrop-blur-md', 'border-b', 'border-[#D4AF37]/20', 'shadow-2xl');
-          navbar.classList.add('bg-transparent', 'border-transparent');
+      if (window.scrollY > 40) {
+        if (navbar) {
+          navbar.classList.add('bg-[#0A1612]/95', 'backdrop-blur-md', 'border-neutral-900', 'shadow-2xl', 'py-3');
+          navbar.classList.remove('bg-transparent', 'border-transparent', 'py-4', 'md:py-6');
+        }
+      } else {
+        if (navbar) {
+          navbar.classList.remove('bg-[#0A1612]/95', 'backdrop-blur-md', 'border-neutral-900', 'shadow-2xl', 'py-3');
+          navbar.classList.add('bg-transparent', 'border-transparent', 'py-4', 'md:py-6');
         }
       }
     });
@@ -1325,44 +1467,114 @@
       });
     }
 
-    document.querySelectorAll('.mobile-nav-link').forEach((link) => {
-      link.addEventListener('click', () => {
-        if (mobileDrawer) {
-          mobileDrawer.classList.add('translate-x-full');
+    // SCROLL SPY — highlight active section nav link as user scrolls
+    function setActiveNavLink(sectionId) {
+      document.querySelectorAll('.nav-link').forEach((link) => {
+        const isActive = link.getAttribute('href') === `#${sectionId}`;
+        if (isActive) {
+          link.classList.add('nav-active');
+          link.classList.remove('text-[#FAF7F0]/80');
+        } else {
+          link.classList.remove('nav-active');
+          link.classList.add('text-[#FAF7F0]/80');
+        }
+      });
+    }
+
+    const sectionIds = ['sanctuary', 'food-story', 'culinary-menu', 'gallery', 'experiences', 'heritage', 'contact'];
+    const sectionElements = sectionIds
+      .map((id) => document.getElementById(id))
+      .filter(Boolean);
+
+    if ('IntersectionObserver' in window && sectionElements.length > 0) {
+      const navSpyObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              setActiveNavLink(entry.target.id);
+            }
+          });
+        },
+        {
+          root: null,
+          rootMargin: '-30% 0px -60% 0px',
+          threshold: 0
+        }
+      );
+      sectionElements.forEach((sec) => navSpyObserver.observe(sec));
+    }
+
+    // Handle all internal navigation links with smooth scrolling and navbar offset
+    const navAnchors = document.querySelectorAll('a[href^="#"]');
+    navAnchors.forEach((link) => {
+      link.addEventListener('click', (e) => {
+        const hash = link.getAttribute('href');
+        if (!hash || hash === '#') return;
+        const targetElement = document.querySelector(hash);
+        if (targetElement) {
+          e.preventDefault();
+
+          // Close mobile drawer
+          if (mobileDrawer) {
+            mobileDrawer.classList.add('translate-x-full');
+          }
           document.body.style.overflow = '';
+
+          const navHeight = navbar ? navbar.offsetHeight : 70;
+          const targetY = targetElement.getBoundingClientRect().top + window.pageYOffset - navHeight - 20;
+
+          window.scrollTo({
+            top: Math.max(0, targetY),
+            behavior: 'smooth'
+          });
+
+          if (history.pushState) {
+            history.pushState(null, null, hash);
+          }
+
+          // Active indicator highlight
+          document.querySelectorAll('.nav-link').forEach((nl) => {
+            if (nl.getAttribute('href') === hash) {
+              nl.classList.add('text-[#E6C875]');
+              nl.classList.remove('text-[#FAF7F0]/80');
+            } else {
+              nl.classList.remove('text-[#E6C875]');
+              nl.classList.add('text-[#FAF7F0]/80');
+            }
+          });
+          // Also highlight mobile nav links
+          document.querySelectorAll('.mobile-nav-link').forEach((nl) => {
+            if (nl.getAttribute('href') === hash) {
+              nl.classList.add('text-[#E6C875]');
+            } else {
+              nl.classList.remove('text-[#E6C875]');
+            }
+          });
+
+          // Set isNavigating briefly to prevent scroll observer from fighting
+          isNavigating = true;
+          setTimeout(() => {
+            isNavigating = false;
+          }, 1200);
         }
       });
     });
+  }
 
-    // Language buttons
+  // 8. I18N CONTROLLER
+  function initI18n() {
+    const saved = localStorage.getItem('kandan_lang') || 'en';
+    setLanguage(saved);
+
     document.querySelectorAll('.lang-btn').forEach((btn) => {
       btn.addEventListener('click', (e) => {
-        e.preventDefault();
         const lang = btn.getAttribute('data-lang');
         if (lang) setLanguage(lang);
       });
     });
   }
 
-  function initScrollAnimations() {
-    document.documentElement.classList.add('js-scroll-animate');
-    if ('IntersectionObserver' in window) {
-      const observer = new IntersectionObserver(
-        (entries, obs) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('is-revealed');
-              obs.unobserve(entry.target);
-            }
-          });
-        },
-        { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
-      );
-      document.querySelectorAll('.reveal-on-scroll').forEach((el) => observer.observe(el));
-    }
-  }
-
-  // BOOTSTRAP INITIALIZATION
+  // 9. BOOTSTRAP INITIALIZATION
   function initApp() {
     initNavigation();
     initBananaLeafStory();
@@ -1370,8 +1582,7 @@
     initExperiences();
     initGallery();
     initReservationModal();
-    initScrollAnimations();
-    setLanguage(currentLanguage);
+    initI18n();
   }
 
   if (document.readyState === 'loading') {
@@ -1385,8 +1596,9 @@
     FOOD_STORY_STEPS,
     MENU_ITEMS,
     RESTAURANT_INFO,
+    GALLERY_ITEMS,
     setLanguage,
-    getLanguage
+    openReservationModal
   };
 
 })();
