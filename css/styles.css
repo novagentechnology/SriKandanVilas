@@ -118,6 +118,10 @@ html {
   position: relative;
 }
 
+.nav-link {
+  position: relative;
+}
+
 .nav-link-hover::after {
   content: '';
   position: absolute;
@@ -125,13 +129,42 @@ html {
   height: 1.5px;
   bottom: -4px;
   left: 0;
-  background-color: var(--color-gold);
+  background: linear-gradient(90deg, var(--color-gold), var(--color-gold-light));
   transition: width 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+  border-radius: 2px;
 }
 
 .nav-link-hover:hover::after,
-.nav-link-hover.active::after {
+.nav-link-hover.active::after,
+.nav-link-hover.nav-active::after {
   width: 100%;
+}
+
+/* Active Nav Link — scroll-spy gold highlight */
+.nav-link.nav-active {
+  color: #E6C875 !important;
+  font-weight: 700;
+  text-shadow: 0 0 18px rgba(212, 175, 55, 0.45);
+}
+
+/* Animated dot before active nav item */
+.nav-link.nav-active::before {
+  content: '';
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--color-gold-light);
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  box-shadow: 0 0 6px 2px rgba(230, 200, 117, 0.5);
+  animation: navDotPulse 1.8s ease-in-out infinite;
+}
+
+@keyframes navDotPulse {
+  0%, 100% { opacity: 1; transform: translateX(-50%) scale(1); }
+  50% { opacity: 0.6; transform: translateX(-50%) scale(1.4); }
 }
 
 /* Button & Card Glows */
