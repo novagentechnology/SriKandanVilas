@@ -1,0 +1,85 @@
+name: CI/CD Pipeline & Quality Assurance
+
+on:
+  push:
+    branches:
+      - main
+      - 'feature/**'
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  validate-and-test:
+    name: Code Quality, PWA & Integrity Checks
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js Environment
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: 1. Validate JSON Files
+        run: |
+          echo "Checking JSON syntax for manifest.json and vercel.json..."
+          node -e "JSON.parse(require('fs').readFileSync('manifest.json'))"
+          node -e "JSON.parse(require('fs').readFileSync('vercel.json'))"
+          echo "All JSON files are valid! ✅"
+
+      - name: 2. Validate JavaScript Syntax
+        run: |
+          echo "Checking JavaScript syntax across all scripts..."
+          node -c sw.js
+          node -c js/pwa.js
+          node -c js/app.js
+          node -c js/booking.js
+          node -c js/data.js
+          node -c js/foodStory.js
+          node -c js/gallery.js
+          node -c js/language.js
+          node -c js/main.js
+          echo "All JavaScript files passed syntax verification! ✅"
+
+      - name: 3. Verify HTML & Core Pages
+        run: |
+          echo "Checking core HTML files..."
+          for file in index.html menu.html gallery.html; do
+            if [ ! -f "$file" ]; then
+              echo "Error: Missing core file $file"
+              exit 1
+            fi
+            echo "Found $file - Size: $(wc -c < "$file") bytes"
+          done
+          echo "All core HTML documents exist! ✅"
+
+      - name: 4. Verify PWA Assets & Icons
+        run: |
+          echo "Checking required PWA icons and Service Worker..."
+          required_assets=(
+            "sw.js"
+            "manifest.json"
+            "images/icon-192.png"
+            "images/icon-512.png"
+            "images/icon-maskable-512.png"
+            "images/apple-touch-icon.png"
+            "images/logo.png"
+          )
+          for asset in "${required_assets[@]}"; do
+            if [ ! -f "$asset" ]; then
+              echo "Missing critical PWA asset: $asset"
+              exit 1
+            fi
+            echo "PWA Asset verified: $asset"
+          done
+          echo "All PWA assets verified successfully! ✅"
+
+      - name: 5. Pipeline Success Notification
+        run: |
+          echo "============================================="
+          echo " CI/CD Pipeline Passed with Zero Errors! "
+          echo " Project is ready for Production Deployment! "
+          echo "============================================="
