@@ -219,3 +219,64 @@ html {
     animation: none !important;
   }
 }
+
+/* ===================================================================
+   RESPONSIVE DESIGN & PWA DISPLAY ENHANCEMENTS (Mobile, Tablet, Desktop)
+   =================================================================== */
+
+/* Safe area support for iOS / Android notches and gestures */
+.safe-area-top {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.safe-area-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Standalone PWA adjustments when launched from home screen */
+.pwa-standalone #main-navbar {
+  padding-top: max(1.25rem, calc(env(safe-area-inset-top, 0px) + 0.5rem));
+}
+
+.pwa-standalone footer {
+  padding-bottom: max(3rem, calc(env(safe-area-inset-bottom, 0px) + 2rem));
+}
+
+/* Touch friendly minimum tap targets */
+@media (pointer: coarse) {
+  button, 
+  a.nav-link, 
+  .mobile-nav-link,
+  .lang-btn, 
+  input, 
+  select, 
+  textarea {
+    min-height: 42px;
+  }
+}
+
+/* Smooth modal touch scrolling on mobile and tablets */
+#reservation-modal > div,
+#dish-lightbox > div {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+
+/* Tablet & Mobile responsive card adjustments */
+@media (max-width: 1024px) {
+  .food-step-card {
+    padding: 1.5rem !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-headline {
+    font-size: 2.25rem !important;
+    line-height: 1.15 !important;
+  }
+  
+  .font-serif-luxury {
+    letter-spacing: -0.01em;
+  }
+}
+

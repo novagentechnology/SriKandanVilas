@@ -2,14 +2,25 @@
 <html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
   
   <title>Culinary Heritage & Ritual | Kandan Heritage Villas</title>
   <meta name="description" content="Discover the ancestral culinary lineage, stone-ground ingredients, and serving ritual of our signature dishes." />
 
-  <!-- Favicon -->
-  <link rel="icon" type="image/png" href="images/logo.png" />
+  <!-- Mobile & PWA Optimization -->
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Kandan Villas" />
+  <meta name="application-name" content="Kandan Villas" />
+  <meta name="msapplication-TileColor" content="#0A1612" />
+  <meta name="msapplication-TileImage" content="images/icon-192.png" />
   <meta name="theme-color" content="#0A1612" />
+
+  <!-- Favicon & PWA Icons -->
+  <link rel="icon" type="image/png" sizes="192x192" href="images/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png" />
+  <link rel="manifest" href="manifest.json" />
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -300,5 +311,6 @@
       loadDishDetail();
     });
   </script>
+  <script src="js/pwa.js"></script>
 </body>
 </html>
