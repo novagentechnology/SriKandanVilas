@@ -1,43 +1,61 @@
-const CACHE_NAME = 'kandan-villas-v1';
-const ASSETS_TO_CACHE = [
+/**
+ * KANDAN HERITAGE VILLAS & SANCTUARY - PWA SERVICE WORKER
+ * Version: 2.0.0
+ * Provides offline navigation, asset caching, stale-while-revalidate, and network resilience.
+ */
+
+const CACHE_NAME = 'kandan-villas-cache-v2';
+const STATIC_ASSETS = [
   './',
   './index.html',
+  './menu.html',
+  './gallery.html',
   './manifest.json',
-  './menu.js',
-  './app.js',
-  './images/brand_logo.png',
+  './css/styles.css',
+  './js/app.js',
+  './js/booking.js',
+  './js/data.js',
+  './js/pwa.js',
+  './favicon.ico',
   './images/logo.png',
+  './images/logo_emblem.png',
+  './images/brand_logo.png',
+  './images/icon-192.png',
+  './images/icon-512.png',
+  './images/icon-maskable-512.png',
+  './images/apple-touch-icon.png',
+  './images/hero.jpg',
   './images/hero_idli.jpg',
   './images/ghee_dosa.jpg',
   './images/chicken_keema_dosa.jpg',
   './images/idli_vada.jpg',
   './images/gallery_dosa.jpg',
   './images/gallery_koththu.jpg',
-  './images/filter_coffee.jpg',
-  './images/icon-192.png',
-  './images/icon-512.png',
-  './images/apple-touch-icon.png'
+  './images/filter_coffee.jpg'
 ];
 
-// Install Event: pre-cache static assets
+// 1. INSTALL: Pre-cache core shell & assets
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => {
-      return cache.addAll(ASSETS_TO_CACHE).catch((err) => {
-        console.warn('PWA: Failed to cache some assets during install:', err);
-      });
-    }).then(() => self.skipWaiting())
+    caches.open(CACHE_NAME)
+      .then((cache) => {
+        return cache.addAll(STATIC_ASSETS).catch((err) => {
+          console.warn('PWA ServiceWorker: Non-critical pre-cache miss:', err);
+        });
+      })
+      .then(() => self.skipWaiting())
   );
 });
 
-// Activate Event: clear old caches
+// 2. ACTIVATE: Purge older cache versions
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys().then((cacheNames) => {
+    caches.keys().then((keys) => {
       return Promise.all(
-        cacheNames.map((name) => {
-          if (name !== CACHE_NAME) {
-            return caches.delete(name);
+        keys.map((key) => {
+          if (key !== CACHE_NAME) {
+            console.log('PWA ServiceWorker: Purging deprecated cache', key);
+            return caches.delete(key);
           }
         })
       );
@@ -45,32 +63,53 @@ self.addEventListener('activate', (event) => {
   );
 });
 
-// Fetch Event: Stale-while-revalidate for local assets, network-first fallback
+// 3. FETCH: Strategy
+// - HTML Documents: Network-first, fallback to cache, fallback to index.html
+// - Static Assets (images, css, js, fonts): Cache-first with stale-while-revalidate
 self.addEventListener('fetch', (event) => {
-  // Only handle GET requests and http/https schemes
-  if (event.request.method !== 'GET' || !event.request.url.startsWith('http')) {
+  const request = event.request;
+
+  // Ignore non-GET or chrome-extension requests
+  if (request.method !== 'GET' || !request.url.startsWith('http')) {
     return;
   }
 
-  event.respondWith(
-    caches.match(event.request).then((cachedResponse) => {
-      const fetchPromise = fetch(event.request)
+  // Handle HTML navigation requests
+  if (request.mode === 'navigate') {
+    event.respondWith(
+      fetch(request)
         .then((networkResponse) => {
-          // If response is valid, update the cache
-          if (networkResponse && networkResponse.status === 200 && networkResponse.type === 'basic') {
-            const responseToCache = networkResponse.clone();
-            caches.open(CACHE_NAME).then((cache) => {
-              cache.put(event.request, responseToCache);
-            });
+          if (networkResponse && networkResponse.status === 200) {
+            const clone = networkResponse.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(request, clone));
           }
           return networkResponse;
         })
         .catch(() => {
-          // Network failed, return cached response if available
-          return cachedResponse;
+          return caches.match(request).then((cachedResponse) => {
+            return cachedResponse || caches.match('./index.html');
+          });
+        })
+    );
+    return;
+  }
+
+  // Handle Static Assets & Images (Stale-While-Revalidate)
+  event.respondWith(
+    caches.match(request).then((cachedResponse) => {
+      const fetchPromise = fetch(request)
+        .then((networkResponse) => {
+          if (networkResponse && networkResponse.status === 200) {
+            const clone = networkResponse.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(request, clone));
+          }
+          return networkResponse;
+        })
+        .catch(() => {
+          // Silent fallback for asset fetch error
+          return null;
         });
 
-      // Return cached response immediately if found, else wait for network
       return cachedResponse || fetchPromise;
     })
   );

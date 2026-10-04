@@ -2,7 +2,7 @@
 <html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
   
   <!-- Primary SEO Meta Tags -->
   <title>Kandan Heritage Villas & Sanctuary | Luxury Gastronomy & Retreat, Sri Lanka</title>
@@ -18,11 +18,20 @@
   <meta property="og:description" content="Where Heritage Meets the Soul of Hospitality. Sacred culinary feasts, tranquil courtyard villas, and timeless Ceylon charm." />
   <meta property="og:image" content="images/hero.jpg" />
 
-  <!-- Favicon & PWA -->
-  <link rel="icon" type="image/png" href="images/logo.png" />
-  <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
-  <link rel="manifest" href="manifest.json" />
+  <!-- Mobile & PWA Optimization -->
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Kandan Villas" />
+  <meta name="application-name" content="Kandan Villas" />
+  <meta name="msapplication-TileColor" content="#0A1612" />
+  <meta name="msapplication-TileImage" content="images/icon-192.png" />
   <meta name="theme-color" content="#0A1612" />
+
+  <!-- Favicon & PWA Icons -->
+  <link rel="icon" type="image/png" sizes="192x192" href="images/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png" />
+  <link rel="manifest" href="manifest.json" />
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -158,6 +167,14 @@
     </div>
 
     <div class="pt-6 border-t border-neutral-800 space-y-4">
+      <!-- PWA Install Trigger for Mobile / Tablet -->
+      <button 
+        type="button" 
+        class="pwa-install-trigger hidden w-full py-3 px-4 rounded-xl bg-[#162E25] border border-[#D4AF37]/40 text-[#E6C875] flex items-center justify-center gap-2.5 font-semibold text-xs tracking-wider uppercase transition-colors">
+        <svg class="w-4 h-4 text-[#D4AF37]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+        <span>Install App on Device</span>
+      </button>
+
       <div class="flex items-center justify-around p-2 rounded-xl bg-[#10211B] border border-neutral-800 text-sm">
         <button type="button" data-lang="en" class="lang-btn px-3 py-1 rounded text-brass-400 font-semibold">English</button>
         <button type="button" data-lang="ta" class="lang-btn px-3 py-1 rounded text-neutral-400">தமிழ்</button>
@@ -674,8 +691,8 @@
   </footer>
 
   <!-- INTERACTIVE LUXURY RESERVATION MODAL -->
-  <div id="reservation-modal" class="fixed inset-0 z-50 bg-black/85 modal-backdrop-blur hidden items-center justify-center p-4 md:p-6">
-    <div class="bg-[#10211B] border border-[#D4AF37]/30 rounded-3xl max-w-xl w-full p-6 md:p-10 shadow-2xl relative overflow-hidden">
+  <div id="reservation-modal" class="fixed inset-0 z-50 bg-black/85 modal-backdrop-blur hidden items-center justify-center p-3 sm:p-4 md:p-6">
+    <div class="bg-[#10211B] border border-[#D4AF37]/30 rounded-3xl max-w-xl w-full max-h-[92vh] overflow-y-auto p-5 sm:p-6 md:p-10 shadow-2xl relative">
       
       <button id="close-reservation-btn" class="absolute top-6 right-6 text-neutral-400 hover:text-white transition-colors" aria-label="Close Reservation Modal">
         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
@@ -758,5 +775,6 @@
   </div>
 
   <script src="js/app.js"></script>
+  <script src="js/pwa.js"></script>
 </body>
 </html>

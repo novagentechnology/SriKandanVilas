@@ -1,14 +1,28 @@
 {
-  "name": "Sri Kandan Villas - South Indian Restaurant",
+  "$schema": "https://json.schemastore.org/web-manifest-combined.json",
+  "id": "kandan-villas-sanctuary-pwa",
+  "name": "Kandan Heritage Villas & Sanctuary",
   "short_name": "Kandan Villas",
-  "description": "Authentic South Indian & Sri Lankan Cuisine in Katubedda, Moratuwa. View 60+ dishes, prices, and location.",
+  "description": "Luxury Gastronomy, Bolgoda Lakeside Retreat & Authentic Ceylon Heritage in Moratuwa, Sri Lanka.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#FAF6EC",
-  "theme_color": "#FAF6EC",
-  "orientation": "portrait-primary",
-  "categories": ["food", "restaurant", "shopping"],
+  "display_override": [
+    "window-controls-overlay",
+    "standalone",
+    "minimal-ui"
+  ],
+  "background_color": "#0A1612",
+  "theme_color": "#0A1612",
+  "orientation": "any",
+  "categories": [
+    "food",
+    "travel",
+    "lifestyle",
+    "shopping"
+  ],
+  "lang": "en",
+  "dir": "ltr",
   "icons": [
     {
       "src": "images/icon-192.png",
@@ -27,6 +41,52 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
+    },
+    {
+      "src": "images/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
     }
-  ]
+  ],
+  "shortcuts": [
+    {
+      "name": "Culinary Heritage Menu",
+      "short_name": "Menu",
+      "description": "View authentic Jaffna & Ceylon dishes",
+      "url": "./menu.html",
+      "icons": [
+        {
+          "src": "images/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Sanctuary Gallery",
+      "short_name": "Gallery",
+      "description": "Atmosphere and architecture photography",
+      "url": "./gallery.html",
+      "icons": [
+        {
+          "src": "images/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Reserve Table / Stay",
+      "short_name": "Reservation",
+      "description": "Concierge booking for dining & pavilion stay",
+      "url": "./index.html#sanctuary",
+      "icons": [
+        {
+          "src": "images/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ],
+  "related_applications": [],
+  "prefer_related_applications": false
 }
