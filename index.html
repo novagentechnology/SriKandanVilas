@@ -387,7 +387,7 @@
           </h2>
 
           <p class="text-[#FAF7F0]/90 text-sm md:text-base leading-relaxed font-light" data-i18n="loyaltySubtitle">
-            Be the first to receive our special weekend Jaffna food offers, secret festive recipes, and exclusive loyalty discounts directly on WhatsApp.
+            Be the first to receive our special weekend Jaffna food offers, secret festive recipes, and exclusive loyalty discounts directly via SMS text message.
           </p>
 
           <!-- 3 Privilege Cards -->
@@ -405,9 +405,9 @@
             </div>
 
             <div class="p-4 rounded-2xl bg-[#0A1612]/90 border border-neutral-800 space-y-1.5 hover:border-[#D4AF37]/40 transition-colors">
-              <span class="text-2xl block">📲</span>
-              <h4 class="font-serif-luxury text-sm font-bold text-white">WhatsApp VIP</h4>
-              <p class="text-[11px] text-neutral-400 font-light leading-tight">Instant updates directly on WhatsApp, zero spam.</p>
+              <span class="text-2xl block">💬</span>
+              <h4 class="font-serif-luxury text-sm font-bold text-white">SMS VIP Alerts</h4>
+              <p class="text-[11px] text-neutral-400 font-light leading-tight">Instant updates directly via SMS text message, zero spam.</p>
             </div>
           </div>
         </div>
@@ -443,10 +443,10 @@
                 />
               </div>
 
-              <!-- Phone / WhatsApp Input -->
+              <!-- Phone / SMS Input -->
               <div>
                 <label for="loyalty-phone" class="block text-xs uppercase tracking-wider text-neutral-300 mb-1.5 font-medium">
-                  WhatsApp / Mobile Number
+                  Mobile / SMS Phone Number
                 </label>
                 <div class="relative flex">
                   <span class="inline-flex items-center px-3.5 rounded-l-xl border border-r-0 border-neutral-800 bg-[#162E25] text-xs font-mono text-[#E6C875] select-none">
@@ -462,7 +462,7 @@
                   />
                 </div>
                 <span class="text-[10px] text-neutral-400 mt-1 block">
-                  Enter your mobile/WhatsApp number to receive weekend offers
+                  Enter your mobile number to receive weekend offers via SMS
                 </span>
               </div>
 
@@ -734,7 +734,7 @@
           Welcome to Sri Kandan Villas Club!
         </h3>
         <p class="text-neutral-300 text-sm leading-relaxed font-light">
-          You will receive our special weekend Jaffna food offers directly.
+          You will receive our special weekend Jaffna food offers directly via SMS text message.
         </p>
       </div>
 
@@ -745,7 +745,7 @@
           <span id="loyalty-modal-name" class="text-white font-semibold"></span>
         </div>
         <div class="flex justify-between items-center">
-          <span class="text-neutral-400">WhatsApp / Mobile:</span>
+          <span class="text-neutral-400">Mobile / SMS:</span>
           <span id="loyalty-modal-phone" class="text-[#E6C875] font-mono font-semibold"></span>
         </div>
         <div class="flex justify-between items-center border-t border-neutral-850 pt-1.5">
@@ -760,20 +760,17 @@
       <!-- Actions -->
       <div class="space-y-3 pt-2">
         <a 
-          id="loyalty-whatsapp-redirect-btn" 
-          href="https://wa.me/94775124170" 
-          target="_blank" 
-          rel="noopener" 
-          class="w-full py-4 px-4 rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#E6C875] text-[#0A1612] font-bold text-xs uppercase tracking-widest shadow-xl flex items-center justify-center gap-2.5 hover:scale-[1.02] transition-transform">
-          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/></svg>
-          <span>Chat on WhatsApp / Join Offers Broadcast</span>
+          id="loyalty-sms-action-btn" 
+          href="sms:+94775124170" 
+          class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#E6C875] text-[#0A1612] font-bold text-xs uppercase tracking-widest shadow-xl flex items-center justify-center gap-2 hover:scale-[1.02] transition-transform">
+          <span>💬 Send SMS / Text to Concierge</span>
         </a>
 
         <button 
           type="button" 
           id="loyalty-modal-continue-btn" 
-          class="w-full py-3 rounded-xl border border-neutral-700 text-neutral-300 hover:text-white hover:border-[#D4AF37] text-xs uppercase tracking-wider font-semibold transition-colors">
-          Continue Exploring
+          class="w-full py-3.5 rounded-xl border border-neutral-700 text-neutral-300 hover:text-white hover:border-[#D4AF37] text-xs uppercase tracking-wider font-semibold transition-colors">
+          Done &amp; Continue Exploring
         </button>
       </div>
 

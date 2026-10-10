@@ -499,7 +499,7 @@
       navContact: "Contact",
       loyaltyBadge: "Customer Loyalty & Offers Club",
       loyaltyTitle: "Join Sri Kandan Villas Club",
-      loyaltySubtitle: "Be the first to receive our special weekend Jaffna food offers, secret festive recipes, and exclusive loyalty discounts directly on WhatsApp.",
+      loyaltySubtitle: "Be the first to receive our special weekend Jaffna food offers, secret festive recipes, and exclusive loyalty discounts directly via SMS text message.",
       btnReserve: "Reserve a Table / Stay",
       btnExploreGastronomy: "Discover Banana Leaf Gastronomy",
       btnExploreMenu: "Explore Full Menu",
@@ -546,7 +546,7 @@
       navContact: "தொடர்புக்கு",
       loyaltyBadge: "வாடிக்கையாளர் சலுகை மன்றம்",
       loyaltyTitle: "ஸ்ரீ கந்தன் விலாஸ் சலுகை மன்றத்தில் இணையுங்கள்",
-      loyaltySubtitle: "எங்களின் சிறப்பு வார இறுதி யாழ்ப்பாண உணவுச் சலுகைகள் மற்றும் தள்ளுபடிகளை நேரடியாக வாட்ஸ்அப்பில் பெறுங்கள்.",
+      loyaltySubtitle: "எங்களின் சிறப்பு வார இறுதி யாழ்ப்பாண உணவுச் சலுகைகள் மற்றும் தள்ளுபடிகளை நேரடியாக எஸ்.எம்.எஸ் (SMS) மூலம் பெறுங்கள்.",
       btnReserve: "முன்பதிவு செய்க",
       btnExploreGastronomy: "வாழை இலை சுவை மரபு",
       btnExploreMenu: "முழு மெனுவை காண்க",
@@ -593,7 +593,7 @@
       navContact: "සම්බන්ධ වන්න",
       loyaltyBadge: "පාරිභෝගික වට්ටම් සහ දීමනා",
       loyaltyTitle: "ශ්‍රී කන්දන් විලාස් සමාජයට එක්වන්න",
-      loyaltySubtitle: "අපගේ සති අන්ත විශේෂ යාපනය ආහාර දීමනා සහ වට්ටම් කෙලින්ම WhatsApp හරහා ලබාගන්න.",
+      loyaltySubtitle: "අපගේ සති අන්ත විශේෂ යාපනය ආහාර දීමනා සහ වට්ටම් කෙලින්ම කෙටි පණිවිඩ (SMS) හරහා ලබාගන්න.",
       btnReserve: "වෙන්කරවා ගන්න",
       btnExploreGastronomy: "කෙසෙල් කොළ භෝජන අත්දැකීම",
       btnExploreMenu: "සම්පූර්ණ මෙනුව බලන්න",
@@ -1294,7 +1294,7 @@
     });
   }
 
-  // 8. CUSTOMER LOYALTY & OFFERS CLUB (SHEETDB & WHATSAPP)
+  // 8. CUSTOMER LOYALTY & OFFERS CLUB (SHEETDB & SMS)
   function initLoyaltyClub() {
     const form = document.getElementById('loyalty-signup-form');
     const nameInput = document.getElementById('loyalty-name');
@@ -1306,7 +1306,7 @@
     const modal = document.getElementById('loyalty-success-modal');
     const modalName = document.getElementById('loyalty-modal-name');
     const modalPhone = document.getElementById('loyalty-modal-phone');
-    const waRedirectBtn = document.getElementById('loyalty-whatsapp-redirect-btn');
+    const smsActionBtn = document.getElementById('loyalty-sms-action-btn');
     const closeBtn = document.getElementById('close-loyalty-modal-btn');
     const continueBtn = document.getElementById('loyalty-modal-continue-btn');
 
@@ -1316,10 +1316,10 @@
       if (modalName) modalName.textContent = name;
       if (modalPhone) modalPhone.textContent = phone;
 
-      if (waRedirectBtn) {
-        const cleanConciergePhone = (RESTAURANT_INFO.whatsapp || '94775124170').replace(/[^0-9]/g, '');
-        const waMsg = `Hello Sri Kandan Villas Concierge, I just joined the Customer Loyalty & Offers Club!\n\n• Name: ${name}\n• Phone: ${phone}\n\nPlease add me to receive your special weekend Jaffna food offers directly.`;
-        waRedirectBtn.href = `https://wa.me/${cleanConciergePhone}?text=${encodeURIComponent(waMsg)}`;
+      if (smsActionBtn) {
+        const conciergePhone = '+94775124170';
+        const smsBody = `Hi Sri Kandan Villas, I just joined the Loyalty & Offers Club (${name}, ${phone}). Please send me your weekend food offers!`;
+        smsActionBtn.href = `sms:${conciergePhone}?body=${encodeURIComponent(smsBody)}`;
       }
 
       if (modal) {
