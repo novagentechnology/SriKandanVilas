@@ -11,11 +11,15 @@
   const RESTAURANT_INFO = {
     name: "Kandan Heritage Villas & Sanctuary",
     tagline: "Where Heritage Meets the Soul of Hospitality",
-    address: "Bolgoda Lakefront & Galle Coastal Road, Moratuwa, Sri Lanka",
-    phone: "+94 11 265 8900",
+    address: "532 Galle Rd, Katubedda, Moratuwa 10400, Sri Lanka",
+    phone: "+94 77 512 4170",
+    secondaryPhone: "+94 11 255 8920",
     whatsapp: "94775124170",
     email: "sanctuary@kandanvillas.com",
-    hours: "Dining: 06:30 AM – 11:00 PM | Sanctuary: 24 Hours",
+    hours: "Dining: 06:00 AM – 10:00 PM Daily",
+    uberEatsUrl: "https://www.ubereats.com/store-browse-uuid/79885798-c403-4971-b2c2-c5571fb58d66?diningMode=DELIVERY",
+    pickMeUrl: "https://pickme-app-sl.onelink.me/Fore/xlpguh0n",
+    directWhatsAppUrl: "https://wa.me/94775124170?text=Hello%20Sri%20Kandan%20Villas%2C%20I%20would%20like%20to%20place%20a%20takeout%20%2F%20direct%20food%20order.",
     coordinates: { lat: 6.7725, lng: 79.8912 },
     sheetDbApiUrl: "https://sheetdb.io/api/v1/srikandan_loyalty",
     sheetDbSheetName: "SriKandanVillas_Customers"
