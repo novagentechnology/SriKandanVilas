@@ -77,7 +77,12 @@ jobs:
           done
           echo "All PWA assets verified successfully! ✅"
 
-      - name: 5. Pipeline Success Notification
+      - name: 5. Comprehensive Production Quality Audit
+        run: |
+          echo "Running Full Production Integrity Suite..."
+          node scripts/validate.js
+
+      - name: 6. Pipeline Success Notification
         run: |
           echo "============================================="
           echo " CI/CD Pipeline Passed with Zero Errors! "
