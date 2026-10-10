@@ -805,95 +805,28 @@
       <!-- Main Section Content: Grid with Testimonial Cards & Review Submission Form -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
         
-        <!-- Left Column: Testimonial Cards (Verified Google Reviews) -->
+        <!-- Left Column: Reviews loaded from Google Sheet -->
         <div class="lg:col-span-7 space-y-6">
           <div class="flex items-center justify-between pb-2 border-b border-neutral-800">
             <h3 class="font-serif-luxury text-xl sm:text-2xl text-white">
-              Verified Diner Testimonials
+              Customer Reviews
             </h3>
             <span class="text-[11px] font-mono text-[#D4AF37] uppercase tracking-wider">
               Google Maps Rating (4.9 / 5.0)
             </span>
           </div>
 
-          <!-- Dynamic Container for newly submitted reviews (Prepended here) -->
-          <div id="dynamic-reviews-container" class="space-y-4"></div>
-
-          <!-- Verified Google Review 1: Aroganan Gunaseelan -->
-          <div class="p-6 rounded-2xl bg-[#0E1D18]/90 border border-neutral-800 hover:border-[#D4AF37]/40 transition-all shadow-xl space-y-3">
-            <div class="flex items-center justify-between flex-wrap gap-2">
-              <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-[#162E25] to-[#25503F] border border-[#D4AF37]/50 flex items-center justify-center font-serif-luxury text-sm font-bold text-[#E6C875]">
-                  AG
-                </div>
-                <div>
-                  <h4 class="font-bold text-sm text-white">Aroganan Gunaseelan</h4>
-                  <div class="flex items-center gap-1.5 text-[10px] text-neutral-400">
-                    <span class="text-[#06C167]">✓</span>
-                    <span>Google Maps Verified Diner</span>
-                  </div>
-                </div>
-              </div>
-              <div class="flex items-center gap-1">
-                <div class="text-[#D4AF37] text-sm">★★★★★</div>
-                <span class="text-xs font-mono text-neutral-400 font-semibold ml-1">5.0</span>
-              </div>
+          <!-- All reviews loaded here from Google Sheet -->
+          <div id="dynamic-reviews-container" class="space-y-4">
+            <!-- Loading state -->
+            <div id="reviews-loading" class="flex items-center gap-3 py-6 text-neutral-400 text-sm">
+              <svg class="w-5 h-5 animate-spin text-[#D4AF37]" fill="none" viewBox="0 0 24 24">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
+              </svg>
+              <span>Loading reviews...</span>
             </div>
-            <p class="text-neutral-200 text-sm font-light leading-relaxed italic">
-              "Wonderful Jaffna style food."
-            </p>
           </div>
-
-          <!-- Verified Google Review 2: Ketheeswaran Ramakrishnan -->
-          <div class="p-6 rounded-2xl bg-[#0E1D18]/90 border border-neutral-800 hover:border-[#D4AF37]/40 transition-all shadow-xl space-y-3">
-            <div class="flex items-center justify-between flex-wrap gap-2">
-              <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-[#162E25] to-[#25503F] border border-[#D4AF37]/50 flex items-center justify-center font-serif-luxury text-sm font-bold text-[#E6C875]">
-                  KR
-                </div>
-                <div>
-                  <h4 class="font-bold text-sm text-white">Ketheeswaran Ramakrishnan</h4>
-                  <div class="flex items-center gap-1.5 text-[10px] text-neutral-400">
-                    <span class="text-[#06C167]">✓</span>
-                    <span>Google Maps Verified Diner</span>
-                  </div>
-                </div>
-              </div>
-              <div class="flex items-center gap-1">
-                <div class="text-[#D4AF37] text-sm">★★★★★</div>
-                <span class="text-xs font-mono text-neutral-400 font-semibold ml-1">5.0</span>
-              </div>
-            </div>
-            <p class="text-neutral-200 text-sm font-light leading-relaxed italic">
-              "Great food healthy and tasty 😋"
-            </p>
-          </div>
-
-          <!-- Verified Google Review 3: Selvanathan Sarankan -->
-          <div class="p-6 rounded-2xl bg-[#0E1D18]/90 border border-neutral-800 hover:border-[#D4AF37]/40 transition-all shadow-xl space-y-3">
-            <div class="flex items-center justify-between flex-wrap gap-2">
-              <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-[#162E25] to-[#25503F] border border-[#D4AF37]/50 flex items-center justify-center font-serif-luxury text-sm font-bold text-[#E6C875]">
-                  SS
-                </div>
-                <div>
-                  <h4 class="font-bold text-sm text-white">Selvanathan Sarankan</h4>
-                  <div class="flex items-center gap-1.5 text-[10px] text-neutral-400">
-                    <span class="text-[#06C167]">✓</span>
-                    <span>Google Maps Verified Diner</span>
-                  </div>
-                </div>
-              </div>
-              <div class="flex items-center gap-1">
-                <div class="text-[#D4AF37] text-sm">★★★★★</div>
-                <span class="text-xs font-mono text-neutral-400 font-semibold ml-1">5.0</span>
-              </div>
-            </div>
-            <p class="text-neutral-200 text-sm font-light leading-relaxed italic">
-              "Decent place for a regular, budget-friendly dinner..."
-            </p>
-          </div>
-
         </div>
 
         <!-- Right Column: Interactive "Write a Review" Form -->

@@ -153,152 +153,8 @@
     }
   ];
 
-  const MENU_ITEMS = [
-    {
-      id: "ghee-roast-dosa",
-      name: "Golden Ghee Roast Dosai",
-      tamilName: "நெய் ரோஸ்ட் தோசை",
-      sinhalaName: "ගිතෙල් තෝසේ",
-      category: "dosas",
-      categoryLabel: { en: "Heritage Dosas", ta: "பாரம்பரிய தோசை", si: "පාරම්පරික තෝසේ" },
-      priceFormatted: "LKR 1,250",
-      isVeg: true,
-      image: "images/ghee_dosa.jpg",
-      description: {
-        en: "Paper-thin fermented red rice crepe roasted in aromatic country butter ghee. Served with heirloom shallot sambar, fresh coconut chutney, and roasted garlic podi.",
-        ta: "நாட்டுப் பசு நெய்யில் மொறுமொறுப்பாக சுடப்பட்ட சிவப்பரிசி தோசை. சின்ன வெங்காய சாம்பார் மற்றும் கெட்டித் தேங்காய் சட்னியுடன்.",
-        si: "සුවඳැති ගිතෙල් මිශ්‍ර කර රන්වන් පැහැ වන තුරු පුලුස්සන ලද තෝසේ. සාම්බාර් සහ පොල් චට්නි සමඟ."
-      }
-    },
-    {
-      id: "chicken-keema-dosa",
-      name: "Slow-Braised Chicken Keema Dosai",
-      tamilName: "சிக்கன் கீமா தோசை",
-      sinhalaName: "කුකුළු මස් කීමා තෝසේ",
-      category: "dosas",
-      categoryLabel: { en: "Heritage Dosas", ta: "பாரம்பரிய தோசை", si: "පාරම්පරික තෝසේ" },
-      priceFormatted: "LKR 1,850",
-      isVeg: false,
-      image: "images/chicken_keema_dosa.jpg",
-      description: {
-        en: "Crisp artisanal crepe generously stuffed with Jaffna roasted curry spiced minced chicken, shallots, and fresh coriander.",
-        ta: "யாழ்ப்பாண வறுத்த மசாலாவுடன் சமைத்த சிக்கன் கீமா திணிக்கப்பட்ட சுவையான தோசை.",
-        si: "සුවඳැති කුළුබඩු මිශ්‍ර කුකුළු මස් කීමා සහිත රසවත් තෝසේ."
-      }
-    },
-    {
-      id: "steamed-idli-platter",
-      name: "Jasmine Steamed Idli & Medu Vada Platter",
-      tamilName: "மல்லிகைப் பூ இட்லி மற்றும் மெதுவடை",
-      sinhalaName: "ඉඩ්ලි සහ වඩේ සංග්‍රහය",
-      category: "breakfast",
-      categoryLabel: { en: "Royal Breakfast", ta: "காலை உணவு", si: "උදෑසන ආහාර" },
-      priceFormatted: "LKR 1,150",
-      isVeg: true,
-      image: "images/idli_vada.jpg",
-      description: {
-        en: "Pillow-soft fermented rice cakes steamed to perfection, paired with golden crispy urad dal vada and our signature tri-color chutneys.",
-        ta: "பஞ்சு போன்ற மெதுவான மல்லிகைப் பூ இட்லி மற்றும் மொறுமொறுப்பான உளுந்து வடை, மூவகை சட்னியுடன்.",
-        si: "මෘදු වාෂ්පයෙන් තැම්බූ ඉඩ්ලි සහ රන්වන් පැහැති උළුඳු වඩේ, චට්නි වර්ග 3ක් සමඟ."
-      }
-    },
-    {
-      id: "red-rice-puttu",
-      name: "Heritage Red Rice Puttu & Kadala Curry",
-      tamilName: "சிவப்பரிசி புட்டு மற்றும் கடலைக் கறி",
-      sinhalaName: "රතු කැකුළු පිට්ටු සහ කඩල කරිය",
-      category: "breakfast",
-      categoryLabel: { en: "Royal Breakfast", ta: "காலை உணவு", si: "උදෑසන ආහාර" },
-      priceFormatted: "LKR 1,400",
-      isVeg: true,
-      image: "images/story_puttu.jpg",
-      description: {
-        en: "Layered bamboo-steamed heirloom red rice cylinders with freshly grated coconut, accompanied by rich Kerala spiced black chickpea gravy.",
-        ta: "பாரம்பரிய மூங்கில் குழலில் அவித்த சிவப்பரிசி புட்டு, காரசாரமான நாட்டுக் கொண்டைக்கடலைக் கறியுடன்.",
-        si: "උණ බම්බුවේ තැම්බූ රතු කැකුළු පිට්ටු සහ රසවත් කළු කඩල කරිය."
-      }
-    },
-    {
-      id: "string-hopper-feast",
-      name: "Ceylon String Hoppers & Kiri Hodi",
-      tamilName: "இடியாப்பம் மற்றும் சொதி",
-      sinhalaName: "ඉඳිආප්ප සහ කිරි හොදි",
-      category: "breakfast",
-      categoryLabel: { en: "Royal Breakfast", ta: "காலை உணவு", si: "උදෑසන ආහාර" },
-      priceFormatted: "LKR 1,350",
-      isVeg: true,
-      image: "images/story_string_hoppers.jpg",
-      description: {
-        en: "Hand-pressed delicate rice noodle nests accompanied by rich coconut milk kiri hodi, tempered shallot sambol, and spicy pol sambol.",
-        ta: "மென்மையான கைவினை இடியாப்பம், தேங்காய்ப்பால் சொதி மற்றும் காரசாரமான சம்பலுடன்.",
-        si: "නැවුම් ඉඳිආප්ප, පොල්කිරි හොදි සහ පොල් සම්බෝල සමඟ."
-      }
-    },
-    {
-      id: "royal-thali-feast",
-      name: "The Royal 12-Curry Grand Feast",
-      tamilName: "ராஜபோக 12 கறி பெருவிருந்து",
-      sinhalaName: "රාජකීය 12 ව්‍යංජන භෝජනය",
-      category: "feasts",
-      categoryLabel: { en: "Coastal Feasts", ta: "பெருவிருந்து", si: "රාජකීය භෝජන" },
-      priceFormatted: "LKR 3,450",
-      isVeg: false,
-      image: "images/story_feast.jpg",
-      description: {
-        en: "An opulent multi-course ancestral banquet served with heirloom Samba rice, Jaffna crab curry, slow-cooked mutton, and 9 artisanal vegetarian accompaniments.",
-        ta: "சம்பா அரிசி சோறு, யாழ்ப்பாண நண்டுக் கறி, ஆட்டிறைச்சிக் குழம்பு மற்றும் 9 வகை பாரம்பரிய காய்கறி கூட்டுகளுடன் கூடிய பெருவிருந்து.",
-        si: "සුවඳැති සම්බා බත්, යාපනය කකුළු කරිය සහ එළවළු ව්‍යංජන 9ක් ඇතුළත් රාජකීය භෝජන සංග්‍රහය."
-      }
-    },
-    {
-      id: "jaffna-crab-koththu",
-      name: "Artisanal Jaffna Lagoon Crab Koththu",
-      tamilName: "யாழ்ப்பாண நண்டு கொத்து ரொட்டி",
-      sinhalaName: "යාපනය කකුළු කොත්තු",
-      category: "feasts",
-      categoryLabel: { en: "Coastal Feasts", ta: "பெருவிருந்து", si: "රාජකීය භෝජන" },
-      priceFormatted: "LKR 2,850",
-      isVeg: false,
-      image: "images/gallery_koththu.jpg",
-      description: {
-        en: "Handmade godamba roti shredded on heavy cast iron with fresh Bolgoda lagoon crab meat, farm eggs, curry leaves, and rich roasted gravy.",
-        ta: "பொரித்த நண்டு இறைச்சி, முட்டை மற்றும் வாசனை மசாலாக்கள் சேர்த்து சூடான தவா மீது கொத்தப்பட்ட ருசியான கொத்து.",
-        si: "නැවුම් කකුළු මස් සහ කුළුබඩු මිශ්‍ර කර සාදන ලද සුවිශේෂී කොත්තු."
-      }
-    },
-    {
-      id: "royal-payasam",
-      name: "Elachi & Cashew Paal Payasam",
-      tamilName: "ஏலக்காய் முந்திரி பால் பாயாசம்",
-      sinhalaName: "කජු සහ එනසාල් පාල් පායාසම්",
-      category: "beverages",
-      categoryLabel: { en: "Sweets & Beverages", ta: "பானங்கள் & இனிப்புகள்", si: "පැණිරස සහ බීම" },
-      priceFormatted: "LKR 850",
-      isVeg: true,
-      image: "images/story_payasam.jpg",
-      description: {
-        en: "Slow-reduced country milk infused with fragrant cardamom pods, roasted cashews, golden raisins, and pure palm sugar.",
-        ta: "பசுவின் தூய பால், ஏலக்காய், வறுத்த முந்திரி மற்றும் பனங்கற்கண்டு சேர்த்து காய்ச்சிய தெய்வீக இனிப்பு.",
-        si: "එනසාල් සහ බැදපු කජු මිශ්‍ර කර උකු වන තුරු පිසින ලද රසවත් පායාසම්."
-      }
-    },
-    {
-      id: "filter-coffee",
-      name: "Misty Hills Kumbuk Filter Coffee",
-      tamilName: "பாரம்பரிய பில்டர் காபி",
-      sinhalaName: "පාරම්පරික ෆිල්ටර් කෝපි",
-      category: "beverages",
-      categoryLabel: { en: "Sweets & Beverages", ta: "பானங்கள் & இனிப்புகள்", si: "පැණිරස සහ බීම" },
-      priceFormatted: "LKR 650",
-      isVeg: true,
-      image: "images/filter_coffee.jpg",
-      description: {
-        en: "Dark roasted Ceylon arabica and peaberry beans brewed in traditional brass filters, served frothy in authentic brass dabarah sets.",
-        ta: "பித்தளை டபரா செட்டில் நுரை பொங்க பரிமாறப்படும் சுடச்சுட வாசனையான பில்டர் காபி.",
-        si: "පිත්තල කෝප්පයක පෙන උතුරන්නට පිළිගන්වන උසස් තත්ත්වයේ ෆිල්ටර් කෝපි."
-      }
-    }
-  ];
+  // No hardcoded menu items — all data comes from Google Sheet via SheetDB
+  const MENU_ITEMS = [];
 
   const EXPERIENCES = [
     {
@@ -833,12 +689,16 @@
   function setupStoryScrollObserver() {}
 
   // 4. FOOD MENU EXPLORER & GOOGLE SHEETS SYNC (SHEETDB)
-  let currentMenuItems = [...MENU_ITEMS];
+  let currentMenuItems = [];
 
   // Fetch Menu Items from Google Sheet via SheetDB
   async function loadMenu() {
     try {
-      const response = await fetch('https://sheetdb.io/api/v1/vg2tonpiqw1vf?sheet=menu');
+      // Add timestamp to URL so browser never uses cached old data
+      const cacheBuster = '?_t=' + Date.now();
+      const response = await fetch('https://sheetdb.io/api/v1/vg2tonpiqw1vf' + cacheBuster, {
+        cache: 'no-store'
+      });
       const menuData = await response.json();
       console.log('Fetched menuData from SheetDB:', menuData);
 
@@ -923,7 +783,7 @@
       });
     }
 
-    renderFoodMenu();
+    // Show loading state first, then load from Google Sheet
     loadMenu();
   }
 
@@ -1575,7 +1435,7 @@
     });
   }
 
-  // 9. GOOGLE REVIEWS & INTERACTIVE WRITE-A-REVIEW FORM
+  // 9. GOOGLE REVIEWS - Fetch from Sheet & Submit to Sheet
   function initCustomerReviews() {
     const starPicker = document.getElementById('star-picker');
     const ratingInput = document.getElementById('selected-rating-value');
@@ -1587,6 +1447,7 @@
     const btnText = document.getElementById('review-btn-text');
     const btnSpinner = document.getElementById('review-btn-spinner');
     const dynamicContainer = document.getElementById('dynamic-reviews-container');
+    const loadingEl = document.getElementById('reviews-loading');
 
     const modal = document.getElementById('review-success-modal');
     const modalAuthor = document.getElementById('review-modal-author');
@@ -1603,9 +1464,115 @@
       5: "5 / 5 (Excellent)"
     };
 
+    // SheetDB endpoint for reviews sheet
+    const REVIEWS_SHEET_URL = 'https://sheetdb.io/api/v1/vg2tonpiqw1vf?sheet=reviews';
+
     let currentRating = 5;
 
-    // Helper to render star colors
+    // Helper: get initials from name
+    function getInitials(name) {
+      const parts = (name || '').trim().split(/\s+/);
+      if (parts.length >= 2) return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+      return (name || 'KV').substring(0, 2).toUpperCase();
+    }
+
+    // Helper: escape HTML to prevent XSS
+    function escapeHtml(str) {
+      return (str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // Render one review card into the container
+    function renderReviewCard(rev, isNew = false) {
+      if (!dynamicContainer) return;
+      const card = document.createElement('div');
+      const ratingNum = parseInt(rev.rating, 10) || 5;
+      const starFull = '★'.repeat(Math.min(ratingNum, 5));
+      const starEmpty = '☆'.repeat(Math.max(0, 5 - ratingNum));
+      const initials = getInitials(rev.name);
+      const source = rev.source || 'Website';
+      const isGoogle = source === 'Google';
+
+      card.className = `p-6 rounded-2xl bg-[#0E1D18]/90 border ${isNew ? 'border-[#D4AF37]/60 ring-1 ring-[#D4AF37]' : 'border-neutral-800 hover:border-[#D4AF37]/40'} transition-all shadow-xl space-y-3`;
+      card.innerHTML = `
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-[#162E25] to-[#25503F] border border-[#D4AF37]/50 flex items-center justify-center font-serif-luxury text-sm font-bold text-[#E6C875]">
+              ${initials}
+            </div>
+            <div>
+              <div class="flex items-center gap-2">
+                <h4 class="font-bold text-sm text-white">${escapeHtml(rev.name)}</h4>
+                <span class="px-2 py-0.5 rounded-full ${isGoogle ? 'bg-blue-900/40 text-blue-300 border-blue-700/40' : 'bg-[#162E25] text-[#E6C875] border-[#3B7032]'} text-[10px] font-mono border">${isGoogle ? 'Google' : 'Website'}</span>
+              </div>
+              <div class="flex items-center gap-1.5 text-[10px] text-neutral-400">
+                <span class="text-[#06C167]">✓</span>
+                <span>Verified Diner • ${escapeHtml(rev.date || 'Recent')}</span>
+              </div>
+            </div>
+          </div>
+          <div class="flex items-center gap-1">
+            <div class="text-[#D4AF37] text-sm">${starFull}<span class="text-neutral-600">${starEmpty}</span></div>
+            <span class="text-xs font-mono text-neutral-400 font-semibold ml-1">${ratingNum}.0</span>
+          </div>
+        </div>
+        <p class="text-neutral-200 text-sm font-light leading-relaxed italic">
+          "${escapeHtml(rev.review)}"
+        </p>
+      `;
+
+      if (isNew) {
+        // New reviews go to top
+        if (loadingEl) loadingEl.remove();
+        dynamicContainer.prepend(card);
+      } else {
+        dynamicContainer.appendChild(card);
+      }
+    }
+
+    // Load all reviews from Google Sheet on page load
+    async function loadReviews() {
+      try {
+        const url = REVIEWS_SHEET_URL + '&_t=' + Date.now();
+        const res = await fetch(url, { cache: 'no-store' });
+        const data = await res.json();
+
+        // Hide loading spinner
+        if (loadingEl) loadingEl.remove();
+
+        if (Array.isArray(data) && data.length > 0) {
+          // Show newest first
+          const sorted = [...data].reverse();
+          sorted.forEach((row) => {
+            if (row.name && (row.comment || row.review)) {
+              renderReviewCard({
+                name: row.name,
+                rating: row.rating || 5,
+                review: row.comment || row.review || '',
+                date: row.date || '',
+                source: row.source || 'Website'
+              }, false);
+            }
+          });
+        } else {
+          // No reviews yet
+          if (dynamicContainer) {
+            dynamicContainer.innerHTML = '<p class="text-neutral-400 text-sm py-4">No reviews yet. Be the first to review!</p>';
+          }
+        }
+      } catch (err) {
+        console.warn('Could not load reviews from Google Sheet:', err);
+        if (loadingEl) loadingEl.remove();
+        if (dynamicContainer) {
+          dynamicContainer.innerHTML = '<p class="text-neutral-400 text-sm py-4">Could not load reviews right now.</p>';
+        }
+      }
+    }
+
+    // Star picker UI
     function updateStarDisplay(val) {
       if (!starPicker) return;
       const stars = starPicker.querySelectorAll('.star-btn');
@@ -1619,34 +1586,24 @@
           btn.classList.add('text-neutral-600');
         }
       });
-      if (captionEl) {
-        captionEl.textContent = ratingDescriptions[val] || `${val} / 5`;
-      }
+      if (captionEl) captionEl.textContent = ratingDescriptions[val] || `${val} / 5`;
     }
 
     if (starPicker) {
-      const starBtns = starPicker.querySelectorAll('.star-btn');
-      starBtns.forEach((btn) => {
+      starPicker.querySelectorAll('.star-btn').forEach((btn) => {
         const val = parseInt(btn.getAttribute('data-value'), 10);
-        btn.addEventListener('mouseenter', () => {
-          updateStarDisplay(val);
-        });
+        btn.addEventListener('mouseenter', () => updateStarDisplay(val));
         btn.addEventListener('click', () => {
           currentRating = val;
           if (ratingInput) ratingInput.value = val;
           updateStarDisplay(val);
         });
       });
-
-      starPicker.addEventListener('mouseleave', () => {
-        updateStarDisplay(currentRating);
-      });
-
-      // Initial visual state
+      starPicker.addEventListener('mouseleave', () => updateStarDisplay(currentRating));
       updateStarDisplay(currentRating);
     }
 
-    // Modal popup helpers
+    // Modal helpers
     function openModal(author, rating, comment) {
       if (modalAuthor) modalAuthor.textContent = author;
       if (modalRating) modalRating.textContent = '★'.repeat(rating) + ' ' + `${rating}.0 / 5.0`;
@@ -1657,7 +1614,6 @@
         document.body.style.overflow = 'hidden';
       }
     }
-
     function closeModal() {
       if (modal) {
         modal.classList.add('hidden');
@@ -1665,177 +1621,76 @@
         document.body.style.overflow = '';
       }
     }
-
     if (closeBtn) closeBtn.addEventListener('click', closeModal);
     if (continueBtn) continueBtn.addEventListener('click', closeModal);
-    if (modal) {
-      modal.addEventListener('click', (e) => {
-        if (e.target === modal) closeModal();
-      });
-    }
+    if (modal) modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
     window.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && modal && !modal.classList.contains('hidden')) {
-        closeModal();
-      }
+      if (e.key === 'Escape' && modal && !modal.classList.contains('hidden')) closeModal();
     });
 
-    // Helper to generate initials for avatar
-    function getInitials(name) {
-      const parts = name.trim().split(/\s+/);
-      if (parts.length >= 2) {
-        return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
-      }
-      return name.substring(0, 2).toUpperCase() || 'KV';
-    }
+    // Form submit → POST to Google Sheet
+    if (form) {
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
 
-    function escapeHtml(str) {
-      return (str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
+        const name = nameInput?.value?.trim() || '';
+        const comment = commentInput?.value?.trim() || '';
+        const rating = parseInt(ratingInput?.value || currentRating, 10) || 5;
+        if (!name || !comment) return;
 
-    // Render a review card into the dynamic container
-    function renderReviewCard(rev, isNew = false) {
-      if (!dynamicContainer) return;
-      const card = document.createElement('div');
-      card.className = `p-6 rounded-2xl bg-[#0E1D18]/95 border border-[#D4AF37]/50 transition-all shadow-xl space-y-3 ${isNew ? 'ring-1 ring-[#D4AF37]' : ''}`;
-      
-      const starString = '★'.repeat(rev.rating) + '☆'.repeat(Math.max(0, 5 - rev.rating));
-      const initials = getInitials(rev.name);
+        const now = new Date();
+        const submissionDate = now.toISOString().replace('T', ' ').substring(0, 19);
+        const displayDate = now.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 
-      card.innerHTML = `
-        <div class="flex items-center justify-between flex-wrap gap-2">
-          <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-[#162E25] to-[#25503F] border border-[#D4AF37]/60 flex items-center justify-center font-serif-luxury text-sm font-bold text-[#E6C875]">
-              ${initials}
-            </div>
-            <div>
-              <div class="flex items-center gap-2">
-                <h4 class="font-bold text-sm text-white">${escapeHtml(rev.name)}</h4>
-                <span class="px-2 py-0.5 rounded-full bg-[#162E25] text-[#E6C875] text-[10px] font-mono border border-[#3B7032]">Website Diner</span>
-              </div>
-              <div class="flex items-center gap-1.5 text-[10px] text-neutral-400">
-                <span class="text-[#06C167]">✓</span>
-                <span>Verified Diner Feedback • ${escapeHtml(rev.date || 'Recent')}</span>
-              </div>
-            </div>
-          </div>
-          <div class="flex items-center gap-1">
-            <div class="text-[#D4AF37] text-sm">${starString}</div>
-            <span class="text-xs font-mono text-neutral-400 font-semibold ml-1">${rev.rating}.0</span>
-          </div>
-        </div>
-        <p class="text-neutral-200 text-sm font-light leading-relaxed italic">
-          "${escapeHtml(rev.review)}"
-        </p>
-      `;
+        // Show loading state
+        if (submitBtn) submitBtn.disabled = true;
+        if (btnSpinner) btnSpinner.classList.remove('hidden');
+        if (btnText) btnText.textContent = 'Saving Review...';
 
-      dynamicContainer.prepend(card);
-    }
-
-    // Load any existing user reviews from LocalStorage
-    try {
-      const storedReviews = JSON.parse(localStorage.getItem('sri_kandan_submitted_reviews') || '[]');
-      storedReviews.forEach((r) => renderReviewCard(r, false));
-    } catch (e) {
-      console.warn('Could not read reviews from localStorage:', e);
-    }
-
-    if (!form) return;
-
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
-
-      const name = nameInput?.value?.trim() || '';
-      const comment = commentInput?.value?.trim() || '';
-      const rating = parseInt(ratingInput?.value || currentRating, 10) || 5;
-
-      if (!name || !comment) return;
-
-      const submissionDate = new Date().toISOString().replace('T', ' ').substring(0, 19);
-      const displayDate = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
-
-      // Button loading state
-      if (submitBtn) submitBtn.disabled = true;
-      if (btnSpinner) btnSpinner.classList.remove('hidden');
-      if (btnText) btnText.textContent = 'Submitting Review...';
-
-      const reviewObject = {
-        name: name,
-        rating: rating,
-        review: comment,
-        date: displayDate,
-        submission_date: submissionDate,
-        sheet: RESTAURANT_INFO.sheetDbReviewsSheetName || 'SriKandanVillas_Reviews'
-      };
-
-      // 1. Save to LocalStorage immediately
-      try {
-        const stored = JSON.parse(localStorage.getItem('sri_kandan_submitted_reviews') || '[]');
-        stored.push(reviewObject);
-        localStorage.setItem('sri_kandan_submitted_reviews', JSON.stringify(stored));
-      } catch (err) {
-        console.warn('LocalStorage review save error:', err);
-      }
-
-      // 2. Render review into UI immediately
-      renderReviewCard(reviewObject, true);
-
-      // 3. Submit to SheetDB (Google Sheets) targeting sheet `SriKandanVillas_Reviews`
-      const sheetDbUrl = RESTAURANT_INFO.sheetDbApiUrl || 'https://sheetdb.io/api/v1/srikandan_loyalty';
-      const sheetName = RESTAURANT_INFO.sheetDbReviewsSheetName || 'SriKandanVillas_Reviews';
-      const fullEndpoint = sheetDbUrl.includes('?')
-        ? `${sheetDbUrl}&sheet=${encodeURIComponent(sheetName)}`
-        : `${sheetDbUrl}?sheet=${encodeURIComponent(sheetName)}`;
-
-      const postData = {
-        data: [
-          {
-            name: name,
-            rating: rating,
-            review: comment,
-            date: submissionDate
+        // POST to Google Sheet via SheetDB
+        try {
+          const res = await fetch('https://sheetdb.io/api/v1/vg2tonpiqw1vf?sheet=reviews', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify({
+              data: [{
+                name: name,
+                rating: rating,
+                comment: comment,
+                date: displayDate,
+                submission_date: submissionDate,
+                source: 'Website'
+              }]
+            })
+          });
+          if (res.ok) {
+            console.log('Review saved to Google Sheet successfully.');
+          } else {
+            console.warn('SheetDB review POST status:', res.status);
           }
-        ]
-      };
-
-      try {
-        const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 6000);
-
-        const response = await fetch(fullEndpoint, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Accept': 'application/json'
-          },
-          body: JSON.stringify(postData),
-          signal: controller.signal
-        });
-        clearTimeout(timeoutId);
-
-        if (response.ok) {
-          console.log('Successfully saved review to Google Sheet via SheetDB:', sheetName);
-        } else {
-          console.warn('SheetDB review submission status:', response.status);
+        } catch (err) {
+          console.warn('Could not save review to Google Sheet:', err.message);
         }
-      } catch (err) {
-        console.info('SheetDB notice (review saved in local backup):', err.message);
-      } finally {
+
+        // Show review in UI immediately (no need to reload)
+        renderReviewCard({ name, rating, review: comment, date: displayDate, source: 'Website' }, true);
+
+        // Reset form
         if (submitBtn) submitBtn.disabled = false;
         if (btnSpinner) btnSpinner.classList.add('hidden');
-        if (btnText) btnText.textContent = 'Submit Customer Review';
-
+        if (btnText) btnText.textContent = 'Submit Review';
         form.reset();
         currentRating = 5;
         if (ratingInput) ratingInput.value = 5;
         updateStarDisplay(5);
 
+        // Show success popup
         openModal(name, rating, comment);
-      }
-    });
+      });
+    }
+
+    // Load existing reviews from Google Sheet
+    loadReviews();
   }
 
   // 10. BOOTSTRAP INITIALIZATION
