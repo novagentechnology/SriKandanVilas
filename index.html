@@ -109,13 +109,48 @@
 
       <!-- Right Controls: Language Selector & Primary Offers Club CTA -->
       <div class="hidden md:flex items-center gap-3.5 shrink-0">
-        <!-- Trilingual Switcher -->
-        <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#10211B]/90 border border-neutral-800 text-xs shadow-inner">
-          <button type="button" data-lang="en" class="lang-btn px-2 py-0.5 rounded transition-colors text-brass-400 font-semibold border-b border-brass-400">EN</button>
-          <span class="text-neutral-600">|</span>
-          <button type="button" data-lang="ta" class="lang-btn px-2 py-0.5 rounded transition-colors text-neutral-400 hover:text-white">தமிழ்</button>
-          <span class="text-neutral-600">|</span>
-          <button type="button" data-lang="si" class="lang-btn px-2 py-0.5 rounded transition-colors text-neutral-400 hover:text-white">සිංහල</button>
+        <!-- Trilingual Dropdown -->
+        <div class="relative" id="lang-dropdown-wrapper">
+          <button 
+            type="button" 
+            id="lang-dropdown-toggle" 
+            class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#10211B]/95 border border-neutral-800 text-xs text-neutral-200 hover:text-[#E6C875] hover:border-[#D4AF37]/40 transition-all shadow-inner focus:outline-none"
+            aria-haspopup="true"
+            aria-expanded="false"
+            aria-label="Select Language">
+            <span class="text-xs">🌐</span>
+            <span id="current-lang-label" class="font-semibold text-white tracking-wider">English</span>
+            <svg id="lang-dropdown-chevron" class="w-3 h-3 text-neutral-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </button>
+
+          <!-- Dropdown List -->
+          <div 
+            id="lang-dropdown-menu" 
+            class="hidden absolute right-0 mt-2 w-36 rounded-2xl bg-[#0E1D18] border border-[#D4AF37]/30 shadow-2xl p-1.5 z-50 backdrop-blur-xl">
+            <button 
+              type="button" 
+              data-lang="en" 
+              class="lang-btn w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs text-left transition-all hover:bg-[#162E25]">
+              <span class="font-medium">English</span>
+              <span class="text-[10px] text-neutral-400 font-mono">EN</span>
+            </button>
+            <button 
+              type="button" 
+              data-lang="ta" 
+              class="lang-btn w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs text-left transition-all hover:bg-[#162E25]">
+              <span class="font-medium">தமிழ்</span>
+              <span class="text-[10px] text-neutral-400 font-mono">TA</span>
+            </button>
+            <button 
+              type="button" 
+              data-lang="si" 
+              class="lang-btn w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs text-left transition-all hover:bg-[#162E25]">
+              <span class="font-medium">සිංහල</span>
+              <span class="text-[10px] text-neutral-400 font-mono">SI</span>
+            </button>
+          </div>
         </div>
 
         <!-- Offers Club Highlight Button (Single, Non-duplicate Action) -->
