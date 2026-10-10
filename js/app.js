@@ -21,9 +21,10 @@
     pickMeUrl: "https://pickme-app-sl.onelink.me/Fore/xlpguh0n",
     directWhatsAppUrl: "https://wa.me/94775124170?text=Hello%20Sri%20Kandan%20Villas%2C%20I%20would%20like%20to%20place%20a%20takeout%20%2F%20direct%20food%20order.",
     coordinates: { lat: 6.7725, lng: 79.8912 },
-    sheetDbApiUrl: "https://sheetdb.io/api/v1/srikandan_loyalty",
+    sheetDbApiUrl: "https://sheetdb.io/api/v1/vg2tonpiqw1vf",
     sheetDbSheetName: "SriKandanVillas_Customers",
-    sheetDbReviewsSheetName: "SriKandanVillas_Reviews",
+    sheetDbReviewsSheetName: "reviews",
+    sheetDbMenuSheetName: "menu",
     googleRating: 4.9,
     googleReviewCount: 8,
     googleMapsUrl: "https://maps.app.goo.gl/DDL94U6jZL4suUqe8"
@@ -831,7 +832,66 @@
 
   function setupStoryScrollObserver() {}
 
-  // 4. FOOD MENU EXPLORER
+  // 4. FOOD MENU EXPLORER & GOOGLE SHEETS SYNC (SHEETDB)
+  let currentMenuItems = [...MENU_ITEMS];
+
+  // Fetch Menu Items from Google Sheet via SheetDB
+  async function loadMenu() {
+    try {
+      const response = await fetch('https://sheetdb.io/api/v1/vg2tonpiqw1vf?sheet=menu');
+      const menuData = await response.json();
+      console.log('Fetched menuData from SheetDB:', menuData);
+
+      if (Array.isArray(menuData) && menuData.length > 0) {
+        const catMap = {
+          dosas: { en: "Dosas", ta: "தோசை", si: "තෝසේ" },
+          breakfast: { en: "Breakfast", ta: "காலை உணவு", si: "උදෑසන ආහාර" },
+          feasts: { en: "Meals & Rice", ta: "சாப்பாடு", si: "බත් සහ ව්‍යංජන" },
+          beverages: { en: "Drinks & Desserts", ta: "பானங்கள்", si: "බීම සහ අතුරුපස" }
+        };
+
+        const defaultImages = {
+          dosas: 'images/ghee_dosa.jpg',
+          breakfast: 'images/idli_vada.jpg',
+          feasts: 'images/story_feast.jpg',
+          beverages: 'images/filter_coffee.jpg'
+        };
+
+        const validItems = menuData
+          .filter((row) => row.name && String(row.name).trim() !== '')
+          .map((row, idx) => {
+            const rawCat = (row.category || 'dosas').toLowerCase().trim();
+            const rawPrice = String(row.price || '').trim();
+            const formattedPrice = rawPrice.startsWith('LKR') ? rawPrice : (rawPrice ? `LKR ${rawPrice}` : 'LKR 950');
+
+            return {
+              id: row.id || `sheet-item-${idx}`,
+              name: row.name,
+              tamilName: row.tamil_name || row.name,
+              sinhalaName: row.sinhala_name || row.name,
+              category: rawCat,
+              categoryLabel: catMap[rawCat] || { en: "Special", ta: "சிறப்பு", si: "විශේෂ" },
+              priceFormatted: formattedPrice,
+              isVeg: row.is_veg !== undefined ? (String(row.is_veg).toLowerCase() === 'true' || String(row.is_veg) === '1') : true,
+              image: (row.image_url && String(row.image_url).trim() !== '') ? row.image_url.trim() : (defaultImages[rawCat] || 'images/ghee_dosa.jpg'),
+              description: {
+                en: row.description || 'Prepared fresh daily with authentic ingredients and traditional spices.',
+                ta: row.description_ta || row.description || 'சுவையான பாரம்பரிய உணவு.',
+                si: row.description_si || row.description || 'නැවුම් රසවත් ආහාරයක්.'
+              }
+            };
+          });
+
+        if (validItems.length > 0) {
+          currentMenuItems = validItems;
+          renderFoodMenu();
+        }
+      }
+    } catch (error) {
+      console.warn('Notice: Using default menu items, error fetching from SheetDB:', error);
+    }
+  }
+
   function initFoodExplorer() {
     const filterButtons = document.querySelectorAll('.menu-filter-btn');
     const toggleMenuBtn = document.getElementById('menu-expand-btn');
@@ -864,6 +924,7 @@
     }
 
     renderFoodMenu();
+    loadMenu();
   }
 
   function renderFoodMenu() {
@@ -872,9 +933,9 @@
     if (!container) return;
 
     const lang = getLanguage();
-    let filtered = MENU_ITEMS;
+    let filtered = currentMenuItems;
     if (activeCategory !== 'all') {
-      filtered = MENU_ITEMS.filter((item) => item.category === activeCategory);
+      filtered = currentMenuItems.filter((item) => item.category === activeCategory);
     }
 
     const itemsToShow = isMenuExpanded ? filtered : filtered.slice(0, 6);
@@ -1795,13 +1856,15 @@
   }
 
   // Export for external hooks
+  window.loadMenu = loadMenu;
   window.KandanApp = {
     FOOD_STORY_STEPS,
     MENU_ITEMS,
     RESTAURANT_INFO,
     GALLERY_ITEMS,
     setLanguage,
-    openReservationModal
+    openReservationModal,
+    loadMenu
   };
 
 })();
