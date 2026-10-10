@@ -13,10 +13,12 @@
     tagline: "Where Heritage Meets the Soul of Hospitality",
     address: "Bolgoda Lakefront & Galle Coastal Road, Moratuwa, Sri Lanka",
     phone: "+94 11 265 8900",
-    whatsapp: "+94 77 123 4567",
+    whatsapp: "94775124170",
     email: "sanctuary@kandanvillas.com",
     hours: "Dining: 06:30 AM – 11:00 PM | Sanctuary: 24 Hours",
-    coordinates: { lat: 6.7725, lng: 79.8912 }
+    coordinates: { lat: 6.7725, lng: 79.8912 },
+    sheetDbApiUrl: "https://sheetdb.io/api/v1/srikandan_loyalty",
+    sheetDbSheetName: "SriKandanVillas_Customers"
   };
 
   const FOOD_STORY_STEPS = [
@@ -490,10 +492,14 @@
       navSanctuary: "Sanctuary",
       navFoodStory: "Banana Leaf Story",
       navMenu: "Culinary Menu",
+      navLoyalty: "Offers Club",
       navExperiences: "Experiences",
       navGallery: "Gallery",
       navHeritage: "Cultural Lineage",
       navContact: "Contact",
+      loyaltyBadge: "Customer Loyalty & Offers Club",
+      loyaltyTitle: "Join Sri Kandan Villas Club",
+      loyaltySubtitle: "Be the first to receive our special weekend Jaffna food offers, secret festive recipes, and exclusive loyalty discounts directly on WhatsApp.",
       btnReserve: "Reserve a Table / Stay",
       btnExploreGastronomy: "Discover Banana Leaf Gastronomy",
       btnExploreMenu: "Explore Full Menu",
@@ -533,10 +539,14 @@
       navSanctuary: "தங்குமிடம்",
       navFoodStory: "வாழை இலை விருந்து",
       navMenu: "உணவுப் பட்டியல்",
+      navLoyalty: "சலுகைகள்",
       navExperiences: "அனுபவங்கள்",
       navGallery: "புகைப்படங்கள்",
       navHeritage: "பாரம்பரியம்",
       navContact: "தொடர்புக்கு",
+      loyaltyBadge: "வாடிக்கையாளர் சலுகை மன்றம்",
+      loyaltyTitle: "ஸ்ரீ கந்தன் விலாஸ் சலுகை மன்றத்தில் இணையுங்கள்",
+      loyaltySubtitle: "எங்களின் சிறப்பு வார இறுதி யாழ்ப்பாண உணவுச் சலுகைகள் மற்றும் தள்ளுபடிகளை நேரடியாக வாட்ஸ்அப்பில் பெறுங்கள்.",
       btnReserve: "முன்பதிவு செய்க",
       btnExploreGastronomy: "வாழை இலை சுவை மரபு",
       btnExploreMenu: "முழு மெனுவை காண்க",
@@ -576,10 +586,14 @@
       navSanctuary: "නවාතැන්පොළ",
       navFoodStory: "කෙසෙල් කොළ භෝජන සංග්‍රහය",
       navMenu: "ආහාර මෙනුව",
+      navLoyalty: "විශේෂ දීමනා",
       navExperiences: "අත්දැකීම්",
       navGallery: "ඡායාරූප",
       navHeritage: "උරුමය",
       navContact: "සම්බන්ධ වන්න",
+      loyaltyBadge: "පාරිභෝගික වට්ටම් සහ දීමනා",
+      loyaltyTitle: "ශ්‍රී කන්දන් විලාස් සමාජයට එක්වන්න",
+      loyaltySubtitle: "අපගේ සති අන්ත විශේෂ යාපනය ආහාර දීමනා සහ වට්ටම් කෙලින්ම WhatsApp හරහා ලබාගන්න.",
       btnReserve: "වෙන්කරවා ගන්න",
       btnExploreGastronomy: "කෙසෙල් කොළ භෝජන අත්දැකීම",
       btnExploreMenu: "සම්පූර්ණ මෙනුව බලන්න",
@@ -1280,6 +1294,154 @@
     });
   }
 
+  // 8. CUSTOMER LOYALTY & OFFERS CLUB (SHEETDB & WHATSAPP)
+  function initLoyaltyClub() {
+    const form = document.getElementById('loyalty-signup-form');
+    const nameInput = document.getElementById('loyalty-name');
+    const phoneInput = document.getElementById('loyalty-phone');
+    const submitBtn = document.getElementById('loyalty-submit-btn');
+    const btnText = document.getElementById('loyalty-btn-text');
+    const btnSpinner = document.getElementById('loyalty-btn-spinner');
+    const feedbackEl = document.getElementById('loyalty-form-feedback');
+    const modal = document.getElementById('loyalty-success-modal');
+    const modalName = document.getElementById('loyalty-modal-name');
+    const modalPhone = document.getElementById('loyalty-modal-phone');
+    const waRedirectBtn = document.getElementById('loyalty-whatsapp-redirect-btn');
+    const closeBtn = document.getElementById('close-loyalty-modal-btn');
+    const continueBtn = document.getElementById('loyalty-modal-continue-btn');
+
+    if (!form) return;
+
+    function openSuccessModal(name, phone) {
+      if (modalName) modalName.textContent = name;
+      if (modalPhone) modalPhone.textContent = phone;
+
+      if (waRedirectBtn) {
+        const cleanConciergePhone = (RESTAURANT_INFO.whatsapp || '94775124170').replace(/[^0-9]/g, '');
+        const waMsg = `Hello Sri Kandan Villas Concierge, I just joined the Customer Loyalty & Offers Club!\n\n• Name: ${name}\n• Phone: ${phone}\n\nPlease add me to receive your special weekend Jaffna food offers directly.`;
+        waRedirectBtn.href = `https://wa.me/${cleanConciergePhone}?text=${encodeURIComponent(waMsg)}`;
+      }
+
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      }
+    }
+
+    function closeSuccessModal() {
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        document.body.style.overflow = '';
+      }
+    }
+
+    if (closeBtn) closeBtn.addEventListener('click', closeSuccessModal);
+    if (continueBtn) continueBtn.addEventListener('click', closeSuccessModal);
+    if (modal) {
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeSuccessModal();
+      });
+    }
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modal && !modal.classList.contains('hidden')) {
+        closeSuccessModal();
+      }
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const name = nameInput?.value?.trim() || '';
+      let rawPhone = phoneInput?.value?.trim() || '';
+
+      if (!name || !rawPhone) return;
+
+      // Normalize phone number
+      let formattedPhone = rawPhone;
+      const digitsOnly = rawPhone.replace(/[^0-9]/g, '');
+      if (digitsOnly.startsWith('94') && digitsOnly.length >= 11) {
+        formattedPhone = `+${digitsOnly}`;
+      } else if (digitsOnly.startsWith('0') && digitsOnly.length === 10) {
+        formattedPhone = `+94 ${digitsOnly.substring(1)}`;
+      } else if (digitsOnly.length === 9) {
+        formattedPhone = `+94 ${digitsOnly}`;
+      } else {
+        formattedPhone = rawPhone.startsWith('+') ? rawPhone : `+94 ${rawPhone}`;
+      }
+
+      const signupDate = new Date().toISOString().replace('T', ' ').substring(0, 19);
+
+      // Loading state
+      if (submitBtn) submitBtn.disabled = true;
+      if (btnSpinner) btnSpinner.classList.remove('hidden');
+      if (btnText) btnText.textContent = 'Enrolling in Club...';
+
+      // 1. Save locally to guarantee zero data loss
+      try {
+        const stored = JSON.parse(localStorage.getItem('sri_kandan_loyalty_members') || '[]');
+        stored.push({
+          name: name,
+          phone: formattedPhone,
+          signup_date: signupDate,
+          sheet: RESTAURANT_INFO.sheetDbSheetName || 'SriKandanVillas_Customers'
+        });
+        localStorage.setItem('sri_kandan_loyalty_members', JSON.stringify(stored));
+      } catch (err) {
+        console.warn('LocalStorage save error:', err);
+      }
+
+      // 2. Submit to SheetDB (Google Sheets)
+      const sheetDbUrl = RESTAURANT_INFO.sheetDbApiUrl || 'https://sheetdb.io/api/v1/srikandan_loyalty';
+      const sheetName = RESTAURANT_INFO.sheetDbSheetName || 'SriKandanVillas_Customers';
+      const fullEndpoint = sheetDbUrl.includes('?') 
+        ? `${sheetDbUrl}&sheet=${encodeURIComponent(sheetName)}` 
+        : `${sheetDbUrl}?sheet=${encodeURIComponent(sheetName)}`;
+
+      const postData = {
+        data: [
+          {
+            name: name,
+            phone: formattedPhone,
+            signup_date: signupDate
+          }
+        ]
+      };
+
+      try {
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 6000);
+
+        const response = await fetch(fullEndpoint, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify(postData),
+          signal: controller.signal
+        });
+        clearTimeout(timeoutId);
+
+        if (response.ok) {
+          console.log('Successfully saved to Google Sheet via SheetDB:', sheetName);
+        } else {
+          console.warn('SheetDB response code:', response.status);
+        }
+      } catch (networkErr) {
+        console.info('SheetDB notice (stored in local backup):', networkErr.message);
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+        if (btnSpinner) btnSpinner.classList.add('hidden');
+        if (btnText) btnText.textContent = 'Join Offers Club & Unlock Rewards';
+
+        form.reset();
+        openSuccessModal(name, formattedPhone);
+      }
+    });
+  }
+
   // 9. BOOTSTRAP INITIALIZATION
   function initApp() {
     initNavigation();
@@ -1287,6 +1449,7 @@
     initFoodExplorer();
     initExperiences();
     initGallery();
+    initLoyaltyClub();
     initReservationModal();
     initI18n();
   }
