@@ -811,25 +811,9 @@
             </p>
           </div>
 
-          <div class="pt-2 flex items-center gap-4">
-            <button 
-              type="button" 
-              data-booking-type="dining" 
-              class="open-reservation-btn flex-1 py-3.5 px-6 rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#E6C875] text-[#0A1612] font-bold text-xs uppercase tracking-widest shadow-xl hover:scale-[1.02] transition-all text-center">
-              ${t.btnReserveBananaLeaf || 'Reserve Banana Leaf Table'}
-            </button>
-          </div>
-
         </div>
       `;
     }).join('');
-
-    cardsContainer.querySelectorAll('.open-reservation-btn').forEach((btn) => {
-      btn.addEventListener('click', (e) => {
-        e.preventDefault();
-        openReservationModal('dining');
-      });
-    });
 
     setupStoryScrollObserver();
   }
@@ -1080,27 +1064,11 @@
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
                 </svg>
               </a>
-              <button 
-                type="button" 
-                data-booking-type="dining" 
-                class="open-reservation-btn p-2 rounded-full bg-neutral-800 hover:bg-[#D4AF37] text-neutral-300 hover:text-[#07120E] transition-all"
-                title="Reserve Table">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
-                </svg>
-              </button>
             </div>
           </div>
         </div>
       `;
     }).join('');
-
-    container.querySelectorAll('.open-reservation-btn').forEach((btn) => {
-      btn.addEventListener('click', (e) => {
-        e.preventDefault();
-        openReservationModal('dining');
-      });
-    });
 
     if (toggleMenuBtn) {
       const span = toggleMenuBtn.querySelector('span');
@@ -1156,27 +1124,19 @@
               ${exp.description[lang] || exp.description.en}
             </p>
             <div class="pt-2">
-              <button 
-                type="button" 
-                data-booking-type="stay" 
-                class="open-reservation-btn inline-flex items-center gap-3 px-6 py-3 rounded-full border border-[#D4AF37] text-[#DFC07D] hover:bg-[#D4AF37] hover:text-[#07120E] font-medium text-xs uppercase tracking-widest transition-all">
-                <span>Inquire & Reserve</span>
+              <a 
+                href="#contact" 
+                class="inline-flex items-center gap-3 px-6 py-3 rounded-full border border-[#D4AF37] text-[#DFC07D] hover:bg-[#D4AF37] hover:text-[#07120E] font-medium text-xs uppercase tracking-widest transition-all">
+                <span>Inquire With Concierge</span>
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
                 </svg>
-              </button>
+              </a>
             </div>
           </div>
         </div>
       `;
     }).join('');
-
-    container.querySelectorAll('.open-reservation-btn').forEach((btn) => {
-      btn.addEventListener('click', (e) => {
-        e.preventDefault();
-        openReservationModal('stay');
-      });
-    });
   }
 
   // 5. ASYMMETRICAL MOSAIC GALLERY & LIGHTBOX
@@ -1347,90 +1307,10 @@
     if (counter) counter.textContent = `${String(currentLightboxIdx + 1).padStart(2, '0')} / ${String(activeGalleryItems.length).padStart(2, '0')}`;
   }
 
-  // 6. RESERVATION MODAL & WHATSAPP
-  let currentBookingType = 'dining';
-  function initReservationModal() {
-    const modal = document.getElementById('reservation-modal');
-    const closeBtn = document.getElementById('close-reservation-btn');
-    const form = document.getElementById('reservation-form');
-    const typeButtons = document.querySelectorAll('.booking-type-btn');
-
-    document.querySelectorAll('.open-reservation-btn').forEach((btn) => {
-      btn.addEventListener('click', (e) => {
-        e.preventDefault();
-        const type = btn.getAttribute('data-booking-type') || 'dining';
-        openReservationModal(type);
-      });
-    });
-
-    if (closeBtn && modal) {
-      closeBtn.addEventListener('click', closeReservationModal);
-      modal.addEventListener('click', (e) => {
-        if (e.target === modal) closeReservationModal();
-      });
-    }
-
-    typeButtons.forEach((b) => {
-      b.addEventListener('click', () => {
-        typeButtons.forEach((x) => x.classList.remove('active', 'bg-[#D4AF37]', 'text-[#0A1612]', 'font-bold'));
-        b.classList.add('active', 'bg-[#D4AF37]', 'text-[#0A1612]', 'font-bold');
-        currentBookingType = b.getAttribute('data-type') || 'dining';
-      });
-    });
-
-    if (form) {
-      form.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const name = document.getElementById('book-name')?.value || '';
-        const phone = document.getElementById('book-phone')?.value || '';
-        const date = document.getElementById('book-date')?.value || '';
-        const guests = document.getElementById('book-guests')?.value || '2';
-        const notes = document.getElementById('book-notes')?.value || '';
-
-        const whatsappText = `*KANDAN VILLAS RESERVATION REQUEST*%0A` +
-          `*Type:* ${currentBookingType === 'dining' ? 'Dining Reservation' : 'Sanctuary Stay'}%0A` +
-          `*Name:* ${encodeURIComponent(name)}%0A` +
-          `*Phone:* ${encodeURIComponent(phone)}%0A` +
-          `*Date:* ${encodeURIComponent(date)}%0A` +
-          `*Guests:* ${encodeURIComponent(guests)}%0A` +
-          `*Notes:* ${encodeURIComponent(notes)}`;
-
-        const cleanPhone = RESTAURANT_INFO.whatsapp.replace(/[^0-9]/g, '');
-        const whatsappUrl = `https://wa.me/${cleanPhone}?text=${whatsappText}`;
-
-        window.open(whatsappUrl, '_blank');
-        closeReservationModal();
-      });
-    }
-  }
-
-  function openReservationModal(type) {
-    currentBookingType = type || 'dining';
-    const modal = document.getElementById('reservation-modal');
-    if (modal) {
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-      document.body.style.overflow = 'hidden';
-
-      const typeBtns = modal.querySelectorAll('.booking-type-btn');
-      typeBtns.forEach((b) => {
-        if (b.getAttribute('data-type') === currentBookingType) {
-          b.classList.add('active', 'bg-[#D4AF37]', 'text-[#0A1612]', 'font-bold');
-        } else {
-          b.classList.remove('active', 'bg-[#D4AF37]', 'text-[#0A1612]', 'font-bold');
-        }
-      });
-    }
-  }
-
-  function closeReservationModal() {
-    const modal = document.getElementById('reservation-modal');
-    if (modal) {
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-      document.body.style.overflow = '';
-    }
-  }
+  // 6. RESERVATION MODAL (REMOVED)
+  function initReservationModal() {}
+  function openReservationModal() {}
+  function closeReservationModal() {}
 
   // 7. NAVIGATION & SCROLL
   function initNavigation() {

@@ -130,28 +130,9 @@ export function initFoodStory() {
             </p>
           </div>
 
-          <!-- Direct Reserve Button -->
-          <div class="pt-2 flex items-center gap-4">
-            <button 
-              type="button" 
-              data-booking-type="dining" 
-              class="open-reservation-btn flex-1 py-3.5 px-6 rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#E6C875] text-[#0A1612] font-bold text-xs uppercase tracking-widest shadow-xl hover:scale-[1.02] transition-all text-center">
-              Reserve Banana Leaf Table
-            </button>
-          </div>
-
         </div>
       `;
     }).join('');
-
-    // Re-attach modal trigger to newly generated buttons
-    cardsContainer.querySelectorAll('.open-reservation-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        document.getElementById('reservation-modal')?.classList.remove('hidden');
-        document.getElementById('reservation-modal')?.classList.add('flex');
-        document.body.style.overflow = 'hidden';
-      });
-    });
 
     setupIntersectionObserver();
   }

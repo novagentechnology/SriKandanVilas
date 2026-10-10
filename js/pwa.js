@@ -94,7 +94,7 @@
             Sri Kandan Villas App
           </h4>
           <p class="text-[11px] text-neutral-300 leading-tight">
-            Install on phone or tablet for offline menu & instant bookings
+            Install on phone or tablet for fast offline menu & cultural rituals
           </p>
         </div>
         <div class="flex items-center gap-2 flex-shrink-0">

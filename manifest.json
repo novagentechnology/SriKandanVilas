@@ -75,10 +75,10 @@
       ]
     },
     {
-      "name": "Reserve Table / Stay",
-      "short_name": "Reservation",
-      "description": "Concierge booking for dining & pavilion stay",
-      "url": "./index.html#sanctuary",
+      "name": "Sanctuary Experiences",
+      "short_name": "Experiences",
+      "description": "Cultural experiences and pavilion retreats",
+      "url": "./index.html#experiences",
       "icons": [
         {
           "src": "images/icon-192.png",

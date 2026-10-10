@@ -162,29 +162,11 @@ function initFoodExplorer() {
                 <svg class="w-4 h-4 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
                 </svg>
-              </a>
-              <button 
-                type="button" 
-                data-booking-type="dining" 
-                class="open-reservation-btn p-2 rounded-full bg-neutral-800 hover:bg-[#C5A059] text-neutral-300 hover:text-[#07120E] transition-all"
-                title="Reserve Table for this dish">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
-                </svg>
-              </button>
             </div>
           </div>
         </div>
       `;
     }).join('');
-
-    // Re-bind booking buttons
-    document.querySelectorAll('.open-reservation-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        document.getElementById('reservation-modal')?.classList.remove('hidden');
-        document.getElementById('reservation-modal')?.classList.add('flex');
-      });
-    });
 
     // Update expand button text
     if (toggleMenuBtn) {
@@ -274,15 +256,14 @@ function initExperiences() {
               ${exp.description[lang] || exp.description.en}
             </p>
             <div class="pt-2">
-              <button 
-                type="button" 
-                data-booking-type="stay" 
-                class="open-reservation-btn inline-flex items-center gap-3 px-6 py-3 rounded-full border border-[#C5A059] text-[#DFC07D] hover:bg-[#C5A059] hover:text-[#07120E] font-medium text-xs uppercase tracking-widest transition-all">
-                <span>Inquire & Reserve</span>
+              <a 
+                href="#contact" 
+                class="inline-flex items-center gap-3 px-6 py-3 rounded-full border border-[#C5A059] text-[#DFC07D] hover:bg-[#C5A059] hover:text-[#07120E] font-medium text-xs uppercase tracking-widest transition-all">
+                <span>Inquire With Concierge</span>
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
                 </svg>
-              </button>
+              </a>
             </div>
           </div>
         </div>
