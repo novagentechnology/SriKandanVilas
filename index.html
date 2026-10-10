@@ -102,8 +102,7 @@
       <nav class="hidden lg:flex items-center gap-7 xl:gap-9">
         <a href="#sanctuary" class="nav-link nav-link-hover text-xs uppercase tracking-widest text-[#FAF7F0]/80 hover:text-[#E6C875] transition-colors font-medium whitespace-nowrap" data-section="sanctuary" data-i18n="navSanctuary">Sanctuary</a>
         <a href="#culinary-menu" class="nav-link nav-link-hover text-xs uppercase tracking-widest text-[#FAF7F0]/80 hover:text-[#E6C875] transition-colors font-medium whitespace-nowrap" data-section="culinary-menu" data-i18n="navMenu">Menu</a>
-        <a href="#gallery" class="nav-link nav-link-hover text-xs uppercase tracking-widest text-[#FAF7F0]/80 hover:text-[#E6C875] transition-colors font-medium whitespace-nowrap" data-section="gallery" data-i18n="navGallery">Gallery</a>
-        <a href="#experiences" class="nav-link nav-link-hover text-xs uppercase tracking-widest text-[#FAF7F0]/80 hover:text-[#E6C875] transition-colors font-medium whitespace-nowrap" data-section="experiences" data-i18n="navExperiences">Experiences</a>
+        <a href="#reviews" class="nav-link nav-link-hover text-xs uppercase tracking-widest text-[#FAF7F0]/80 hover:text-[#E6C875] transition-colors font-medium whitespace-nowrap" data-section="reviews" data-i18n="navReviews">Reviews</a>
         <a href="#contact" class="nav-link nav-link-hover text-xs uppercase tracking-widest text-[#FAF7F0]/80 hover:text-[#E6C875] transition-colors font-medium whitespace-nowrap" data-section="contact" data-i18n="navContact">Contact</a>
       </nav>
 
@@ -202,8 +201,7 @@
         <a href="#sanctuary" class="mobile-nav-link font-serif-luxury text-2xl text-neutral-200 hover:text-[#E6C875] transition-colors" data-i18n="navSanctuary">Sanctuary</a>
         <a href="#culinary-menu" class="mobile-nav-link font-serif-luxury text-2xl text-neutral-200 hover:text-[#E6C875] transition-colors" data-i18n="navMenu">Menu</a>
         <a href="#order-online" class="mobile-nav-link font-serif-luxury text-2xl text-[#06C167] hover:text-white transition-colors">🛵 Order Online</a>
-        <a href="#gallery" class="mobile-nav-link font-serif-luxury text-2xl text-neutral-200 hover:text-[#E6C875] transition-colors" data-i18n="navGallery">Gallery</a>
-        <a href="#experiences" class="mobile-nav-link font-serif-luxury text-2xl text-neutral-200 hover:text-[#E6C875] transition-colors" data-i18n="navExperiences">Experiences</a>
+        <a href="#reviews" class="mobile-nav-link font-serif-luxury text-2xl text-neutral-200 hover:text-[#E6C875] transition-colors" data-i18n="navReviews">Reviews &amp; Ratings</a>
         <a href="#contact" class="mobile-nav-link font-serif-luxury text-2xl text-neutral-200 hover:text-[#E6C875] transition-colors" data-i18n="navContact">Contact</a>
         <a href="#loyalty-club" class="mobile-nav-link font-serif-luxury text-2xl text-[#E6C875] hover:text-white transition-colors" data-i18n="navLoyalty">✨ Offers Club</a>
       </nav>
@@ -734,82 +732,255 @@
     </div>
   </section>
 
-  <!-- 5. EDITORIAL MOSAIC GALLERY SECTION -->
-  <section id="gallery" class="scroll-mt-24 py-28 md:py-36 px-6 md:px-12 bg-[#0A1612] border-t border-neutral-900">
-    <div class="max-w-7xl mx-auto space-y-12">
+  <!-- 6. LIVE GOOGLE REVIEWS & RATINGS SECTION -->
+  <section id="reviews" class="scroll-mt-24 py-28 md:py-36 px-6 md:px-12 bg-gradient-to-b from-[#0A1612] via-[#10211B] to-[#0A1612] border-t border-neutral-900 relative overflow-hidden">
+    <!-- Atmospheric Ambient Lighting -->
+    <div class="absolute top-1/3 left-10 w-96 h-96 bg-[#D4AF37]/10 blur-[140px] rounded-full pointer-events-none"></div>
+    <div class="absolute bottom-10 right-10 w-96 h-96 bg-[#3B7032]/15 blur-[140px] rounded-full pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto space-y-16 relative z-10">
       
+      <!-- Section Header -->
       <div class="text-center max-w-3xl mx-auto space-y-4">
-        <span class="text-xs font-semibold tracking-[0.3em] text-[#D4AF37] uppercase block" data-i18n="navGallery">
-          GALLERY & ATMOSPHERE
-        </span>
-        <h2 class="font-serif-luxury text-3xl sm:text-5xl text-white font-normal">
-          Captured Moments of Timeless Beauty
+        <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#162E25] border border-[#3B7032]/60 text-[#E6C875] text-xs font-semibold uppercase tracking-widest shadow-md">
+          <span class="w-2 h-2 rounded-full bg-[#D4AF37] animate-pulse"></span>
+          <span>Google Maps Verified Reviews</span>
+        </div>
+
+        <h2 class="font-serif-luxury text-3xl sm:text-5xl md:text-6xl text-white font-normal leading-tight">
+          Guest Reviews &amp; Ratings
         </h2>
-        <p class="text-neutral-300 text-sm md:text-base font-light">
-          A visual journey through sacred culinary rituals, lakefront breezes, and handcrafted architecture.
+
+        <p class="text-[#FAF7F0]/85 text-sm md:text-base leading-relaxed font-light">
+          Real dining experiences shared by diners who visited Sri Kandan Villas in Katubedda, Moratuwa. Discover our authentic Jaffna flavors through their words.
         </p>
       </div>
 
-      <!-- Dynamic Asymmetrical Mosaic Gallery Grid -->
-      <div id="editorial-gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-6 auto-rows-[220px] md:auto-rows-[260px]"></div>
+      <!-- Prominent Google Maps Rating Overview Banner -->
+      <div class="rounded-3xl p-6 sm:p-8 bg-[#0E1D18]/90 border border-[#D4AF37]/35 shadow-2xl backdrop-blur-xl flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="flex flex-col sm:flex-row items-center gap-5 text-center sm:text-left">
+          <!-- Google 'G' Logo Badge -->
+          <div class="w-16 h-16 rounded-2xl bg-white p-3 flex items-center justify-center shadow-lg shrink-0">
+            <svg class="w-10 h-10" viewBox="0 0 24 24">
+              <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+              <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+              <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
+              <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center justify-center sm:justify-start gap-3">
+              <span class="font-serif-luxury text-4xl sm:text-5xl font-bold text-white">4.9</span>
+              <div>
+                <div class="flex text-[#D4AF37] text-lg tracking-wider">
+                  ★★★★★
+                </div>
+                <span class="text-[11px] text-neutral-400 font-mono block">Out of 5.0 Stars</span>
+              </div>
+            </div>
+            <p class="text-xs text-neutral-300 font-light mt-1">
+              Based on 8 verified Google Maps Reviews • Sri Kandan Villas, Moratuwa
+            </p>
+          </div>
+        </div>
 
-      <!-- Expand Gallery Button -->
-      <div class="text-center pt-6">
-        <button 
-          id="gallery-toggle-btn" 
-          type="button" 
-          class="inline-flex items-center gap-3 px-8 py-3.5 rounded-full border border-neutral-700 hover:border-[#D4AF37] text-neutral-300 hover:text-[#E6C875] font-medium text-xs tracking-widest uppercase transition-all">
-          <span data-i18n="btnExploreGallery">View Full Photography</span>
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/>
-          </svg>
-        </button>
+        <!-- Google Actions -->
+        <div class="flex items-center gap-3 flex-wrap justify-center">
+          <a 
+            href="https://maps.app.goo.gl/DDL94U6jZL4suUqe8" 
+            target="_blank" 
+            rel="noopener noreferrer" 
+            class="px-5 py-3 rounded-full bg-[#162E25] border border-[#D4AF37]/50 text-[#E6C875] hover:bg-[#D4AF37] hover:text-[#0A1612] font-semibold text-xs tracking-wider uppercase transition-all shadow-md flex items-center gap-2">
+            <span>View on Google Maps</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+          </a>
+          <a 
+            href="#review-form-card" 
+            class="px-5 py-3 rounded-full bg-gradient-to-r from-[#D4AF37] to-[#E6C875] text-[#0A1612] font-bold text-xs tracking-wider uppercase transition-all shadow-lg hover:scale-105 flex items-center gap-2">
+            <span>✍️ Write a Review</span>
+          </a>
+        </div>
       </div>
 
-    </div>
-  </section>
+      <!-- Main Section Content: Grid with Testimonial Cards & Review Submission Form -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+        
+        <!-- Left Column: Testimonial Cards (Verified Google Reviews) -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="flex items-center justify-between pb-2 border-b border-neutral-800">
+            <h3 class="font-serif-luxury text-xl sm:text-2xl text-white">
+              Verified Diner Testimonials
+            </h3>
+            <span class="text-[11px] font-mono text-[#D4AF37] uppercase tracking-wider">
+              Google Maps Rating (4.9 / 5.0)
+            </span>
+          </div>
 
-  <!-- FULLSCREEN LIGHTBOX MODAL -->
-  <div id="gallery-lightbox" class="fixed inset-0 z-50 bg-black/95 modal-backdrop-blur hidden flex-col justify-between p-6 md:p-12">
-    <div class="flex items-center justify-between">
-      <span id="lightbox-counter" class="text-xs font-mono text-[#E6C875] tracking-widest">01 / 09</span>
-      <button id="lightbox-close" class="p-2 text-neutral-400 hover:text-white transition-colors" aria-label="Close Lightbox">
-        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-      </button>
-    </div>
+          <!-- Dynamic Container for newly submitted reviews (Prepended here) -->
+          <div id="dynamic-reviews-container" class="space-y-4"></div>
 
-    <div class="relative my-auto flex items-center justify-center max-h-[75vh]">
-      <button id="lightbox-prev" class="absolute left-2 md:left-6 z-10 p-3 rounded-full bg-black/60 hover:bg-[#D4AF37] text-white hover:text-black transition-all" aria-label="Previous Image">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
-      </button>
-      <img id="lightbox-image" src="" alt="Fullscreen Gallery" class="max-h-[70vh] max-w-full object-contain rounded-2xl shadow-2xl transition-all duration-300"/>
-      <button id="lightbox-next" class="absolute right-2 md:right-6 z-10 p-3 rounded-full bg-black/60 hover:bg-[#D4AF37] text-white hover:text-black transition-all" aria-label="Next Image">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-      </button>
-    </div>
+          <!-- Verified Google Review 1: Aroganan Gunaseelan -->
+          <div class="p-6 rounded-2xl bg-[#0E1D18]/90 border border-neutral-800 hover:border-[#D4AF37]/40 transition-all shadow-xl space-y-3">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-[#162E25] to-[#25503F] border border-[#D4AF37]/50 flex items-center justify-center font-serif-luxury text-sm font-bold text-[#E6C875]">
+                  AG
+                </div>
+                <div>
+                  <h4 class="font-bold text-sm text-white">Aroganan Gunaseelan</h4>
+                  <div class="flex items-center gap-1.5 text-[10px] text-neutral-400">
+                    <span class="text-[#06C167]">✓</span>
+                    <span>Google Maps Verified Diner</span>
+                  </div>
+                </div>
+              </div>
+              <div class="flex items-center gap-1">
+                <div class="text-[#D4AF37] text-sm">★★★★★</div>
+                <span class="text-xs font-mono text-neutral-400 font-semibold ml-1">5.0</span>
+              </div>
+            </div>
+            <p class="text-neutral-200 text-sm font-light leading-relaxed italic">
+              "Wonderful Jaffna style food."
+            </p>
+          </div>
 
-    <div class="text-center">
-      <h3 id="lightbox-caption" class="font-serif-luxury text-xl md:text-2xl text-white"></h3>
-    </div>
-  </div>
+          <!-- Verified Google Review 2: Ketheeswaran Ramakrishnan -->
+          <div class="p-6 rounded-2xl bg-[#0E1D18]/90 border border-neutral-800 hover:border-[#D4AF37]/40 transition-all shadow-xl space-y-3">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-[#162E25] to-[#25503F] border border-[#D4AF37]/50 flex items-center justify-center font-serif-luxury text-sm font-bold text-[#E6C875]">
+                  KR
+                </div>
+                <div>
+                  <h4 class="font-bold text-sm text-white">Ketheeswaran Ramakrishnan</h4>
+                  <div class="flex items-center gap-1.5 text-[10px] text-neutral-400">
+                    <span class="text-[#06C167]">✓</span>
+                    <span>Google Maps Verified Diner</span>
+                  </div>
+                </div>
+              </div>
+              <div class="flex items-center gap-1">
+                <div class="text-[#D4AF37] text-sm">★★★★★</div>
+                <span class="text-xs font-mono text-neutral-400 font-semibold ml-1">5.0</span>
+              </div>
+            </div>
+            <p class="text-neutral-200 text-sm font-light leading-relaxed italic">
+              "Great food healthy and tasty 😋"
+            </p>
+          </div>
 
-  <!-- 6. HOTEL EXPERIENCE SECTION -->
-  <section id="experiences" class="scroll-mt-24 py-28 md:py-36 px-6 md:px-12 bg-[#10211B] border-t border-neutral-900">
-    <div class="max-w-7xl mx-auto space-y-16">
-      
-      <div class="text-center max-w-3xl mx-auto space-y-4">
-        <span class="text-xs font-semibold tracking-[0.3em] text-[#D4AF37] uppercase block" data-i18n="expBadge">
-          CURATED RETREAT
-        </span>
-        <h2 class="font-serif-luxury text-3xl sm:text-5xl text-white font-normal" data-i18n="expTitle">
-          Sanctuary Experiences & Residences
-        </h2>
-        <p class="text-neutral-300 text-sm md:text-base font-light" data-i18n="expSubtitle">
-          Immerse in a sanctuary where architecture, nature, and traditional wellness unite.
-        </p>
+          <!-- Verified Google Review 3: Selvanathan Sarankan -->
+          <div class="p-6 rounded-2xl bg-[#0E1D18]/90 border border-neutral-800 hover:border-[#D4AF37]/40 transition-all shadow-xl space-y-3">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-[#162E25] to-[#25503F] border border-[#D4AF37]/50 flex items-center justify-center font-serif-luxury text-sm font-bold text-[#E6C875]">
+                  SS
+                </div>
+                <div>
+                  <h4 class="font-bold text-sm text-white">Selvanathan Sarankan</h4>
+                  <div class="flex items-center gap-1.5 text-[10px] text-neutral-400">
+                    <span class="text-[#06C167]">✓</span>
+                    <span>Google Maps Verified Diner</span>
+                  </div>
+                </div>
+              </div>
+              <div class="flex items-center gap-1">
+                <div class="text-[#D4AF37] text-sm">★★★★★</div>
+                <span class="text-xs font-mono text-neutral-400 font-semibold ml-1">5.0</span>
+              </div>
+            </div>
+            <p class="text-neutral-200 text-sm font-light leading-relaxed italic">
+              "Decent place for a regular, budget-friendly dinner..."
+            </p>
+          </div>
+
+        </div>
+
+        <!-- Right Column: Interactive "Write a Review" Form -->
+        <div id="review-form-card" class="lg:col-span-5 scroll-mt-28">
+          <div class="rounded-3xl p-7 sm:p-9 bg-[#0E1D18]/95 border border-[#D4AF37]/40 shadow-2xl backdrop-blur-xl relative">
+            <div class="space-y-2 mb-6">
+              <span class="text-[11px] font-mono text-[#D4AF37] uppercase tracking-widest block">
+                Share Your Feedback
+              </span>
+              <h3 class="font-serif-luxury text-2xl sm:text-3xl text-white">
+                Write a Review
+              </h3>
+              <p class="text-xs text-neutral-300 font-light">
+                Your feedback helps us continuously elevate our food quality and service. Reviews sync with Google Sheet <code class="text-[#E6C875] font-mono">SriKandanVillas_Reviews</code>.
+              </p>
+            </div>
+
+            <!-- Form -->
+            <form id="customer-review-form" class="space-y-4">
+              <!-- Name Input -->
+              <div>
+                <label for="review-author-name" class="block text-xs uppercase tracking-wider text-neutral-300 mb-1.5 font-medium">
+                  Your Name *
+                </label>
+                <input 
+                  type="text" 
+                  id="review-author-name" 
+                  name="name" 
+                  required 
+                  placeholder="e.g. Ramesh Sivaraman" 
+                  class="w-full px-4 py-3.5 rounded-xl bg-[#0A1612] border border-neutral-800 text-white text-sm placeholder-neutral-500 focus:border-[#D4AF37] focus:ring-1 focus:ring-[#D4AF37] focus:outline-none transition-all"
+                />
+              </div>
+
+              <!-- Star Rating Interactive Selector -->
+              <div>
+                <label class="block text-xs uppercase tracking-wider text-neutral-300 mb-1.5 font-medium">
+                  Your Rating *
+                </label>
+                <div class="flex items-center gap-2 p-3 rounded-xl bg-[#0A1612] border border-neutral-800">
+                  <div id="star-picker" class="flex gap-1.5 text-2xl cursor-pointer select-none">
+                    <button type="button" class="star-btn text-[#D4AF37] transition-transform hover:scale-125 focus:outline-none" data-value="1">★</button>
+                    <button type="button" class="star-btn text-[#D4AF37] transition-transform hover:scale-125 focus:outline-none" data-value="2">★</button>
+                    <button type="button" class="star-btn text-[#D4AF37] transition-transform hover:scale-125 focus:outline-none" data-value="3">★</button>
+                    <button type="button" class="star-btn text-[#D4AF37] transition-transform hover:scale-125 focus:outline-none" data-value="4">★</button>
+                    <button type="button" class="star-btn text-[#D4AF37] transition-transform hover:scale-125 focus:outline-none" data-value="5">★</button>
+                  </div>
+                  <input type="hidden" id="selected-rating-value" name="rating" value="5" />
+                  <span id="star-rating-caption" class="text-xs font-semibold text-[#E6C875] ml-auto font-mono">
+                    5 / 5 (Excellent)
+                  </span>
+                </div>
+              </div>
+
+              <!-- Review Comments Textarea -->
+              <div>
+                <label for="review-comment-text" class="block text-xs uppercase tracking-wider text-neutral-300 mb-1.5 font-medium">
+                  Your Review Comments *
+                </label>
+                <textarea 
+                  id="review-comment-text" 
+                  name="review" 
+                  rows="4" 
+                  required 
+                  placeholder="Tell us what dishes you loved (dosas, curries, koththu) or your experience with service..."
+                  class="w-full px-4 py-3 rounded-xl bg-[#0A1612] border border-neutral-800 text-white text-sm placeholder-neutral-500 focus:border-[#D4AF37] focus:ring-1 focus:ring-[#D4AF37] focus:outline-none transition-all resize-none"></textarea>
+              </div>
+
+              <!-- Submit Button -->
+              <button 
+                type="submit" 
+                id="review-submit-btn" 
+                class="w-full py-4 rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#E6C875] text-[#0A1612] font-bold text-xs uppercase tracking-widest shadow-xl hover:scale-[1.02] active:scale-98 transition-all flex items-center justify-center gap-2 cursor-pointer mt-2">
+                <span id="review-btn-text">Submit Customer Review</span>
+                <svg id="review-btn-spinner" class="hidden w-4 h-4 animate-spin text-[#0A1612]" fill="none" viewBox="0 0 24 24">
+                  <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                  <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
+                </svg>
+              </button>
+
+              <div id="review-form-feedback" class="hidden text-xs text-center py-2 rounded-lg bg-emerald-900/40 text-emerald-300 border border-emerald-500/40"></div>
+            </form>
+
+          </div>
+        </div>
+
       </div>
-
-      <div id="experiences-container" class="space-y-16 md:space-y-24"></div>
 
     </div>
   </section>
@@ -916,8 +1087,9 @@
         <ul class="space-y-2 text-xs">
           <li><a href="#sanctuary" class="hover:text-[#E6C875] transition-colors">Sanctuary</a></li>
           <li><a href="#culinary-menu" class="hover:text-[#E6C875] transition-colors">Culinary Menu</a></li>
-          <li><a href="#experiences" class="hover:text-[#E6C875] transition-colors">Villas & Experiences</a></li>
-          <li><a href="#gallery" class="hover:text-[#E6C875] transition-colors">Editorial Gallery</a></li>
+          <li><a href="#order-online" class="hover:text-[#E6C875] transition-colors">Order Online (Uber &amp; PickMe)</a></li>
+          <li><a href="#reviews" class="hover:text-[#E6C875] transition-colors">Google Reviews &amp; Ratings</a></li>
+          <li><a href="#loyalty-club" class="hover:text-[#E6C875] transition-colors">Offers Club</a></li>
           <li><a href="#heritage" class="hover:text-[#E6C875] transition-colors">Cultural Heritage</a></li>
         </ul>
       </div>
@@ -1013,6 +1185,71 @@
           id="loyalty-modal-continue-btn" 
           class="w-full py-3.5 rounded-xl border border-neutral-700 text-neutral-300 hover:text-white hover:border-[#D4AF37] text-xs uppercase tracking-wider font-semibold transition-colors">
           Done &amp; Continue Exploring
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- REVIEW SUBMISSION SUCCESS POPUP MODAL -->
+  <div id="review-success-modal" class="fixed inset-0 z-50 bg-black/85 modal-backdrop-blur hidden items-center justify-center p-4">
+    <div class="bg-[#10211B] border border-[#D4AF37]/50 rounded-3xl max-w-md w-full p-6 sm:p-8 text-center space-y-6 shadow-2xl relative transform transition-all animate-fadeIn">
+      
+      <!-- Close button -->
+      <button id="close-review-modal-btn" class="absolute top-5 right-5 text-neutral-400 hover:text-white p-2 transition-colors" aria-label="Close modal">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+
+      <!-- Celebratory Icon -->
+      <div class="w-16 h-16 mx-auto rounded-full bg-gradient-to-tr from-[#D4AF37] to-[#E6C875] flex items-center justify-center text-[#0A1612] shadow-xl text-3xl font-bold">
+        ★
+      </div>
+
+      <div class="space-y-2">
+        <span class="text-xs uppercase font-mono tracking-widest text-[#D4AF37]">
+          Feedback Recorded
+        </span>
+        <h3 class="font-serif-luxury text-2xl sm:text-3xl text-white">
+          Thank You for Your Review!
+        </h3>
+        <p class="text-neutral-300 text-sm leading-relaxed font-light">
+          Your feedback has been saved to Google Sheets (<code class="text-[#E6C875] font-mono text-xs">SriKandanVillas_Reviews</code>) and is now displayed on our live review feed.
+        </p>
+      </div>
+
+      <!-- Review Summary Box -->
+      <div class="bg-[#0A1612] p-4 rounded-2xl border border-neutral-800 text-left text-xs space-y-2">
+        <div class="flex justify-between items-center">
+          <span class="text-neutral-400">Reviewer:</span>
+          <span id="review-modal-author" class="text-white font-semibold"></span>
+        </div>
+        <div class="flex justify-between items-center">
+          <span class="text-neutral-400">Rating:</span>
+          <span id="review-modal-rating" class="text-[#D4AF37] font-semibold text-sm"></span>
+        </div>
+        <div class="border-t border-neutral-850 pt-2">
+          <span class="text-neutral-400 block mb-1">Your Comment:</span>
+          <p id="review-modal-comment" class="text-neutral-200 italic font-light"></p>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="space-y-3 pt-2">
+        <a 
+          href="https://maps.app.goo.gl/DDL94U6jZL4suUqe8" 
+          target="_blank" 
+          rel="noopener noreferrer" 
+          class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#E6C875] text-[#0A1612] font-bold text-xs uppercase tracking-widest shadow-xl flex items-center justify-center gap-2 hover:scale-[1.02] transition-transform">
+          <span>🌟 Also Post on Google Maps</span>
+        </a>
+
+        <button 
+          type="button" 
+          id="review-modal-continue-btn" 
+          class="w-full py-3.5 rounded-xl border border-neutral-700 text-neutral-300 hover:text-white hover:border-[#D4AF37] text-xs uppercase tracking-wider font-semibold transition-colors">
+          Done &amp; Continue Browsing
         </button>
       </div>
 

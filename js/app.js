@@ -22,7 +22,11 @@
     directWhatsAppUrl: "https://wa.me/94775124170?text=Hello%20Sri%20Kandan%20Villas%2C%20I%20would%20like%20to%20place%20a%20takeout%20%2F%20direct%20food%20order.",
     coordinates: { lat: 6.7725, lng: 79.8912 },
     sheetDbApiUrl: "https://sheetdb.io/api/v1/srikandan_loyalty",
-    sheetDbSheetName: "SriKandanVillas_Customers"
+    sheetDbSheetName: "SriKandanVillas_Customers",
+    sheetDbReviewsSheetName: "SriKandanVillas_Reviews",
+    googleRating: 4.9,
+    googleReviewCount: 8,
+    googleMapsUrl: "https://maps.app.goo.gl/DDL94U6jZL4suUqe8"
   };
 
   const FOOD_STORY_STEPS = [
@@ -497,6 +501,7 @@
       navFoodStory: "Banana Leaf Story",
       navMenu: "Menu",
       navLoyalty: "Offers Club",
+      navReviews: "Reviews",
       navExperiences: "Experiences",
       navGallery: "Gallery",
       navHeritage: "Heritage",
@@ -544,6 +549,7 @@
       navFoodStory: "வாழை இலை விருந்து",
       navMenu: "மெனு",
       navLoyalty: "சலுகைகள்",
+      navReviews: "மதிப்புரைகள்",
       navExperiences: "அனுபவங்கள்",
       navGallery: "புகைப்படங்கள்",
       navHeritage: "பாரம்பரியம்",
@@ -591,6 +597,7 @@
       navFoodStory: "කෙසෙල් කොළ භෝජන සංග්‍රහය",
       navMenu: "මෙනුව",
       navLoyalty: "විශේෂ දීමනා",
+      navReviews: "ප්‍රතිචාර",
       navExperiences: "අත්දැකීම්",
       navGallery: "ඡායාරූප",
       navHeritage: "උරුමය",
@@ -1224,7 +1231,7 @@
       });
     }
 
-    const sectionIds = ['sanctuary', 'culinary-menu', 'gallery', 'experiences', 'contact'];
+    const sectionIds = ['sanctuary', 'culinary-menu', 'order-online', 'loyalty-club', 'reviews', 'heritage', 'contact'];
     const sectionElements = sectionIds
       .map((id) => document.getElementById(id))
       .filter(Boolean);
@@ -1507,14 +1514,276 @@
     });
   }
 
-  // 9. BOOTSTRAP INITIALIZATION
+  // 9. GOOGLE REVIEWS & INTERACTIVE WRITE-A-REVIEW FORM
+  function initCustomerReviews() {
+    const starPicker = document.getElementById('star-picker');
+    const ratingInput = document.getElementById('selected-rating-value');
+    const captionEl = document.getElementById('star-rating-caption');
+    const form = document.getElementById('customer-review-form');
+    const nameInput = document.getElementById('review-author-name');
+    const commentInput = document.getElementById('review-comment-text');
+    const submitBtn = document.getElementById('review-submit-btn');
+    const btnText = document.getElementById('review-btn-text');
+    const btnSpinner = document.getElementById('review-btn-spinner');
+    const dynamicContainer = document.getElementById('dynamic-reviews-container');
+
+    const modal = document.getElementById('review-success-modal');
+    const modalAuthor = document.getElementById('review-modal-author');
+    const modalRating = document.getElementById('review-modal-rating');
+    const modalComment = document.getElementById('review-modal-comment');
+    const closeBtn = document.getElementById('close-review-modal-btn');
+    const continueBtn = document.getElementById('review-modal-continue-btn');
+
+    const ratingDescriptions = {
+      1: "1 / 5 (Needs Improvement)",
+      2: "2 / 5 (Fair)",
+      3: "3 / 5 (Good)",
+      4: "4 / 5 (Very Good)",
+      5: "5 / 5 (Excellent)"
+    };
+
+    let currentRating = 5;
+
+    // Helper to render star colors
+    function updateStarDisplay(val) {
+      if (!starPicker) return;
+      const stars = starPicker.querySelectorAll('.star-btn');
+      stars.forEach((btn) => {
+        const btnVal = parseInt(btn.getAttribute('data-value'), 10);
+        if (btnVal <= val) {
+          btn.classList.add('text-[#D4AF37]');
+          btn.classList.remove('text-neutral-600');
+        } else {
+          btn.classList.remove('text-[#D4AF37]');
+          btn.classList.add('text-neutral-600');
+        }
+      });
+      if (captionEl) {
+        captionEl.textContent = ratingDescriptions[val] || `${val} / 5`;
+      }
+    }
+
+    if (starPicker) {
+      const starBtns = starPicker.querySelectorAll('.star-btn');
+      starBtns.forEach((btn) => {
+        const val = parseInt(btn.getAttribute('data-value'), 10);
+        btn.addEventListener('mouseenter', () => {
+          updateStarDisplay(val);
+        });
+        btn.addEventListener('click', () => {
+          currentRating = val;
+          if (ratingInput) ratingInput.value = val;
+          updateStarDisplay(val);
+        });
+      });
+
+      starPicker.addEventListener('mouseleave', () => {
+        updateStarDisplay(currentRating);
+      });
+
+      // Initial visual state
+      updateStarDisplay(currentRating);
+    }
+
+    // Modal popup helpers
+    function openModal(author, rating, comment) {
+      if (modalAuthor) modalAuthor.textContent = author;
+      if (modalRating) modalRating.textContent = '★'.repeat(rating) + ' ' + `${rating}.0 / 5.0`;
+      if (modalComment) modalComment.textContent = `"${comment}"`;
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      }
+    }
+
+    function closeModal() {
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        document.body.style.overflow = '';
+      }
+    }
+
+    if (closeBtn) closeBtn.addEventListener('click', closeModal);
+    if (continueBtn) continueBtn.addEventListener('click', closeModal);
+    if (modal) {
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+      });
+    }
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modal && !modal.classList.contains('hidden')) {
+        closeModal();
+      }
+    });
+
+    // Helper to generate initials for avatar
+    function getInitials(name) {
+      const parts = name.trim().split(/\s+/);
+      if (parts.length >= 2) {
+        return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+      }
+      return name.substring(0, 2).toUpperCase() || 'KV';
+    }
+
+    function escapeHtml(str) {
+      return (str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // Render a review card into the dynamic container
+    function renderReviewCard(rev, isNew = false) {
+      if (!dynamicContainer) return;
+      const card = document.createElement('div');
+      card.className = `p-6 rounded-2xl bg-[#0E1D18]/95 border border-[#D4AF37]/50 transition-all shadow-xl space-y-3 ${isNew ? 'ring-1 ring-[#D4AF37]' : ''}`;
+      
+      const starString = '★'.repeat(rev.rating) + '☆'.repeat(Math.max(0, 5 - rev.rating));
+      const initials = getInitials(rev.name);
+
+      card.innerHTML = `
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-[#162E25] to-[#25503F] border border-[#D4AF37]/60 flex items-center justify-center font-serif-luxury text-sm font-bold text-[#E6C875]">
+              ${initials}
+            </div>
+            <div>
+              <div class="flex items-center gap-2">
+                <h4 class="font-bold text-sm text-white">${escapeHtml(rev.name)}</h4>
+                <span class="px-2 py-0.5 rounded-full bg-[#162E25] text-[#E6C875] text-[10px] font-mono border border-[#3B7032]">Website Diner</span>
+              </div>
+              <div class="flex items-center gap-1.5 text-[10px] text-neutral-400">
+                <span class="text-[#06C167]">✓</span>
+                <span>Verified Diner Feedback • ${escapeHtml(rev.date || 'Recent')}</span>
+              </div>
+            </div>
+          </div>
+          <div class="flex items-center gap-1">
+            <div class="text-[#D4AF37] text-sm">${starString}</div>
+            <span class="text-xs font-mono text-neutral-400 font-semibold ml-1">${rev.rating}.0</span>
+          </div>
+        </div>
+        <p class="text-neutral-200 text-sm font-light leading-relaxed italic">
+          "${escapeHtml(rev.review)}"
+        </p>
+      `;
+
+      dynamicContainer.prepend(card);
+    }
+
+    // Load any existing user reviews from LocalStorage
+    try {
+      const storedReviews = JSON.parse(localStorage.getItem('sri_kandan_submitted_reviews') || '[]');
+      storedReviews.forEach((r) => renderReviewCard(r, false));
+    } catch (e) {
+      console.warn('Could not read reviews from localStorage:', e);
+    }
+
+    if (!form) return;
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const name = nameInput?.value?.trim() || '';
+      const comment = commentInput?.value?.trim() || '';
+      const rating = parseInt(ratingInput?.value || currentRating, 10) || 5;
+
+      if (!name || !comment) return;
+
+      const submissionDate = new Date().toISOString().replace('T', ' ').substring(0, 19);
+      const displayDate = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+
+      // Button loading state
+      if (submitBtn) submitBtn.disabled = true;
+      if (btnSpinner) btnSpinner.classList.remove('hidden');
+      if (btnText) btnText.textContent = 'Submitting Review...';
+
+      const reviewObject = {
+        name: name,
+        rating: rating,
+        review: comment,
+        date: displayDate,
+        submission_date: submissionDate,
+        sheet: RESTAURANT_INFO.sheetDbReviewsSheetName || 'SriKandanVillas_Reviews'
+      };
+
+      // 1. Save to LocalStorage immediately
+      try {
+        const stored = JSON.parse(localStorage.getItem('sri_kandan_submitted_reviews') || '[]');
+        stored.push(reviewObject);
+        localStorage.setItem('sri_kandan_submitted_reviews', JSON.stringify(stored));
+      } catch (err) {
+        console.warn('LocalStorage review save error:', err);
+      }
+
+      // 2. Render review into UI immediately
+      renderReviewCard(reviewObject, true);
+
+      // 3. Submit to SheetDB (Google Sheets) targeting sheet `SriKandanVillas_Reviews`
+      const sheetDbUrl = RESTAURANT_INFO.sheetDbApiUrl || 'https://sheetdb.io/api/v1/srikandan_loyalty';
+      const sheetName = RESTAURANT_INFO.sheetDbReviewsSheetName || 'SriKandanVillas_Reviews';
+      const fullEndpoint = sheetDbUrl.includes('?')
+        ? `${sheetDbUrl}&sheet=${encodeURIComponent(sheetName)}`
+        : `${sheetDbUrl}?sheet=${encodeURIComponent(sheetName)}`;
+
+      const postData = {
+        data: [
+          {
+            name: name,
+            rating: rating,
+            review: comment,
+            date: submissionDate
+          }
+        ]
+      };
+
+      try {
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 6000);
+
+        const response = await fetch(fullEndpoint, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify(postData),
+          signal: controller.signal
+        });
+        clearTimeout(timeoutId);
+
+        if (response.ok) {
+          console.log('Successfully saved review to Google Sheet via SheetDB:', sheetName);
+        } else {
+          console.warn('SheetDB review submission status:', response.status);
+        }
+      } catch (err) {
+        console.info('SheetDB notice (review saved in local backup):', err.message);
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+        if (btnSpinner) btnSpinner.classList.add('hidden');
+        if (btnText) btnText.textContent = 'Submit Customer Review';
+
+        form.reset();
+        currentRating = 5;
+        if (ratingInput) ratingInput.value = 5;
+        updateStarDisplay(5);
+
+        openModal(name, rating, comment);
+      }
+    });
+  }
+
+  // 10. BOOTSTRAP INITIALIZATION
   function initApp() {
     initNavigation();
     initBananaLeafStory();
     initFoodExplorer();
-    initExperiences();
-    initGallery();
     initLoyaltyClub();
+    initCustomerReviews();
     initReservationModal();
     initI18n();
   }
