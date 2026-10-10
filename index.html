@@ -84,35 +84,33 @@
     <div class="max-w-7xl mx-auto flex items-center justify-between">
       
       <!-- Brand Logo / Wordmark -->
-      <a href="index.html" class="group flex items-center gap-3.5">
-        <div class="w-10 h-10 rounded-full border border-[#D4AF37]/50 p-1 flex items-center justify-center bg-[#10211B] group-hover:border-[#E6C875] transition-colors shadow-lg">
+      <a href="index.html" class="group flex items-center gap-3.5 shrink-0">
+        <div class="w-10 h-10 rounded-full border border-[#D4AF37]/50 p-1 flex items-center justify-center bg-[#10211B] group-hover:border-[#E6C875] transition-colors shadow-lg shrink-0">
           <span class="font-serif-luxury text-xl font-bold text-[#E6C875]">KV</span>
         </div>
         <div>
-          <span class="block font-serif-luxury text-xl md:text-2xl font-bold tracking-wider text-white group-hover:text-[#E6C875] transition-colors">
+          <span class="block font-serif-luxury text-xl md:text-2xl font-bold tracking-wider text-white group-hover:text-[#E6C875] transition-colors whitespace-nowrap">
             KANDAN VILLAS
           </span>
-          <span class="block text-[9px] uppercase tracking-[0.25em] text-[#D4AF37] font-semibold">
+          <span class="block text-[9px] uppercase tracking-[0.25em] text-[#D4AF37] font-semibold whitespace-nowrap">
             Heritage Retreat & Dining
           </span>
         </div>
       </a>
 
-      <!-- Desktop Navigation Links -->
-      <nav class="hidden xl:flex items-center gap-8">
-        <a href="#sanctuary" class="nav-link nav-link-hover text-xs uppercase tracking-widest text-[#FAF7F0]/80 hover:text-[#E6C875] transition-colors font-medium" data-section="sanctuary" data-i18n="navSanctuary">Sanctuary</a>
-        <a href="#culinary-menu" class="nav-link nav-link-hover text-xs uppercase tracking-widest text-[#FAF7F0]/80 hover:text-[#E6C875] transition-colors font-medium" data-section="culinary-menu" data-i18n="navMenu">Culinary Menu</a>
-        <a href="#loyalty-club" class="nav-link nav-link-hover text-xs uppercase tracking-widest text-[#FAF7F0]/80 hover:text-[#E6C875] transition-colors font-medium" data-section="loyalty-club" data-i18n="navLoyalty">Offers Club</a>
-        <a href="#gallery" class="nav-link nav-link-hover text-xs uppercase tracking-widest text-[#FAF7F0]/80 hover:text-[#E6C875] transition-colors font-medium" data-section="gallery" data-i18n="navGallery">Gallery</a>
-        <a href="#experiences" class="nav-link nav-link-hover text-xs uppercase tracking-widest text-[#FAF7F0]/80 hover:text-[#E6C875] transition-colors font-medium" data-section="experiences" data-i18n="navExperiences">Experiences</a>
-        <a href="#heritage" class="nav-link nav-link-hover text-xs uppercase tracking-widest text-[#FAF7F0]/80 hover:text-[#E6C875] transition-colors font-medium" data-section="heritage" data-i18n="navHeritage">Heritage</a>
-        <a href="#contact" class="nav-link nav-link-hover text-xs uppercase tracking-widest text-[#FAF7F0]/80 hover:text-[#E6C875] transition-colors font-medium" data-section="contact" data-i18n="navContact">Contact</a>
+      <!-- Desktop Navigation Links: Clean, Essential & Properly Aligned -->
+      <nav class="hidden lg:flex items-center gap-7 xl:gap-9">
+        <a href="#sanctuary" class="nav-link nav-link-hover text-xs uppercase tracking-widest text-[#FAF7F0]/80 hover:text-[#E6C875] transition-colors font-medium whitespace-nowrap" data-section="sanctuary" data-i18n="navSanctuary">Sanctuary</a>
+        <a href="#culinary-menu" class="nav-link nav-link-hover text-xs uppercase tracking-widest text-[#FAF7F0]/80 hover:text-[#E6C875] transition-colors font-medium whitespace-nowrap" data-section="culinary-menu" data-i18n="navMenu">Menu</a>
+        <a href="#gallery" class="nav-link nav-link-hover text-xs uppercase tracking-widest text-[#FAF7F0]/80 hover:text-[#E6C875] transition-colors font-medium whitespace-nowrap" data-section="gallery" data-i18n="navGallery">Gallery</a>
+        <a href="#experiences" class="nav-link nav-link-hover text-xs uppercase tracking-widest text-[#FAF7F0]/80 hover:text-[#E6C875] transition-colors font-medium whitespace-nowrap" data-section="experiences" data-i18n="navExperiences">Experiences</a>
+        <a href="#contact" class="nav-link nav-link-hover text-xs uppercase tracking-widest text-[#FAF7F0]/80 hover:text-[#E6C875] transition-colors font-medium whitespace-nowrap" data-section="contact" data-i18n="navContact">Contact</a>
       </nav>
 
-      <!-- Right Controls: Language Selector & Offers CTA -->
-      <div class="hidden md:flex items-center gap-4">
+      <!-- Right Controls: Language Selector & Primary Offers Club CTA -->
+      <div class="hidden md:flex items-center gap-3.5 shrink-0">
         <!-- Trilingual Switcher -->
-        <div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#10211B] border border-neutral-800 text-xs">
+        <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#10211B]/90 border border-neutral-800 text-xs shadow-inner">
           <button type="button" data-lang="en" class="lang-btn px-2 py-0.5 rounded transition-colors text-brass-400 font-semibold border-b border-brass-400">EN</button>
           <span class="text-neutral-600">|</span>
           <button type="button" data-lang="ta" class="lang-btn px-2 py-0.5 rounded transition-colors text-neutral-400 hover:text-white">தமிழ்</button>
@@ -120,10 +118,10 @@
           <button type="button" data-lang="si" class="lang-btn px-2 py-0.5 rounded transition-colors text-neutral-400 hover:text-white">සිංහල</button>
         </div>
 
-        <!-- Offers Club Trigger Button -->
+        <!-- Offers Club Highlight Button (Single, Non-duplicate Action) -->
         <a 
           href="#loyalty-club" 
-          class="hidden lg:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-gradient-to-r from-[#D4AF37] to-[#E6C875] text-[#0A1612] font-bold text-xs uppercase tracking-wider shadow-md hover:scale-105 transition-all">
+          class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-gradient-to-r from-[#D4AF37] to-[#E6C875] text-[#0A1612] font-bold text-xs uppercase tracking-wider shadow-md hover:scale-105 active:scale-95 transition-all whitespace-nowrap">
           <span>✨</span>
           <span>Offers Club</span>
         </a>
@@ -133,7 +131,7 @@
       <button 
         type="button" 
         id="mobile-menu-toggle" 
-        class="xl:hidden p-2.5 rounded-xl bg-[#10211B] border border-neutral-800 text-neutral-200 hover:text-[#E6C875] transition-colors"
+        class="lg:hidden p-2.5 rounded-xl bg-[#10211B] border border-neutral-800 text-neutral-200 hover:text-[#E6C875] transition-colors"
         aria-label="Toggle Navigation Menu">
         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"/>
@@ -144,7 +142,7 @@
   </header>
 
   <!-- MOBILE NAVIGATION DRAWER -->
-  <div id="mobile-drawer" class="fixed inset-0 z-50 bg-[#0A1612]/98 backdrop-blur-xl transform translate-x-full transition-transform duration-500 ease-in-out flex flex-col justify-between p-8 xl:hidden">
+  <div id="mobile-drawer" class="fixed inset-0 z-50 bg-[#0A1612]/98 backdrop-blur-xl transform translate-x-full transition-transform duration-500 ease-in-out flex flex-col justify-between p-8 lg:hidden">
     <div>
       <div class="flex items-center justify-between pb-6 border-b border-neutral-800">
         <div class="flex items-center gap-3">
@@ -159,12 +157,11 @@
 
       <nav class="mt-8 flex flex-col gap-6">
         <a href="#sanctuary" class="mobile-nav-link font-serif-luxury text-2xl text-neutral-200 hover:text-[#E6C875] transition-colors" data-i18n="navSanctuary">Sanctuary</a>
-        <a href="#culinary-menu" class="mobile-nav-link font-serif-luxury text-2xl text-neutral-200 hover:text-[#E6C875] transition-colors" data-i18n="navMenu">Culinary Menu</a>
-        <a href="#loyalty-club" class="mobile-nav-link font-serif-luxury text-2xl text-[#E6C875] hover:text-white transition-colors" data-i18n="navLoyalty">✨ Offers & Loyalty Club</a>
+        <a href="#culinary-menu" class="mobile-nav-link font-serif-luxury text-2xl text-neutral-200 hover:text-[#E6C875] transition-colors" data-i18n="navMenu">Menu</a>
         <a href="#gallery" class="mobile-nav-link font-serif-luxury text-2xl text-neutral-200 hover:text-[#E6C875] transition-colors" data-i18n="navGallery">Gallery</a>
         <a href="#experiences" class="mobile-nav-link font-serif-luxury text-2xl text-neutral-200 hover:text-[#E6C875] transition-colors" data-i18n="navExperiences">Experiences</a>
-        <a href="#heritage" class="mobile-nav-link font-serif-luxury text-2xl text-neutral-200 hover:text-[#E6C875] transition-colors" data-i18n="navHeritage">Heritage</a>
         <a href="#contact" class="mobile-nav-link font-serif-luxury text-2xl text-neutral-200 hover:text-[#E6C875] transition-colors" data-i18n="navContact">Contact</a>
+        <a href="#loyalty-club" class="mobile-nav-link font-serif-luxury text-2xl text-[#E6C875] hover:text-white transition-colors" data-i18n="navLoyalty">✨ Offers Club</a>
       </nav>
     </div>
 

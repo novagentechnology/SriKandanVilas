@@ -491,11 +491,11 @@
       navHome: "Home",
       navSanctuary: "Sanctuary",
       navFoodStory: "Banana Leaf Story",
-      navMenu: "Culinary Menu",
+      navMenu: "Menu",
       navLoyalty: "Offers Club",
       navExperiences: "Experiences",
       navGallery: "Gallery",
-      navHeritage: "Cultural Lineage",
+      navHeritage: "Heritage",
       navContact: "Contact",
       loyaltyBadge: "Customer Loyalty & Offers Club",
       loyaltyTitle: "Join Sri Kandan Villas Club",
@@ -538,7 +538,7 @@
       navHome: "முகப்பு",
       navSanctuary: "தங்குமிடம்",
       navFoodStory: "வாழை இலை விருந்து",
-      navMenu: "உணவுப் பட்டியல்",
+      navMenu: "மெனு",
       navLoyalty: "சலுகைகள்",
       navExperiences: "அனுபவங்கள்",
       navGallery: "புகைப்படங்கள்",
@@ -585,7 +585,7 @@
       navHome: "ප්‍රධාන පිටුව",
       navSanctuary: "නවාතැන්පොළ",
       navFoodStory: "කෙසෙල් කොළ භෝජන සංග්‍රහය",
-      navMenu: "ආහාර මෙනුව",
+      navMenu: "මෙනුව",
       navLoyalty: "විශේෂ දීමනා",
       navExperiences: "අත්දැකීම්",
       navGallery: "ඡායාරූප",
@@ -1201,7 +1201,7 @@
       });
     }
 
-    const sectionIds = ['sanctuary', 'food-story', 'culinary-menu', 'gallery', 'experiences', 'heritage', 'contact'];
+    const sectionIds = ['sanctuary', 'culinary-menu', 'gallery', 'experiences', 'contact'];
     const sectionElements = sectionIds
       .map((id) => document.getElementById(id))
       .filter(Boolean);
