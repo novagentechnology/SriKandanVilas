@@ -22,7 +22,7 @@
     directWhatsAppUrl: "https://wa.me/94775124170?text=Hello%20Sri%20Kandan%20Villas%2C%20I%20would%20like%20to%20place%20a%20takeout%20%2F%20direct%20food%20order.",
     coordinates: { lat: 6.7725, lng: 79.8912 },
     sheetDbApiUrl: "https://sheetdb.io/api/v1/vg2tonpiqw1vf",
-    sheetDbSheetName: "SriKandanVillas_Customers",
+    sheetDbSheetName: "customers",
     sheetDbReviewsSheetName: "reviews",
     sheetDbMenuSheetName: "menu",
     googleRating: 4.9,
@@ -1378,7 +1378,7 @@
           name: name,
           phone: formattedPhone,
           signup_date: signupDate,
-          sheet: RESTAURANT_INFO.sheetDbSheetName || 'SriKandanVillas_Customers'
+          sheet: RESTAURANT_INFO.sheetDbSheetName || 'customers'
         });
         localStorage.setItem('sri_kandan_loyalty_members', JSON.stringify(stored));
       } catch (err) {
@@ -1386,17 +1386,31 @@
       }
 
       // 2. Submit to SheetDB (Google Sheets)
-      const sheetDbUrl = RESTAURANT_INFO.sheetDbApiUrl || 'https://sheetdb.io/api/v1/srikandan_loyalty';
-      const sheetName = RESTAURANT_INFO.sheetDbSheetName || 'SriKandanVillas_Customers';
-      const fullEndpoint = sheetDbUrl.includes('?') 
-        ? `${sheetDbUrl}&sheet=${encodeURIComponent(sheetName)}` 
-        : `${sheetDbUrl}?sheet=${encodeURIComponent(sheetName)}`;
+      const sheetDbUrl = RESTAURANT_INFO.sheetDbApiUrl || 'https://sheetdb.io/api/v1/vg2tonpiqw1vf';
+      let sheetName = RESTAURANT_INFO.sheetDbSheetName || 'customers';
+
+      // Auto-detect matching sheet tab if user created it under a related name
+      try {
+        const sheetsCheck = await fetch(`${sheetDbUrl}/sheets`, { cache: 'no-store' });
+        if (sheetsCheck.ok) {
+          const sheetsInfo = await sheetsCheck.json();
+          const sheetsList = sheetsInfo.sheets || [];
+          const match = sheetsList.find(s => ['customers', 'Customers', 'loyalty', 'Loyalty', 'SriKandanVillas_Customers'].includes(s));
+          if (match) sheetName = match;
+        }
+      } catch (e) {
+        // Continue with default sheetName
+      }
+
+      const fullEndpoint = `${sheetDbUrl}?sheet=${encodeURIComponent(sheetName)}`;
+      const displayDate = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 
       const postData = {
         data: [
           {
             name: name,
             phone: formattedPhone,
+            date: displayDate,
             signup_date: signupDate
           }
         ]
@@ -1418,9 +1432,9 @@
         clearTimeout(timeoutId);
 
         if (response.ok) {
-          console.log('Successfully saved to Google Sheet via SheetDB:', sheetName);
+          console.log(`Successfully saved customer loyalty to Google Sheet tab: ${sheetName}`);
         } else {
-          console.warn('SheetDB response code:', response.status);
+          console.warn('SheetDB customer response code:', response.status);
         }
       } catch (networkErr) {
         console.info('SheetDB notice (stored in local backup):', networkErr.message);
