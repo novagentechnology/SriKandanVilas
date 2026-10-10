@@ -663,55 +663,10 @@
     });
   }
 
-  // 3. BANANA LEAF STORYTELLING ENGINE
+  // 3. BANANA LEAF STORYTELLING ENGINE (NORMAL NATURAL SCROLL)
   function initBananaLeafStory() {
-    const stageImgA = document.getElementById('story-stage-img-a');
-    const stageImgB = document.getElementById('story-stage-img-b');
-    const prevBtn = document.getElementById('story-prev-btn');
-    const nextBtn = document.getElementById('story-next-btn');
-
-    if (!stageImgA && !stageImgB) return;
-
-    // Banana leaf is always the base background — show it on layer A
-    if (stageImgA) {
-      stageImgA.src = 'images/story_leaf_base.jpg';
-      stageImgA.style.opacity = '1';
-    }
-    // Layer B starts with first food item (Idli) ready to fade in
-    if (stageImgB) {
-      stageImgB.src = FOOD_STORY_STEPS[0].image;
-      stageImgB.style.opacity = '0';
-    }
-
     renderFoodStoryPills();
     renderFoodStoryCards();
-    updateFoodStoryState(0);
-
-    if (prevBtn) {
-      prevBtn.addEventListener('click', () => {
-        const prev = (activeStoryStep - 1 + FOOD_STORY_STEPS.length) % FOOD_STORY_STEPS.length;
-        updateFoodStoryState(prev);
-        const card = document.getElementById(`story-card-${prev}`);
-        if (card) {
-          isNavigating = true;
-          card.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          setTimeout(() => { isNavigating = false; }, 600);
-        }
-      });
-    }
-
-    if (nextBtn) {
-      nextBtn.addEventListener('click', () => {
-        const next = (activeStoryStep + 1) % FOOD_STORY_STEPS.length;
-        updateFoodStoryState(next);
-        const card = document.getElementById(`story-card-${next}`);
-        if (card) {
-          isNavigating = true;
-          card.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          setTimeout(() => { isNavigating = false; }, 600);
-        }
-      });
-    }
   }
 
   function renderFoodStoryPills() {
@@ -721,13 +676,12 @@
     container.innerHTML = FOOD_STORY_STEPS.map((step, idx) => {
       const shortNames = ['01. Idli', '02. Dosai', '03. Puttu', '04. Idiyappam', '05. Royal Feast'];
       const shortName = shortNames[idx] || `0${idx + 1}. ${step.id}`;
-      const isActive = idx === activeStoryStep;
 
       return `
         <button 
           type="button" 
           data-step-index="${idx}"
-          class="story-pill whitespace-nowrap px-4 py-2 rounded-full text-xs font-semibold tracking-wider transition-all duration-300 ${isActive ? 'bg-[#D4AF37] text-[#0A1612] shadow-lg scale-105 font-bold' : 'bg-[#10211B] text-neutral-300 hover:text-white border border-neutral-800'}">
+          class="story-pill whitespace-nowrap px-4 py-2 rounded-full text-xs font-semibold tracking-wider transition-all duration-300 bg-[#10211B] text-neutral-300 hover:text-[#DFC07D] hover:border-[#D4AF37] border border-neutral-800">
           ${shortName}
         </button>
       `;
@@ -736,12 +690,9 @@
     container.querySelectorAll('.story-pill').forEach((btn) => {
       btn.addEventListener('click', () => {
         const targetIdx = parseInt(btn.getAttribute('data-step-index'), 10);
-        updateFoodStoryState(targetIdx);
         const card = document.getElementById(`story-card-${targetIdx}`);
         if (card) {
-          isNavigating = true;
           card.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          setTimeout(() => { isNavigating = false; }, 600);
         }
       });
     });
@@ -751,215 +702,90 @@
     const cardsContainer = document.getElementById('story-cards-container');
     if (!cardsContainer) return;
     const lang = getLanguage();
-    const t = UI_TRANSLATIONS[lang] || UI_TRANSLATIONS.en;
 
     cardsContainer.innerHTML = FOOD_STORY_STEPS.map((step, idx) => {
       const title = lang === 'ta' ? step.tamilName : (lang === 'si' ? step.sinhalaName : step.name);
       const subtitle = step.subtitle[lang] || step.subtitle.en;
       const desc = step.descriptions[lang] || step.descriptions.en;
       const ritual = step.ritual[lang] || step.ritual.en;
-      const isActive = idx === activeStoryStep;
+      const isReversed = idx % 2 !== 0;
 
       return `
-        <div 
+        <article 
           id="story-card-${idx}" 
-          data-step-index="${idx}" 
-          class="story-step-card p-6 md:p-9 rounded-3xl border transition-all duration-500 space-y-6 ${isActive ? 'bg-[#10211B] border-[#D4AF37]/60 shadow-2xl scale-[1.01] opacity-100' : 'bg-[#0E1D18]/80 border-neutral-800/80 hover:border-neutral-700 opacity-70 hover:opacity-100'}">
+          class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center p-6 sm:p-8 md:p-10 rounded-3xl bg-[#10211B] border border-neutral-800/90 hover:border-[#D4AF37]/50 transition-all duration-300 shadow-2xl">
           
-          <div class="flex items-center justify-between pb-4 border-b border-neutral-800/80">
-            <div class="flex items-center gap-2">
-              <span class="w-2.5 h-2.5 rounded-full ${isActive ? 'bg-[#D4AF37] animate-ping' : 'bg-emerald-500'}"></span>
-              <span class="font-mono text-xs uppercase tracking-widest text-[#D4AF37] font-bold">
-                STAGE ${step.number} OF 05
-              </span>
+          <!-- Image Column -->
+          <div class="lg:col-span-5 ${isReversed ? 'lg:order-2' : 'lg:order-1'}">
+            <div class="relative overflow-hidden rounded-2xl border border-[#D4AF37]/30 shadow-2xl group bg-[#0A1612]">
+              <img 
+                src="${step.image}" 
+                alt="${title}" 
+                loading="lazy" 
+                class="w-full h-64 sm:h-80 md:h-[380px] object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
+              
+              <div class="absolute top-4 left-4">
+                <span class="font-mono text-xs uppercase tracking-widest text-[#DFC07D] font-bold bg-black/75 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-[#D4AF37]/30">
+                  STAGE ${step.number} OF 05
+                </span>
+              </div>
+              
+              <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between">
+                <span class="text-xs uppercase tracking-wider text-[#E6C875] font-serif-luxury font-medium bg-black/70 backdrop-blur-md px-3 py-1 rounded-lg border border-[#D4AF37]/30">
+                  ${idx === 0 ? 'Foundation' : idx === FOOD_STORY_STEPS.length - 1 ? 'Royal Grand Feast' : 'Ancestral Delicacy'}
+                </span>
+              </div>
             </div>
-            <span class="text-[11px] font-medium tracking-wide text-neutral-400 bg-black/40 px-3 py-1 rounded-full border border-neutral-800">
-              ${idx === 0 ? 'Foundation' : idx === FOOD_STORY_STEPS.length - 1 ? 'Royal Grand Feast' : 'Fresh Delicacy'}
-            </span>
           </div>
 
-          <div class="space-y-2">
-            <span class="text-xs font-semibold uppercase tracking-widest text-[#D4AF37]/90 block">
-              ${subtitle}
-            </span>
-            <h3 class="font-serif-luxury text-2xl sm:text-3xl md:text-4xl text-white font-normal leading-snug">
-              ${title}
-            </h3>
-          </div>
-
-          <p class="text-[#FAF7F0]/90 text-sm md:text-base leading-relaxed font-light">
-            ${desc}
-          </p>
-
-          <div class="flex flex-wrap gap-2 pt-1">
-            ${(step.tags || []).map(tag => `
-              <span class="px-3 py-1 rounded-full bg-[#162E25] border border-[#3B7032]/40 text-[#E6C875] text-[11px] font-medium tracking-wide">
-                ${tag}
+          <!-- Content Column -->
+          <div class="lg:col-span-7 ${isReversed ? 'lg:order-1' : 'lg:order-2'} space-y-5">
+            <div class="space-y-1.5">
+              <span class="text-xs font-semibold uppercase tracking-widest text-[#D4AF37] block">
+                ${subtitle}
               </span>
-            `).join('')}
-          </div>
-
-          <div class="p-5 rounded-2xl bg-[#0A1612] border border-[#3B7032]/40 space-y-2">
-            <div class="flex items-center gap-2 text-xs font-semibold text-[#E6C875] uppercase tracking-wider">
-              <svg class="w-4 h-4 text-[#D4AF37]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
-              </svg>
-              <span>Ancestral Serving Ritual</span>
+              <h3 class="font-serif-luxury text-2xl sm:text-3xl md:text-4xl text-white font-normal leading-snug">
+                ${title}
+              </h3>
             </div>
-            <p class="text-xs md:text-sm text-neutral-300 font-light leading-relaxed">
-              ${ritual}
+
+            <p class="text-[#FAF7F0]/90 text-sm md:text-base leading-relaxed font-light">
+              ${desc}
             </p>
+
+            <div class="p-5 rounded-2xl bg-[#0A1612] border border-[#3B7032]/40 space-y-2">
+              <div class="flex items-center gap-2 text-xs font-semibold text-[#E6C875] uppercase tracking-wider">
+                <svg class="w-4 h-4 text-[#D4AF37]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+                <span>Ancestral Serving Ritual</span>
+              </div>
+              <p class="text-xs md:text-sm text-neutral-300 font-light leading-relaxed">
+                ${ritual}
+              </p>
+            </div>
+
+            <div class="flex flex-wrap gap-2 pt-1">
+              ${(step.tags || []).map(tag => `
+                <span class="px-3 py-1 rounded-full bg-[#162E25] border border-[#3B7032]/40 text-[#E6C875] text-[11px] font-medium tracking-wide">
+                  ${tag}
+                </span>
+              `).join('')}
+            </div>
           </div>
 
-        </div>
+        </article>
       `;
     }).join('');
-
-    setupStoryScrollObserver();
   }
 
   function updateFoodStoryState(index) {
-    if (index < 0 || index >= FOOD_STORY_STEPS.length) return;
     activeStoryStep = index;
-    const step = FOOD_STORY_STEPS[index];
-    const lang = getLanguage();
-    const title = lang === 'ta' ? step.tamilName : (lang === 'si' ? step.sinhalaName : step.name);
-
-    const stageImgA = document.getElementById('story-stage-img-a');
-    const stageImgB = document.getElementById('story-stage-img-b');
-    const stageDishName = document.getElementById('stage-dish-name');
-    const counterElem = document.getElementById('story-counter');
-    const progressBar = document.getElementById('story-progress-bar');
-    const pillsContainer = document.getElementById('story-step-pills');
-    const cardsContainer = document.getElementById('story-cards-container');
-
-    // Cross-fade: banana leaf (story_leaf_base.jpg) stays as the persistent base on layer A.
-    // Layer B fades in/out with the food item image over the leaf.
-    if (stageImgA && stageImgB) {
-      stageImgA.src = 'images/story_leaf_base.jpg';
-      stageImgA.alt = 'Sacred Banana Leaf';
-      stageImgA.style.opacity = '1';
-      stageImgB.src = step.image;
-      stageImgB.alt = step.name;
-      // Brief fade: go to 0 then back to 1 after src change
-      stageImgB.style.opacity = '0';
-      requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-          stageImgB.style.opacity = '1';
-        });
-      });
-      currentStoryLayer = 'B';
-    }
-
-    if (stageDishName) stageDishName.textContent = title;
-    if (counterElem) counterElem.textContent = `${step.number} / 05`;
-    if (progressBar) progressBar.style.width = `${((index + 1) / FOOD_STORY_STEPS.length) * 100}%`;
-
-    // Active Card Highlight
-    if (cardsContainer) {
-      cardsContainer.querySelectorAll('.story-step-card').forEach((card, idx) => {
-        if (idx === index) {
-          card.classList.add('bg-[#10211B]', 'border-[#D4AF37]/60', 'shadow-2xl', 'scale-[1.01]', 'opacity-100');
-          card.classList.remove('bg-[#0E1D18]/80', 'border-neutral-800/80', 'opacity-70');
-        } else {
-          card.classList.remove('bg-[#10211B]', 'border-[#D4AF37]/60', 'shadow-2xl', 'scale-[1.01]', 'opacity-100');
-          card.classList.add('bg-[#0E1D18]/80', 'border-neutral-800/80', 'opacity-70');
-        }
-      });
-    }
-
-    // Active Pill Highlight & horizontal scroll inside container only (NO window scroll hijacking!)
-    if (pillsContainer) {
-      pillsContainer.querySelectorAll('.story-pill').forEach((pill, idx) => {
-        if (idx === index) {
-          pill.className = 'story-pill whitespace-nowrap px-4 py-2 rounded-full text-xs font-semibold tracking-wider transition-all duration-300 bg-[#D4AF37] text-[#0A1612] shadow-lg scale-105 font-bold';
-          const pillOffset = pill.offsetLeft;
-          const pillWidth = pill.offsetWidth;
-          const containerWidth = pillsContainer.offsetWidth;
-          pillsContainer.scrollTo({
-            left: pillOffset - (containerWidth / 2) + (pillWidth / 2),
-            behavior: 'smooth'
-          });
-        } else {
-          pill.className = 'story-pill whitespace-nowrap px-4 py-2 rounded-full text-xs font-semibold tracking-wider transition-all duration-300 bg-[#10211B] text-neutral-300 hover:text-white border border-neutral-800';
-        }
-      });
-    }
   }
 
-  let storyObserver = null;
-  let storyScrollListenerAdded = false;
-
-  function setupStoryScrollObserver() {
-    if (storyObserver) {
-      storyObserver.disconnect();
-    }
-    const cards = document.querySelectorAll('.story-step-card');
-    if (cards.length > 0 && 'IntersectionObserver' in window) {
-      storyObserver = new IntersectionObserver(
-        (entries) => {
-          if (isNavigating) return;
-          let bestEntry = null;
-          let bestRatio = 0;
-          entries.forEach((entry) => {
-            if (entry.isIntersecting && entry.intersectionRatio > bestRatio) {
-              bestRatio = entry.intersectionRatio;
-              bestEntry = entry;
-            }
-          });
-          if (bestEntry) {
-            const stepIdx = parseInt(bestEntry.target.getAttribute('data-step-index'), 10);
-            if (!isNaN(stepIdx) && stepIdx !== activeStoryStep) {
-              updateFoodStoryState(stepIdx);
-            }
-          }
-        },
-        {
-          root: null,
-          rootMargin: '-15% 0px -15% 0px',
-          threshold: [0.1, 0.3, 0.5, 0.7]
-        }
-      );
-      cards.forEach((c) => storyObserver.observe(c));
-    }
-
-    // Add scroll fallback only once to prevent duplicate listeners
-    if (!storyScrollListenerAdded) {
-      storyScrollListenerAdded = true;
-      let scrollTimeout = null;
-      window.addEventListener('scroll', () => {
-        if (isNavigating) return;
-        if (scrollTimeout) return;
-        scrollTimeout = setTimeout(() => {
-          scrollTimeout = null;
-          if (isNavigating) return;
-          const stage = document.querySelector('.leaf-stage-container');
-          if (!stage) return;
-          const stageRect = stage.getBoundingClientRect();
-          if (stageRect.bottom < 0 || stageRect.top > window.innerHeight) return;
-
-          const allCards = document.querySelectorAll('.story-step-card');
-          const viewportCenter = window.innerHeight * 0.45;
-          let closestIdx = activeStoryStep;
-          let minDiff = Infinity;
-
-          allCards.forEach((c) => {
-            const r = c.getBoundingClientRect();
-            const cardCenter = r.top + r.height / 2;
-            const diff = Math.abs(cardCenter - viewportCenter);
-            if (diff < minDiff && r.bottom > 80 && r.top < window.innerHeight - 80) {
-              minDiff = diff;
-              closestIdx = parseInt(c.getAttribute('data-step-index'), 10);
-            }
-          });
-
-          if (!isNaN(closestIdx) && closestIdx !== activeStoryStep && minDiff < 500) {
-            updateFoodStoryState(closestIdx);
-          }
-        }, 40);
-      }, { passive: true });
-    }
-  }
+  function setupStoryScrollObserver() {}
 
   // 4. FOOD MENU EXPLORER
   function initFoodExplorer() {

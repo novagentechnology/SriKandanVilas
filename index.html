@@ -321,76 +321,8 @@
         </div>
       </div>
 
-      <!-- Main Story Grid: Sticky Photorealistic Table Stage + Dynamic Story Cards Flow -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
-        
-        <!-- LEFT: Sticky Table Stage with Smooth Dual-Layer Cross-Fade -->
-        <div class="lg:col-span-6 lg:sticky lg:top-28 z-20">
-          <div class="relative w-full aspect-[4/3] max-w-2xl mx-auto rounded-3xl bg-[#10211B] border border-[#D4AF37]/30 p-2 md:p-3 shadow-2xl overflow-hidden leaf-stage-container">
-            
-            <!-- Dual Image Layers for Zero-Flicker Cross-Fade -->
-            <div class="relative w-full h-full rounded-2xl overflow-hidden bg-[#0A1612]">
-              <img 
-                id="story-stage-img-a" 
-                src="images/story_leaf_base.jpg" 
-                alt="Banana Leaf Stage A" 
-                class="leaf-image-layer absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ease-in-out"
-              />
-              <img 
-                id="story-stage-img-b" 
-                src="images/story_idli.jpg" 
-                alt="Banana Leaf Stage B" 
-                class="leaf-image-layer absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ease-in-out opacity-0"
-              />
-
-              <!-- Atmospheric Steam Effect for Fresh Steamed Foods -->
-              <div class="absolute inset-0 pointer-events-none flex items-center justify-center opacity-60">
-                <div class="steam-anim-1 w-20 h-28 bg-white/20 blur-xl rounded-full"></div>
-                <div class="steam-anim-2 w-24 h-32 bg-white/20 blur-2xl rounded-full"></div>
-              </div>
-
-              <!-- Stage Badge & Active Dish Pill -->
-              <div class="absolute bottom-4 left-4 right-4 z-20 flex items-center justify-between pointer-events-none">
-                <div class="flex items-center gap-2 bg-black/75 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-[#D4AF37]/30">
-                  <span class="w-2 h-2 rounded-full bg-[#3B7032] animate-pulse"></span>
-                  <span id="stage-dish-name" class="text-xs tracking-wider text-[#E6C875] font-serif-luxury font-medium">
-                    Steamed Mallee Idli
-                  </span>
-                </div>
-                <div class="flex items-center gap-2 bg-black/75 backdrop-blur-md px-3 py-1.5 rounded-full border border-[#D4AF37]/30">
-                  <span id="story-counter" class="font-mono text-xs text-[#E6C875] font-bold">01 / 05</span>
-                </div>
-              </div>
-            </div>
-
-          </div>
-
-          <!-- Direct Next/Prev Navigation Buttons & Progress Bar -->
-          <div class="mt-4 flex items-center justify-between max-w-2xl mx-auto px-2">
-            <div class="w-32 sm:w-44 h-1.5 bg-neutral-800 rounded-full overflow-hidden">
-              <div id="story-progress-bar" class="h-full bg-gradient-to-r from-[#D4AF37] to-[#E6C875] w-1/5 transition-all duration-500"></div>
-            </div>
-            
-            <div class="flex items-center gap-2.5">
-              <span class="text-[11px] font-mono text-[#D4AF37] tracking-widest hidden sm:inline">
-                Interactive Journey
-              </span>
-              <button id="story-prev-btn" class="p-2.5 rounded-full bg-[#10211B] border border-neutral-800 hover:border-[#D4AF37] text-neutral-300 hover:text-white transition-colors shadow-md" aria-label="Previous Food">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
-              </button>
-              <button id="story-next-btn" class="p-2.5 rounded-full bg-[#10211B] border border-neutral-800 hover:border-[#D4AF37] text-neutral-300 hover:text-white transition-colors shadow-md" aria-label="Next Food">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <!-- RIGHT: Dynamic Food Information Cards Flow -->
-        <div class="lg:col-span-6">
-          <div id="story-cards-container" class="space-y-12"></div>
-        </div>
-
-      </div>
+      <!-- Natural Flow Food Story Cards -->
+      <div id="story-cards-container" class="space-y-12 md:space-y-16"></div>
 
     </div>
   </section>
