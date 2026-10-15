@@ -1318,7 +1318,44 @@
     const closeBtn = document.getElementById('close-loyalty-modal-btn');
     const continueBtn = document.getElementById('loyalty-modal-continue-btn');
 
+    const formModal = document.getElementById('loyalty-form-modal');
+    const openFormBtn = document.getElementById('open-loyalty-modal-btn');
+    const closeFormBtn = document.getElementById('close-loyalty-form-modal-btn');
+
     if (!form) return;
+
+    function openLoyaltyFormModal() {
+      if (formModal) {
+        formModal.classList.remove('hidden');
+        formModal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+        if (nameInput) setTimeout(() => nameInput.focus(), 100);
+      }
+    }
+
+    function closeLoyaltyFormModal() {
+      if (formModal) {
+        formModal.classList.add('hidden');
+        formModal.classList.remove('flex');
+        document.body.style.overflow = '';
+      }
+    }
+
+    if (openFormBtn) openFormBtn.addEventListener('click', openLoyaltyFormModal);
+    if (closeFormBtn) closeFormBtn.addEventListener('click', closeLoyaltyFormModal);
+    if (formModal) {
+      formModal.addEventListener('click', (e) => {
+        if (e.target === formModal) closeLoyaltyFormModal();
+      });
+    }
+
+    // Also support any element with [data-open-loyalty-modal]
+    document.querySelectorAll('[data-open-loyalty-modal]').forEach((el) => {
+      el.addEventListener('click', (e) => {
+        e.preventDefault();
+        openLoyaltyFormModal();
+      });
+    });
 
     function openSuccessModal(name, phone) {
       if (modalName) modalName.textContent = name;
@@ -1353,8 +1390,12 @@
       });
     }
     window.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && modal && !modal.classList.contains('hidden')) {
-        closeSuccessModal();
+      if (e.key === 'Escape') {
+        if (modal && !modal.classList.contains('hidden')) {
+          closeSuccessModal();
+        } else if (formModal && !formModal.classList.contains('hidden')) {
+          closeLoyaltyFormModal();
+        }
       }
     });
 
@@ -1459,6 +1500,7 @@
         if (btnText) btnText.textContent = 'Join Offers Club & Unlock Rewards';
 
         form.reset();
+        closeLoyaltyFormModal();
         openSuccessModal(name, formattedPhone);
       }
     });
