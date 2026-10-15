@@ -1167,7 +1167,7 @@
       });
     }
 
-    const sectionIds = ['sanctuary', 'culinary-menu', 'order-online', 'loyalty-club', 'reviews', 'heritage', 'contact'];
+    const sectionIds = ['sanctuary', 'culinary-menu', 'loyalty-club', 'reviews', 'heritage', 'location-delivery', 'contact'];
     const sectionElements = sectionIds
       .map((id) => document.getElementById(id))
       .filter(Boolean);
