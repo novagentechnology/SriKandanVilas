@@ -280,3 +280,50 @@ html {
   }
 }
 
+/* Mobile Food App (Uber Eats Style) UI Utilities */
+@keyframes slideUp {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.animate-slideUp {
+  animation: slideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.mobile-cat-tab {
+  position: relative;
+  font-weight: 600;
+  color: #666666;
+  font-size: 14px;
+  transition: all 0.2s ease;
+  padding: 6px 4px 10px 4px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.mobile-cat-tab:hover {
+  color: #111111;
+}
+
+.mobile-cat-tab.active {
+  color: #000000;
+  font-weight: 800;
+}
+
+.mobile-cat-tab.active::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  right: 0;
+  height: 3.5px;
+  background-color: #000000;
+  border-radius: 9999px;
+}
+

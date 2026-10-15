@@ -817,6 +817,10 @@
 
     const itemsToShow = isMenuExpanded ? filtered : filtered.slice(0, 6);
 
+    if (window.updateMobileMenuWithSheet) {
+      window.updateMobileMenuWithSheet(currentMenuItems);
+    }
+
     container.innerHTML = itemsToShow.map((item) => {
       const title = lang === 'ta' ? item.tamilName : (lang === 'si' ? item.sinhalaName : item.name);
       const desc = item.description[lang] || item.description.en;
@@ -1809,7 +1813,727 @@
     loadReviews();
   }
 
-  // 10. BOOTSTRAP INITIALIZATION
+  // 10. DEDICATED MOBILE FOOD ORDERING APP (UBER EATS / PICKME STYLE)
+  function initMobileFoodApp() {
+    const mobileAppView = document.getElementById('mobile-app-view');
+    const desktopView = document.getElementById('desktop-view');
+    const backToAppBar = document.getElementById('mobile-back-to-app-bar');
+    const switchToDesktopBtn = document.getElementById('mobile-switch-to-desktop-btn');
+    const switchBackToAppBtn = document.getElementById('switch-back-to-app-btn');
+    const storeSwitchDesktopBtn = document.getElementById('mobile-store-switch-desktop-btn');
+    
+    const searchToggleBtn = document.getElementById('mobile-search-toggle-btn');
+    const searchBar = document.getElementById('mobile-search-bar');
+    const searchInput = document.getElementById('mobile-search-input');
+    const searchClearBtn = document.getElementById('mobile-search-clear-btn');
+    const resetSearchBtn = document.getElementById('mobile-reset-search-btn');
+
+    const categoriesBar = document.getElementById('mobile-categories-bar');
+    const categoryMenuBtn = document.getElementById('mobile-category-menu-btn');
+    const categoryHeading = document.getElementById('mobile-category-heading');
+    const itemCountBadge = document.getElementById('mobile-item-count-badge');
+    const foodListContainer = document.getElementById('mobile-food-list');
+    const emptyState = document.getElementById('mobile-empty-state');
+
+    const cartBar = document.getElementById('mobile-cart-bar');
+    const cartBtn = document.getElementById('mobile-cart-btn');
+    const cartCountEl = document.getElementById('mobile-cart-count');
+    const cartTotalEl = document.getElementById('mobile-cart-total');
+
+    const cartModal = document.getElementById('mobile-cart-modal');
+    const cartCloseBtn = document.getElementById('mobile-cart-close-btn');
+    const cartClearBtn = document.getElementById('mobile-cart-clear-btn');
+    const cartItemsList = document.getElementById('mobile-cart-items-list');
+    const cartSubtotalEl = document.getElementById('mobile-cart-subtotal');
+    const cartWhatsAppBtn = document.getElementById('mobile-cart-whatsapp-btn');
+
+    const infoToggleBtn = document.getElementById('mobile-info-toggle-btn');
+    const storeModal = document.getElementById('mobile-store-modal');
+    const storeCloseBtn = document.getElementById('mobile-store-close-btn');
+    const storeOffersBtn = document.getElementById('mobile-store-offers-btn');
+    const mobileOpenOffersBtn = document.getElementById('mobile-open-offers-btn');
+
+    if (!mobileAppView) return;
+
+    // Cart state: { [id]: { item, qty } }
+    let mobileCart = {};
+    let activeCategory = 'all';
+    let searchQuery = '';
+
+    const MOBILE_CATEGORIES = [
+      { id: 'all', name: 'All Dishes' },
+      { id: 'cheese-kottu', name: 'Cheese Kottu' },
+      { id: 'dosas', name: 'Dosas' },
+      { id: 'meals-rice', name: 'Meals & Rice' },
+      { id: 'curries', name: 'Curries' },
+      { id: 'fried-rice', name: 'Fried Rice & Nasi' },
+      { id: 'breads-starters', name: 'Breads & Starters' },
+      { id: 'beverages', name: 'Drinks & Sweets' }
+    ];
+
+    const MOBILE_DEFAULT_DISHES = [
+      // 1. CHEESE KOTHTHU (Featured prominently matching user screenshot)
+      {
+        id: "mob-ck-1",
+        name: "Chicken Cheese Kottu",
+        emoji: "🍗",
+        category: "cheese-kottu",
+        price: 1450,
+        priceFormatted: "LKR 1,450.00",
+        rating: "83% (311)",
+        description: "Cheese kottu cream wet gathiyata thiyena nisa obata labena rasawath ahara welak. Tender chicken pieces and gooey melted cheese.",
+        dietTag: "Chef's Special 🔥",
+        image: "images/gallery_koththu.jpg",
+        isVeg: false
+      },
+      {
+        id: "mob-ck-2",
+        name: "Mix cheese kottu",
+        emoji: "🦞🍗",
+        category: "cheese-kottu",
+        price: 1600,
+        priceFormatted: "LKR 1,600.00",
+        rating: "88% (9)",
+        description: "Deluxe combination of chicken, seafood, egg and rich melted cheese folded into sizzling kottu.",
+        dietTag: "No pork no beef 🚫",
+        image: "",
+        isVeg: false
+      },
+      {
+        id: "mob-ck-3",
+        name: "Egg Cheese Kottu",
+        emoji: "🍳",
+        category: "cheese-kottu",
+        price: 1250,
+        priceFormatted: "LKR 1,250.00",
+        rating: "75% (40)",
+        description: "Farm-fresh eggs tossed with flaky chopped paratta and rich melted cheese cream.",
+        dietTag: "Popular Choice ⭐",
+        image: "images/gallery_koththu.jpg",
+        isVeg: false
+      },
+      {
+        id: "mob-ck-4",
+        name: "Vegetable Cheese Kottu",
+        emoji: "🧀",
+        category: "cheese-kottu",
+        price: 1090,
+        priceFormatted: "LKR 1,090.00",
+        rating: "93% (31)",
+        description: "Garden fresh carrots, leeks, onions tossed with hot paratta and smothered in rich cheese.",
+        dietTag: "Pure Veg 🥬",
+        image: "images/gallery_koththu.jpg",
+        isVeg: true
+      },
+      // 2. DOSAS
+      {
+        id: "mob-dosa-1",
+        name: "Golden Ghee Roast Dosai",
+        emoji: "🌿",
+        category: "dosas",
+        price: 1300,
+        priceFormatted: "LKR 1,300.00",
+        rating: "96% (482)",
+        description: "Crispy red rice crepe roasted in pure cow ghee. Served with hot sambar and fresh coconut chutney.",
+        dietTag: "Pure Veg 🥬",
+        image: "images/ghee_dosa.jpg",
+        isVeg: true
+      },
+      {
+        id: "mob-dosa-2",
+        name: "Chicken Keema Dosai",
+        emoji: "🍗",
+        category: "dosas",
+        price: 1800,
+        priceFormatted: "LKR 1,800.00",
+        rating: "95% (354)",
+        description: "Crispy golden dosa stuffed with spicy roasted curry chicken keema and fresh coriander.",
+        dietTag: "Special Non-Veg 🌶️",
+        image: "images/chicken_keema_dosa.jpg",
+        isVeg: false
+      },
+      {
+        id: "mob-dosa-3",
+        name: "Mutton Keema Dosai",
+        emoji: "🥩",
+        category: "dosas",
+        price: 1950,
+        priceFormatted: "LKR 1,950.00",
+        rating: "97% (189)",
+        description: "Slow-braised minced tender mutton keema stuffed in a large crispy South Indian ghee roast dosa.",
+        dietTag: "Royal Special 👑",
+        image: "images/chicken_keema_dosa.jpg",
+        isVeg: false
+      },
+      {
+        id: "mob-dosa-4",
+        name: "Masala Dosa",
+        emoji: "🥔",
+        category: "dosas",
+        price: 750,
+        priceFormatted: "LKR 750.00",
+        rating: "91% (140)",
+        description: "Classic crisp dosa filled with savory tempered potato, mustard seeds, green chilies, and curry leaves.",
+        dietTag: "Pure Veg 🥬",
+        image: "images/ghee_dosa.jpg",
+        isVeg: true
+      },
+      // 3. MEALS & RICE
+      {
+        id: "mob-meal-1",
+        name: "The Royal Banana Leaf Grand Feast",
+        emoji: "🍛",
+        category: "meals-rice",
+        price: 1950,
+        priceFormatted: "LKR 1,950.00",
+        rating: "98% (523)",
+        description: "A grand South Indian spread served on a real banana leaf: Samba rice, 12 curries, dhal, ghee & crispy appalam.",
+        dietTag: "House Signature 🌟",
+        image: "images/story_feast.jpg",
+        isVeg: true
+      },
+      {
+        id: "mob-meal-2",
+        name: "Mutton Rice & Curry",
+        emoji: "🍖",
+        category: "meals-rice",
+        price: 1550,
+        priceFormatted: "LKR 1,550.00",
+        rating: "94% (210)",
+        description: "Slow-cooked succulent tender mutton pieces simmered in dark, aromatic curry with steaming rice and accompaniments.",
+        dietTag: "Non-Veg Favourite 🍲",
+        image: "images/story_feast.jpg",
+        isVeg: false
+      },
+      // 4. CURRIES & SPECIALS
+      {
+        id: "mob-curry-1",
+        name: "Mutton Masala Curry",
+        emoji: "🥩",
+        category: "curries",
+        price: 1150,
+        priceFormatted: "LKR 1,150.00",
+        rating: "93% (140)",
+        description: "Thick, deeply flavorful gravy with tender chunks of bone-in mutton slow-cooked with roasted spices.",
+        dietTag: "Rich Gravy 🍲",
+        image: "images/story_feast.jpg",
+        isVeg: false
+      },
+      {
+        id: "mob-curry-2",
+        name: "Fish Curry (South Indian Red Curry)",
+        emoji: "🐟",
+        category: "curries",
+        price: 950,
+        priceFormatted: "LKR 950.00",
+        rating: "90% (88)",
+        description: "Traditional sea fish steak simmered in tangy tamarind and spicy red gravy. Perfect with paratta or rice.",
+        dietTag: "Seafood Special 🌊",
+        image: "images/story_feast.jpg",
+        isVeg: false
+      },
+      // 5. FRIED RICE & NASI
+      {
+        id: "mob-fr-1",
+        name: "Chicken Fried Rice",
+        emoji: "🍚",
+        category: "fried-rice",
+        price: 1000,
+        priceFormatted: "LKR 1,000.00",
+        rating: "89% (230)",
+        description: "Steaming basmathi rice wok-tossed with marinated chicken breast bites, eggs, scallions, and chili paste.",
+        dietTag: "Popular Choice ⭐",
+        image: "images/story_feast.jpg",
+        isVeg: false
+      },
+      {
+        id: "mob-fr-2",
+        name: "Chicken Nasi Goreng",
+        emoji: "🍳",
+        category: "fried-rice",
+        price: 1100,
+        priceFormatted: "LKR 1,100.00",
+        rating: "92% (115)",
+        description: "Wok-tossed basmathi rice with chicken, sweet soy, chilli paste, topped with a fried bullseye egg & chicken skewer.",
+        dietTag: "Chef's Special 🥢",
+        image: "images/story_feast.jpg",
+        isVeg: false
+      },
+      // 6. BREADS & STARTERS
+      {
+        id: "mob-bs-1",
+        name: "Steamed Idli & Medu Vada Platter",
+        emoji: "🌿",
+        category: "breads-starters",
+        price: 1150,
+        priceFormatted: "LKR 1,150.00",
+        rating: "94% (210)",
+        description: "Soft steamed idlis paired with crispy golden medu vada and our trio of fresh coconut chutneys.",
+        dietTag: "Pure Veg 🥬",
+        image: "images/idli_vada.jpg",
+        isVeg: true
+      },
+      {
+        id: "mob-bs-2",
+        name: "Ulundu Vadai (2 Pcs)",
+        emoji: "🍩",
+        category: "breads-starters",
+        price: 280,
+        priceFormatted: "LKR 280.00",
+        rating: "96% (320)",
+        description: "Crispy golden urad dal fritters infused with curry leaves, black pepper and ginger, served with chutney.",
+        dietTag: "Pure Veg 🥬",
+        image: "images/idli_vada.jpg",
+        isVeg: true
+      },
+      // 7. DRINKS & DESSERTS
+      {
+        id: "mob-dr-1",
+        name: "South Indian Filter Coffee",
+        emoji: "☕",
+        category: "beverages",
+        price: 450,
+        priceFormatted: "LKR 450.00",
+        rating: "97% (410)",
+        description: "Authentic chicory-infused brew frothed with fresh hot milk in traditional brass dabarah.",
+        dietTag: "Traditional Morning Ritual ☀️",
+        image: "images/filter_coffee.jpg",
+        isVeg: true
+      }
+    ];
+
+    let allMobileDishes = [...MOBILE_DEFAULT_DISHES];
+
+    function escapeHtml(str) {
+      return (str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderCategoriesBar() {
+      if (!categoriesBar) return;
+      categoriesBar.innerHTML = MOBILE_CATEGORIES.map(cat => `
+        <button 
+          type="button" 
+          data-mobile-cat="${cat.id}" 
+          class="mobile-cat-tab ${cat.id === activeCategory ? 'active' : ''}">
+          ${cat.name}
+        </button>
+      `).join('');
+
+      categoriesBar.querySelectorAll('.mobile-cat-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          const catId = tab.getAttribute('data-mobile-cat');
+          activeCategory = catId;
+          renderCategoriesBar();
+          renderDishes();
+          tab.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+        });
+      });
+    }
+
+    function renderDishes() {
+      if (!foodListContainer) return;
+
+      const matchedCat = MOBILE_CATEGORIES.find(c => c.id === activeCategory);
+      if (categoryHeading) {
+        categoryHeading.textContent = matchedCat ? matchedCat.name : 'Dishes';
+      }
+
+      let filtered = allMobileDishes;
+
+      if (activeCategory !== 'all') {
+        filtered = filtered.filter(item => {
+          if (activeCategory === 'cheese-kottu') {
+            return item.category === 'cheese-kottu' || item.category === 'koththu-noodles' || (item.name && item.name.toLowerCase().includes('kottu'));
+          }
+          if (activeCategory === 'dosas') {
+            return item.category === 'dosas' || item.category === 'non-veg-dosas';
+          }
+          if (activeCategory === 'meals-rice') {
+            return item.category === 'meals-rice' || item.category === 'feasts';
+          }
+          if (activeCategory === 'breads-starters') {
+            return item.category === 'breads-starters' || item.category === 'breakfast';
+          }
+          return item.category === activeCategory;
+        });
+      }
+
+      if (searchQuery.trim() !== '') {
+        const q = searchQuery.toLowerCase().trim();
+        filtered = filtered.filter(item => 
+          (item.name && item.name.toLowerCase().includes(q)) ||
+          (item.description && item.description.toLowerCase().includes(q)) ||
+          (item.category && item.category.toLowerCase().includes(q))
+        );
+      }
+
+      if (itemCountBadge) {
+        itemCountBadge.textContent = `${filtered.length} items`;
+      }
+
+      if (filtered.length === 0) {
+        foodListContainer.innerHTML = '';
+        if (emptyState) emptyState.classList.remove('hidden');
+        return;
+      }
+
+      if (emptyState) emptyState.classList.add('hidden');
+
+      foodListContainer.innerHTML = filtered.map(item => {
+        const hasImage = item.image && item.image.trim() !== '';
+        const itemQty = mobileCart[item.id] ? mobileCart[item.id].qty : 0;
+
+        return `
+          <div class="mobile-food-row flex items-start justify-between gap-3 px-4 py-4 bg-white hover:bg-gray-50/50 transition-colors border-b border-gray-100" data-dish-id="${item.id}">
+            
+            <!-- Left Info Column -->
+            <div class="flex-1 min-w-0 pr-1">
+              <h3 class="font-sans font-bold text-[15px] sm:text-base text-gray-950 leading-snug flex items-center gap-1.5 flex-wrap">
+                <span>${escapeHtml(item.name)}</span>
+                ${item.emoji ? `<span>${item.emoji}</span>` : ''}
+              </h3>
+              
+              <div class="flex items-center gap-2 text-xs text-gray-600 mt-1 font-medium flex-wrap">
+                <span class="font-bold text-gray-950">${escapeHtml(item.priceFormatted)}</span>
+                ${item.rating ? `
+                  <span class="text-gray-400">•</span>
+                  <span class="text-amber-700 flex items-center gap-0.5">👍 ${escapeHtml(item.rating)}</span>
+                ` : ''}
+              </div>
+
+              ${item.description ? `
+                <p class="text-xs text-gray-500 line-clamp-2 mt-1 leading-relaxed font-normal">
+                  ${escapeHtml(item.description)}
+                </p>
+              ` : ''}
+
+              <div class="flex items-center gap-1.5 mt-2 flex-wrap">
+                ${item.dietTag ? `
+                  <span class="text-[10px] text-gray-600 bg-gray-100 font-medium px-2 py-0.5 rounded-full">
+                    ${escapeHtml(item.dietTag)}
+                  </span>
+                ` : (item.isVeg ? `
+                  <span class="text-[10px] text-emerald-800 bg-emerald-50 font-medium px-2 py-0.5 rounded-full">
+                    Pure Veg 🥬
+                  </span>
+                ` : `
+                  <span class="text-[10px] text-amber-900 bg-amber-50 font-medium px-2 py-0.5 rounded-full">
+                    Non-Veg 🍗
+                  </span>
+                `)}
+                ${itemQty > 0 ? `
+                  <span class="text-[10px] font-bold text-black bg-amber-200 px-2 py-0.5 rounded-full">
+                    ✓ In Cart (${itemQty})
+                  </span>
+                ` : ''}
+              </div>
+            </div>
+
+            <!-- Right Image Column with floating Add button -->
+            <div class="relative shrink-0 flex items-center justify-end ${hasImage ? 'w-24 h-24' : 'w-10 h-10 self-center'}">
+              ${hasImage ? `
+                <img 
+                  src="${escapeHtml(item.image)}" 
+                  alt="${escapeHtml(item.name)}" 
+                  loading="lazy"
+                  class="w-24 h-24 rounded-2xl object-cover bg-gray-100 border border-gray-100 shadow-xs"
+                />
+              ` : ''}
+              
+              <!-- Floating Circular + Add Button -->
+              <button 
+                type="button" 
+                data-add-id="${item.id}"
+                class="mobile-add-btn ${hasImage ? 'absolute -bottom-1 -right-1' : ''} w-9 h-9 rounded-full bg-white text-gray-950 border border-gray-200 shadow-md flex items-center justify-center font-bold text-xl hover:scale-110 active:scale-95 transition-all cursor-pointer"
+                aria-label="Add ${escapeHtml(item.name)} to cart">
+                +
+              </button>
+            </div>
+
+          </div>
+        `;
+      }).join('');
+
+      foodListContainer.querySelectorAll('.mobile-add-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const dishId = btn.getAttribute('data-add-id');
+          const dish = allMobileDishes.find(d => d.id === dishId);
+          if (dish) {
+            addToMobileCart(dish);
+            btn.classList.add('scale-125', 'bg-emerald-50');
+            setTimeout(() => btn.classList.remove('scale-125', 'bg-emerald-50'), 200);
+          }
+        });
+      });
+    }
+
+    function addToMobileCart(dish) {
+      if (mobileCart[dish.id]) {
+        mobileCart[dish.id].qty += 1;
+      } else {
+        mobileCart[dish.id] = {
+          item: dish,
+          qty: 1
+        };
+      }
+      if (navigator.vibrate) navigator.vibrate(40);
+      updateCartUI();
+      renderDishes();
+    }
+
+    function updateCartItemQty(dishId, delta) {
+      if (!mobileCart[dishId]) return;
+      mobileCart[dishId].qty += delta;
+      if (mobileCart[dishId].qty <= 0) {
+        delete mobileCart[dishId];
+      }
+      updateCartUI();
+      renderDishes();
+    }
+
+    function updateCartUI() {
+      const items = Object.values(mobileCart);
+      const totalCount = items.reduce((sum, entry) => sum + entry.qty, 0);
+      const totalPrice = items.reduce((sum, entry) => sum + (entry.item.price * entry.qty), 0);
+
+      if (cartCountEl) cartCountEl.textContent = totalCount;
+      if (cartTotalEl) cartTotalEl.textContent = `LKR ${totalPrice.toLocaleString()}.00`;
+      if (cartSubtotalEl) cartSubtotalEl.textContent = `LKR ${totalPrice.toLocaleString()}.00`;
+
+      if (totalCount > 0) {
+        if (cartBar) {
+          cartBar.classList.remove('hidden');
+        }
+      } else {
+        if (cartBar) cartBar.classList.add('hidden');
+        if (cartModal && !cartModal.classList.contains('hidden')) {
+          closeCartModal();
+        }
+      }
+
+      if (cartItemsList) {
+        if (items.length === 0) {
+          cartItemsList.innerHTML = `
+            <div class="text-center py-8 text-gray-500 text-sm">
+              Your cart is empty. Add delicious South Indian dishes to get started!
+            </div>
+          `;
+        } else {
+          cartItemsList.innerHTML = items.map(entry => {
+            const item = entry.item;
+            const lineTotal = item.price * entry.qty;
+            return `
+              <div class="flex items-center justify-between gap-3 py-3">
+                <div class="flex-1 min-w-0 pr-2">
+                  <h4 class="font-bold text-sm text-gray-900 leading-tight">${escapeHtml(item.name)}</h4>
+                  <span class="text-xs text-gray-500 font-mono">LKR ${item.price.toLocaleString()} each</span>
+                </div>
+                
+                <div class="flex items-center gap-2.5 shrink-0">
+                  <div class="flex items-center bg-gray-100 rounded-full border border-gray-200">
+                    <button type="button" class="w-7 h-7 flex items-center justify-center font-bold text-gray-600 hover:text-black rounded-l-full active:bg-gray-200 cursor-pointer" data-cart-action="dec" data-id="${item.id}">−</button>
+                    <span class="w-6 text-center text-xs font-bold font-mono text-gray-900">${entry.qty}</span>
+                    <button type="button" class="w-7 h-7 flex items-center justify-center font-bold text-gray-600 hover:text-black rounded-r-full active:bg-gray-200 cursor-pointer" data-cart-action="inc" data-id="${item.id}">+</button>
+                  </div>
+                  <span class="font-bold font-mono text-xs text-gray-900 w-16 text-right">LKR ${lineTotal.toLocaleString()}</span>
+                </div>
+              </div>
+            `;
+          }).join('');
+
+          cartItemsList.querySelectorAll('[data-cart-action]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const action = btn.getAttribute('data-cart-action');
+              const id = btn.getAttribute('data-id');
+              if (action === 'inc') updateCartItemQty(id, 1);
+              if (action === 'dec') updateCartItemQty(id, -1);
+            });
+          });
+        }
+      }
+
+      if (cartWhatsAppBtn) {
+        const orderSummaryLines = items.map(entry => `• ${entry.item.name} (x${entry.qty}) - LKR ${(entry.item.price * entry.qty).toLocaleString()}`);
+        const waText = `Hello Sri Kandan Villas (Moratuwa),\n\nI would like to place an order:\n\n${orderSummaryLines.join('\n')}\n\n*Total: LKR ${totalPrice.toLocaleString()}.00*\n\nPlease confirm availability and delivery time to my address. Thank you!`;
+        cartWhatsAppBtn.href = `https://wa.me/94775124170?text=${encodeURIComponent(waText)}`;
+      }
+    }
+
+    function openCartModal() {
+      if (cartModal) {
+        cartModal.classList.remove('hidden');
+        cartModal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      }
+    }
+
+    function closeCartModal() {
+      if (cartModal) {
+        cartModal.classList.add('hidden');
+        cartModal.classList.remove('flex');
+        document.body.style.overflow = '';
+      }
+    }
+
+    function openStoreModal() {
+      if (storeModal) {
+        storeModal.classList.remove('hidden');
+        storeModal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      }
+    }
+
+    function closeStoreModal() {
+      if (storeModal) {
+        storeModal.classList.add('hidden');
+        storeModal.classList.remove('flex');
+        document.body.style.overflow = '';
+      }
+    }
+
+    if (cartBtn) cartBtn.addEventListener('click', openCartModal);
+    if (cartCloseBtn) cartCloseBtn.addEventListener('click', closeCartModal);
+    if (cartClearBtn) {
+      cartClearBtn.addEventListener('click', () => {
+        mobileCart = {};
+        updateCartUI();
+        renderDishes();
+      });
+    }
+    if (cartModal) {
+      cartModal.addEventListener('click', (e) => {
+        if (e.target === cartModal) closeCartModal();
+      });
+    }
+
+    if (infoToggleBtn) infoToggleBtn.addEventListener('click', openStoreModal);
+    if (storeCloseBtn) storeCloseBtn.addEventListener('click', closeStoreModal);
+    if (storeModal) {
+      storeModal.addEventListener('click', (e) => {
+        if (e.target === storeModal) closeStoreModal();
+      });
+    }
+
+    const loyaltyModal = document.getElementById('loyalty-form-modal');
+    if (storeOffersBtn) {
+      storeOffersBtn.addEventListener('click', () => {
+        closeStoreModal();
+        if (loyaltyModal) {
+          loyaltyModal.classList.remove('hidden');
+          loyaltyModal.classList.add('flex');
+          document.body.style.overflow = 'hidden';
+        }
+      });
+    }
+    if (mobileOpenOffersBtn) {
+      mobileOpenOffersBtn.addEventListener('click', () => {
+        if (loyaltyModal) {
+          loyaltyModal.classList.remove('hidden');
+          loyaltyModal.classList.add('flex');
+          document.body.style.overflow = 'hidden';
+        }
+      });
+    }
+
+    if (searchToggleBtn && searchBar) {
+      searchToggleBtn.addEventListener('click', () => {
+        searchBar.classList.toggle('hidden');
+        if (!searchBar.classList.contains('hidden')) {
+          if (searchInput) searchInput.focus();
+        }
+      });
+    }
+
+    if (searchInput) {
+      searchInput.addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        if (searchClearBtn) {
+          searchClearBtn.classList.toggle('hidden', searchQuery.length === 0);
+        }
+        renderDishes();
+      });
+    }
+
+    if (searchClearBtn && searchInput) {
+      searchClearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        searchQuery = '';
+        searchClearBtn.classList.add('hidden');
+        renderDishes();
+        searchInput.focus();
+      });
+    }
+
+    if (resetSearchBtn && searchInput) {
+      resetSearchBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        searchQuery = '';
+        activeCategory = 'all';
+        renderCategoriesBar();
+        renderDishes();
+      });
+    }
+
+    function switchToDesktopMode() {
+      closeStoreModal();
+      closeCartModal();
+      if (mobileAppView) mobileAppView.classList.add('hidden');
+      if (desktopView) desktopView.classList.remove('hidden');
+      if (backToAppBar) backToAppBar.classList.remove('hidden');
+      window.scrollTo(0, 0);
+    }
+
+    function switchToMobileAppMode() {
+      if (desktopView) desktopView.classList.add('hidden');
+      if (backToAppBar) backToAppBar.classList.add('hidden');
+      if (mobileAppView) mobileAppView.classList.remove('hidden');
+      window.scrollTo(0, 0);
+    }
+
+    if (switchToDesktopBtn) switchToDesktopBtn.addEventListener('click', switchToDesktopMode);
+    if (storeSwitchDesktopBtn) storeSwitchDesktopBtn.addEventListener('click', switchToDesktopMode);
+    if (switchBackToAppBtn) switchBackToAppBtn.addEventListener('click', switchToMobileAppMode);
+
+    window.updateMobileMenuWithSheet = function (sheetItems) {
+      if (!Array.isArray(sheetItems) || sheetItems.length === 0) return;
+      const converted = sheetItems.map((si, idx) => {
+        const rawPrice = String(si.priceFormatted || si.price || '950').replace(/[^0-9]/g, '');
+        const numPrice = parseInt(rawPrice, 10) || 950;
+        return {
+          id: si.id || `sheet-${idx}`,
+          name: si.name,
+          emoji: si.isVeg ? '🌿' : '🍗',
+          category: si.category || 'dosas',
+          price: numPrice,
+          priceFormatted: si.priceFormatted || `LKR ${numPrice.toLocaleString()}.00`,
+          rating: '95% (120)',
+          description: si.description?.en || si.description || '',
+          dietTag: si.isVeg ? 'Pure Veg 🥬' : 'Non-Veg 🍗',
+          image: si.image || 'images/ghee_dosa.jpg',
+          isVeg: si.isVeg
+        };
+      });
+
+      const existingNames = new Set(allMobileDishes.map(d => d.name.toLowerCase()));
+      converted.forEach(item => {
+        if (!existingNames.has(item.name.toLowerCase())) {
+          allMobileDishes.push(item);
+        }
+      });
+      renderDishes();
+    };
+
+    renderCategoriesBar();
+    renderDishes();
+    updateCartUI();
+  }
+
+  // 11. BOOTSTRAP INITIALIZATION
   function initApp() {
     initNavigation();
     initBananaLeafStory();
@@ -1818,6 +2542,7 @@
     initCustomerReviews();
     initReservationModal();
     initI18n();
+    initMobileFoodApp();
   }
 
   if (document.readyState === 'loading') {
