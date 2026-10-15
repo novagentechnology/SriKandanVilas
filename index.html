@@ -777,340 +777,162 @@
     </div>
   </section>
 
-  <!-- 8. UNIFIED LOCATION & DELIVERY SECTION (MAP, CONTACT & DELIVERY PARTNERS) -->
-  <section id="location-delivery" class="scroll-mt-24 py-24 md:py-32 px-6 md:px-12 bg-gradient-to-b from-[#10211B] via-[#0A1612] to-[#0E1D18] border-t border-neutral-900 relative overflow-hidden">
-    <!-- Ambient Lighting Glows -->
-    <div class="absolute top-1/4 right-1/4 w-96 h-96 bg-[#06C167]/10 blur-[130px] rounded-full pointer-events-none"></div>
-    <div class="absolute bottom-10 left-1/4 w-96 h-96 bg-[#F7A600]/10 blur-[140px] rounded-full pointer-events-none"></div>
-    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#D4AF37]/5 blur-[160px] rounded-full pointer-events-none"></div>
+  <!-- 8. COMPACT LOCATION & DELIVERY SECTION (MAP, CONTACT & DELIVERY PARTNERS) -->
+  <section id="location-delivery" class="scroll-mt-24 py-16 md:py-24 px-6 md:px-12 bg-gradient-to-b from-[#10211B] via-[#0A1612] to-[#0E1D18] border-t border-neutral-900 relative overflow-hidden">
+    <!-- Ambient Subtle Glows -->
+    <div class="absolute top-1/3 right-1/4 w-80 h-80 bg-[#06C167]/10 blur-[130px] rounded-full pointer-events-none"></div>
+    <div class="absolute bottom-10 left-1/4 w-80 h-80 bg-[#F7A600]/10 blur-[140px] rounded-full pointer-events-none"></div>
 
-    <div class="max-w-7xl mx-auto space-y-16 relative z-10">
+    <div class="max-w-6xl mx-auto space-y-10 relative z-10">
       
-      <!-- Section Header -->
-      <div class="text-center max-w-3xl mx-auto space-y-4">
-        <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#162E25] border border-[#3B7032]/60 text-[#E6C875] text-xs font-semibold uppercase tracking-widest shadow-md">
+      <!-- Section Header: Clean & Short -->
+      <div class="text-center max-w-2xl mx-auto space-y-3">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#162E25] border border-[#3B7032]/60 text-[#E6C875] text-[11px] font-semibold uppercase tracking-widest shadow-sm">
           <span class="w-2 h-2 rounded-full bg-[#06C167] animate-pulse"></span>
           <span>Location &amp; Delivery</span>
         </div>
 
-        <h2 class="font-serif-luxury text-3xl sm:text-5xl md:text-6xl text-white font-normal leading-tight">
+        <h2 class="font-serif-luxury text-3xl sm:text-4xl md:text-5xl text-white font-normal leading-tight">
           Find Us &amp; Order Online
         </h2>
 
-        <p class="text-[#FAF7F0]/85 text-sm md:text-base leading-relaxed font-light">
-          Visit our welcoming restaurant along Galle Road in Katubedda, Moratuwa for fresh dining and counter takeaway, or enjoy fast <strong>Doorstep Delivery</strong> right to your home via <strong>Uber Eats</strong> and <strong>PickMe Food</strong>.
+        <p class="text-neutral-300 text-xs sm:text-sm leading-relaxed font-light">
+          Visit Sri Kandan Villas at Katubedda, Moratuwa for fresh dining, or enjoy fast doorstep delivery via Uber Eats &amp; PickMe Food.
         </p>
       </div>
 
-      <!-- 1. DOORSTEP DELIVERY & ONLINE PARTNERS -->
-      <div class="space-y-8">
-        <div class="flex items-center gap-4">
-          <div class="h-px bg-gradient-to-r from-transparent via-[#D4AF37]/40 to-transparent flex-grow"></div>
-          <span class="text-xs uppercase tracking-[0.25em] text-[#E6C875] font-semibold flex items-center gap-2">
-            <span>🛵</span> Doorstep Delivery &amp; Self-Pickup Partners
-          </span>
-          <div class="h-px bg-gradient-to-r from-transparent via-[#D4AF37]/40 to-transparent flex-grow"></div>
+      <!-- Unified 2-Column Grid: Map + Contact & Delivery Details -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        
+        <!-- Left: Google Maps Live Embed (lg:col-span-6) -->
+        <div class="lg:col-span-6 flex flex-col rounded-2xl overflow-hidden border border-[#D4AF37]/30 shadow-xl bg-[#0E1D18]">
+          <div class="p-3.5 bg-[#10211B] border-b border-neutral-800 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="text-sm">📍</span>
+              <span class="text-xs font-semibold text-white">532 Galle Rd, Katubedda, Moratuwa</span>
+            </div>
+            <span class="text-[11px] text-[#E6C875] flex items-center gap-1.5 font-medium">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              Open Daily 6 AM – 10 PM
+            </span>
+          </div>
+
+          <div class="w-full flex-grow min-h-[280px] bg-neutral-900 relative">
+            <iframe 
+              src="https://maps.google.com/maps?q=Sri+Kandan+Villas+Vegetarian+Hotel,+Katubedda,+Moratuwa&t=&z=16&ie=UTF8&iwloc=&output=embed" 
+              width="100%" 
+              height="100%" 
+              style="border:0; min-height: 280px;" 
+              allowfullscreen="" 
+              loading="lazy" 
+              referrerpolicy="no-referrer-when-downgrade" 
+              class="w-full h-full min-h-[280px]" 
+              title="Sri Kandan Villas Google Map Location">
+            </iframe>
+          </div>
+
+          <div class="p-3 bg-[#10211B] border-t border-neutral-800 flex items-center justify-between text-xs">
+            <span class="text-neutral-400 text-[11px]">Customer parking available</span>
+            <a 
+              href="https://maps.app.goo.gl/DDL94U6jZL4suUqe8" 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              class="inline-flex items-center gap-1.5 text-[#E6C875] font-semibold hover:underline">
+              <span>Open in Google Maps</span>
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+            </a>
+          </div>
         </div>
 
-        <!-- 2 Balanced Ordering Partner Cards -->
-        <div class="grid grid-cols-1 md:grid-cols-2 max-w-5xl mx-auto gap-8">
+        <!-- Right: Address, Hours, Hotline & Delivery Partners (lg:col-span-6) -->
+        <div class="lg:col-span-6 flex flex-col justify-between space-y-4">
           
-          <!-- Uber Eats Card -->
-          <div class="relative rounded-3xl p-8 sm:p-10 bg-[#0E1D18]/95 border border-[#06C167]/40 hover:border-[#06C167] transition-all duration-300 shadow-2xl flex flex-col justify-between group hover:-translate-y-1">
-            <div class="space-y-6">
-              <div class="flex items-center justify-between flex-wrap gap-2">
-                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/60 border border-[#06C167]/50 text-[#06C167] text-xs font-bold tracking-wider uppercase">
-                  <span class="w-2 h-2 rounded-full bg-[#06C167]"></span>
-                  <span>Official Uber Eats Store</span>
-                </div>
-                <span class="text-xs font-mono text-[#D4AF37] font-semibold bg-[#162E25] px-2.5 py-1 rounded-lg">
-                  ★ 4.4 (100+ Reviews)
-                </span>
-              </div>
-
+          <!-- Store Address & Service Hours Card -->
+          <div class="p-5 rounded-2xl bg-[#0E1D18]/95 border border-neutral-800 shadow-lg space-y-3">
+            <div class="flex items-start justify-between gap-4 flex-wrap sm:flex-nowrap">
               <div>
-                <div class="flex items-center gap-2.5 mb-2">
-                  <span class="text-3xl">🟢</span>
-                  <h3 class="font-serif-luxury text-2xl sm:text-3xl font-bold text-white tracking-wide">
-                    Uber Eats
-                  </h3>
-                </div>
-                <p class="text-xs sm:text-sm text-neutral-300 font-light leading-relaxed">
-                  Choose between rapid doorstep delivery with live GPS courier tracking across Moratuwa, Ratmalana &amp; Colombo, or select <strong>Self-Pickup</strong> to grab your freshly packed meal on the go.
-                </p>
+                <span class="text-[10px] uppercase tracking-wider text-neutral-400 font-semibold block mb-0.5">Restaurant Location</span>
+                <p class="text-sm font-bold text-white leading-snug">532 Galle Rd, Katubedda, Moratuwa 10400</p>
+                <span class="text-[11px] text-neutral-400 font-light">Galle Road, convenient access from Moratuwa &amp; Ratmalana</span>
               </div>
-
-              <ul class="space-y-2.5 text-xs sm:text-sm text-neutral-300 border-t border-neutral-800/80 pt-5">
-                <li class="flex items-center gap-2.5">
-                  <span class="text-[#06C167] font-bold text-base">✓</span>
-                  <span><strong>Delivery &amp; Pickup:</strong> Both available on the app</span>
-                </li>
-                <li class="flex items-center gap-2.5">
-                  <span class="text-[#06C167] font-bold text-base">✓</span>
-                  <span>Live GPS order &amp; rider tracking</span>
-                </li>
-                <li class="flex items-center gap-2.5">
-                  <span class="text-[#06C167] font-bold text-base">✓</span>
-                  <span>Full breakfast, lunch, tea &amp; dinner menu</span>
-                </li>
-                <li class="flex items-center gap-2.5">
-                  <span class="text-[#06C167] font-bold text-base">✓</span>
-                  <span>Pay securely via Card, Apple Pay or Uber Cash</span>
-                </li>
-              </ul>
+              <div class="sm:text-right shrink-0">
+                <span class="text-[10px] uppercase tracking-wider text-neutral-400 font-semibold block mb-0.5">Dining &amp; Takeaway</span>
+                <p class="text-sm font-bold text-[#E6C875]">6:00 AM – 10:00 PM</p>
+                <span class="text-[11px] text-neutral-400 font-light">All 7 Days a Week</span>
+              </div>
             </div>
 
-            <div class="pt-8">
+            <!-- Hotline & Call/WhatsApp Row -->
+            <div class="border-t border-neutral-800/80 pt-3 flex items-center justify-between flex-wrap gap-2">
+              <div>
+                <span class="text-[10px] uppercase tracking-wider text-neutral-400 font-semibold block">Direct Hotline</span>
+                <a href="tel:+94775124170" class="text-sm font-mono font-bold text-white hover:text-[#E6C875] transition-colors">077 512 4170</a>
+                <span class="text-xs text-neutral-400 font-mono ml-2">/ 011 255 8920</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <a 
+                  href="tel:+94775124170" 
+                  class="px-4 py-2 rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#E6C875] text-[#0A1612] font-bold text-xs uppercase tracking-wider hover:scale-105 transition-all shadow-md flex items-center gap-1.5">
+                  <svg class="w-3.5 h-3.5 text-[#0A1612]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                  <span>Call</span>
+                </a>
+                <a 
+                  href="https://wa.me/94775124170?text=Hello%20Sri%20Kandan%20Villas%2C%20I%20would%20like%20to%20place%20an%20order." 
+                  target="_blank" 
+                  rel="noopener noreferrer" 
+                  class="px-4 py-2 rounded-xl bg-[#25D366] hover:bg-[#20ba59] text-white font-bold text-xs uppercase tracking-wider hover:scale-105 transition-all shadow-md flex items-center gap-1.5">
+                  <span>💬 WhatsApp</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Simple & Short Online Delivery Partner Buttons -->
+          <div class="p-5 rounded-2xl bg-[#0E1D18]/95 border border-neutral-800 shadow-lg space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs uppercase tracking-wider text-[#E6C875] font-semibold flex items-center gap-1.5">
+                <span>🛵</span> Doorstep Delivery &amp; Self-Pickup
+              </span>
+              <span class="text-[11px] text-neutral-400">Moratuwa &amp; Colombo</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+              <!-- Uber Eats Compact Card -->
               <a 
                 href="https://www.ubereats.com/store-browse-uuid/79885798-c403-4971-b2c2-c5571fb58d66?diningMode=DELIVERY" 
                 target="_blank" 
                 rel="noopener noreferrer" 
-                class="w-full py-4 px-6 rounded-2xl bg-[#06C167] hover:bg-[#05a357] text-white font-bold text-xs uppercase tracking-widest shadow-xl flex items-center justify-center gap-2 transition-all group-hover:shadow-[0_0_30px_rgba(6,193,103,0.4)]">
-                <span>Order on Uber Eats (Delivery &amp; Pickup)</span>
-                <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
-                </svg>
+                class="group p-3.5 rounded-xl bg-[#10211B] border border-[#06C167]/40 hover:border-[#06C167] hover:bg-[#162E25] transition-all flex items-center justify-between shadow-sm hover:scale-[1.02]">
+                <div class="flex items-center gap-3">
+                  <span class="text-2xl">🟢</span>
+                  <div>
+                    <span class="text-sm font-bold text-white block group-hover:text-[#06C167] transition-colors">Uber Eats</span>
+                    <span class="text-[10px] text-neutral-400">★ 4.4 • Delivery &amp; Pickup</span>
+                  </div>
+                </div>
+                <span class="text-xs text-[#06C167] font-bold group-hover:translate-x-1 transition-transform">→</span>
               </a>
-            </div>
-          </div>
 
-          <!-- PickMe Food Card -->
-          <div class="relative rounded-3xl p-8 sm:p-10 bg-[#0E1D18]/95 border border-[#F7A600]/40 hover:border-[#F7A600] transition-all duration-300 shadow-2xl flex flex-col justify-between group hover:-translate-y-1">
-            <div class="space-y-6">
-              <div class="flex items-center justify-between flex-wrap gap-2">
-                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/60 border border-[#F7A600]/50 text-[#F7A600] text-xs font-bold tracking-wider uppercase">
-                  <span class="w-2 h-2 rounded-full bg-[#F7A600]"></span>
-                  <span>Official PickMe Partner</span>
-                </div>
-                <span class="text-xs font-mono text-emerald-400 font-semibold bg-[#162E25] px-2.5 py-1 rounded-lg">
-                  🇱🇰 Islandwide Favorite
-                </span>
-              </div>
-
-              <div>
-                <div class="flex items-center gap-2.5 mb-2">
-                  <span class="text-3xl">🟡</span>
-                  <h3 class="font-serif-luxury text-2xl sm:text-3xl font-bold text-white tracking-wide">
-                    PickMe Food
-                  </h3>
-                </div>
-                <p class="text-xs sm:text-sm text-neutral-300 font-light leading-relaxed">
-                  Sri Lanka's premier homegrown platform. Enjoy hot meals brought straight to your doorstep by local couriers, or choose <strong>Takeaway Pickup</strong> with Card or Cash on Delivery.
-                </p>
-              </div>
-
-              <ul class="space-y-2.5 text-xs sm:text-sm text-neutral-300 border-t border-neutral-800/80 pt-5">
-                <li class="flex items-center gap-2.5">
-                  <span class="text-[#F7A600] font-bold text-base">✓</span>
-                  <span><strong>Delivery &amp; Pickup:</strong> Both available on PickMe</span>
-                </li>
-                <li class="flex items-center gap-2.5">
-                  <span class="text-[#F7A600] font-bold text-base">✓</span>
-                  <span>Fast local courier dispatch network</span>
-                </li>
-                <li class="flex items-center gap-2.5">
-                  <span class="text-[#F7A600] font-bold text-base">✓</span>
-                  <span>Cash on Delivery (COD) &amp; Card payments</span>
-                </li>
-                <li class="flex items-center gap-2.5">
-                  <span class="text-[#F7A600] font-bold text-base">✓</span>
-                  <span>Exclusive app coupons &amp; seasonal deals</span>
-                </li>
-              </ul>
-            </div>
-
-            <div class="pt-8">
+              <!-- PickMe Food Compact Card -->
               <a 
                 href="https://pickme-app-sl.onelink.me/Fore/xlpguh0n" 
                 target="_blank" 
                 rel="noopener noreferrer" 
-                class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-[#F7A600] to-[#E59400] text-[#0A1612] font-bold text-xs uppercase tracking-widest shadow-xl flex items-center justify-center gap-2 transition-all group-hover:shadow-[0_0_30px_rgba(247,166,0,0.4)]">
-                <span>Order on PickMe Food (Delivery &amp; Pickup)</span>
-                <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
-                </svg>
-              </a>
-            </div>
-          </div>
-
-        </div>
-
-        <!-- Quick Delivery Operational Bar -->
-        <div class="rounded-2xl p-6 bg-[#0A1612]/90 border border-neutral-800 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-center sm:text-left max-w-5xl mx-auto">
-          <div class="flex items-center gap-3.5">
-            <div class="w-10 h-10 rounded-full bg-[#162E25] border border-[#3B7032]/60 flex items-center justify-center text-lg shrink-0">
-              ⏰
-            </div>
-            <div>
-              <span class="block text-[11px] uppercase tracking-wider text-neutral-400 font-medium">Opening Hours</span>
-              <span class="text-xs font-semibold text-white">6:00 AM – 10:00 PM Daily</span>
-            </div>
-          </div>
-
-          <div class="flex items-center gap-3.5">
-            <div class="w-10 h-10 rounded-full bg-[#162E25] border border-[#3B7032]/60 flex items-center justify-center text-lg shrink-0">
-              📍
-            </div>
-            <div>
-              <span class="block text-[11px] uppercase tracking-wider text-neutral-400 font-medium">Kitchen &amp; Pickup</span>
-              <span class="text-xs font-semibold text-white">532 Galle Rd, Katubedda</span>
-            </div>
-          </div>
-
-          <div class="flex items-center gap-3.5">
-            <div class="w-10 h-10 rounded-full bg-[#162E25] border border-[#3B7032]/60 flex items-center justify-center text-lg shrink-0">
-              🥡
-            </div>
-            <div>
-              <span class="block text-[11px] uppercase tracking-wider text-neutral-400 font-medium">Service Types</span>
-              <span class="text-xs font-semibold text-white">Doorstep Delivery &amp; Pickup</span>
-            </div>
-          </div>
-
-          <div class="flex items-center gap-3.5">
-            <div class="w-10 h-10 rounded-full bg-[#162E25] border border-[#3B7032]/60 flex items-center justify-center text-lg shrink-0">
-              📞
-            </div>
-            <div>
-              <span class="block text-[11px] uppercase tracking-wider text-neutral-400 font-medium">Direct Hotline</span>
-              <a href="tel:+94775124170" class="text-xs font-semibold text-[#E6C875] hover:underline font-mono">077 512 4170</a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 2. RESTAURANT LOCATION, GOOGLE MAP & CONTACT DETAILS -->
-      <div class="space-y-8 pt-8 border-t border-neutral-800/80">
-        <div class="flex items-center gap-4">
-          <div class="h-px bg-gradient-to-r from-transparent via-[#D4AF37]/40 to-transparent flex-grow"></div>
-          <span class="text-xs uppercase tracking-[0.25em] text-[#E6C875] font-semibold flex items-center gap-2">
-            <span>📍</span> Dine-In Location, Map &amp; Direct Contact
-          </span>
-          <div class="h-px bg-gradient-to-r from-transparent via-[#D4AF37]/40 to-transparent flex-grow"></div>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch max-w-6xl mx-auto">
-          
-          <!-- Left: Google Maps Interactive Embed -->
-          <div class="lg:col-span-7 flex flex-col rounded-3xl overflow-hidden border border-[#D4AF37]/30 shadow-2xl bg-[#0E1D18]">
-            <div class="p-4 sm:p-5 bg-[#10211B] border-b border-neutral-800 flex items-center justify-between flex-wrap gap-2">
-              <div class="flex items-center gap-2.5">
-                <span class="text-lg">🗺️</span>
-                <div>
-                  <span class="text-xs font-bold text-white uppercase tracking-wider block">Google Maps Live Location</span>
-                  <span class="text-[11px] text-neutral-400">Katubedda, Moratuwa • Sri Lanka</span>
+                class="group p-3.5 rounded-xl bg-[#10211B] border border-[#F7A600]/40 hover:border-[#F7A600] hover:bg-[#162E25] transition-all flex items-center justify-between shadow-sm hover:scale-[1.02]">
+                <div class="flex items-center gap-3">
+                  <span class="text-2xl">🟡</span>
+                  <div>
+                    <span class="text-sm font-bold text-white block group-hover:text-[#F7A600] transition-colors">PickMe Food</span>
+                    <span class="text-[10px] text-neutral-400">Cash / Card • Takeaway</span>
+                  </div>
                 </div>
-              </div>
-              <div class="flex items-center gap-2 px-3 py-1 rounded-full bg-[#162E25] border border-[#3B7032]/60 text-[11px] text-[#E6C875] font-medium">
-                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                <span>Open Now (6:00 AM – 10:00 PM)</span>
-              </div>
-            </div>
-
-            <div class="w-full flex-grow min-h-[360px] sm:min-h-[420px] relative bg-neutral-900">
-              <iframe 
-                src="https://maps.google.com/maps?q=Sri+Kandan+Villas+Vegetarian+Hotel,+Katubedda,+Moratuwa&t=&z=16&ie=UTF8&iwloc=&output=embed" 
-                width="100%" 
-                height="100%" 
-                style="border:0; min-height: 360px;" 
-                allowfullscreen="" 
-                loading="lazy" 
-                referrerpolicy="no-referrer-when-downgrade" 
-                class="w-full h-full min-h-[360px]" 
-                title="Sri Kandan Villas Google Map Location">
-              </iframe>
-            </div>
-
-            <div class="p-4 sm:p-5 bg-[#10211B] border-t border-neutral-800 flex flex-col sm:flex-row items-center justify-between gap-3">
-              <div class="text-center sm:text-left">
-                <span class="block text-xs font-semibold text-white">532 Galle Rd, Katubedda, Moratuwa 10400</span>
-                <span class="text-[11px] text-neutral-400 font-light">Ample roadside &amp; customer parking space</span>
-              </div>
-              <a 
-                href="https://maps.app.goo.gl/DDL94U6jZL4suUqe8" 
-                target="_blank" 
-                rel="noopener noreferrer" 
-                class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0A1612] border border-[#D4AF37]/50 text-[#E6C875] hover:bg-[#D4AF37] hover:text-[#0A1612] text-xs font-semibold tracking-wider transition-all shadow-md shrink-0">
-                <span>Open in Google Maps App</span>
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
-                </svg>
+                <span class="text-xs text-[#F7A600] font-bold group-hover:translate-x-1 transition-transform">→</span>
               </a>
             </div>
-          </div>
-
-          <!-- Right: Detailed Contact & Action Cards -->
-          <div class="lg:col-span-5 flex flex-col justify-between space-y-4">
-            
-            <!-- Address Card -->
-            <div class="p-6 rounded-2xl bg-[#0E1D18]/95 border border-neutral-800 hover:border-[#D4AF37]/40 transition-colors shadow-lg space-y-2">
-              <div class="flex items-center gap-2.5 text-[#E6C875]">
-                <span class="text-xl">📍</span>
-                <span class="text-xs font-bold uppercase tracking-widest text-white">Restaurant Location</span>
-              </div>
-              <p class="text-sm font-semibold text-white leading-snug">
-                532 Galle Rd, Katubedda, Moratuwa 10400, Colombo
-              </p>
-              <p class="text-xs text-neutral-400 font-light leading-relaxed">
-                Directly fronting Galle Road, easy driving access from Moratuwa town, Ratmalana airport junction, and Bolgoda Lakefront.
-              </p>
-            </div>
-
-            <!-- Hours Card -->
-            <div class="p-6 rounded-2xl bg-[#0E1D18]/95 border border-neutral-800 hover:border-[#D4AF37]/40 transition-colors shadow-lg space-y-2">
-              <div class="flex items-center gap-2.5 text-[#E6C875]">
-                <span class="text-xl">⏰</span>
-                <span class="text-xs font-bold uppercase tracking-widest text-white">Operating Hours</span>
-              </div>
-              <p class="text-sm font-semibold text-white">
-                6:00 AM – 10:00 PM Daily (All 7 Days)
-              </p>
-              <div class="grid grid-cols-2 gap-2 text-xs text-neutral-400 font-light pt-1">
-                <div>• Breakfast: 6 AM – 11 AM</div>
-                <div>• Lunch Feasts: 11 AM – 4 PM</div>
-                <div>• Tea &amp; Snacks: 4 PM – 6 PM</div>
-                <div>• Dinner &amp; Koththu: 6 PM – 10 PM</div>
-              </div>
-            </div>
-
-            <!-- Direct Contact & Hotline Card -->
-            <div class="p-6 rounded-2xl bg-[#0E1D18]/95 border border-neutral-800 hover:border-[#D4AF37]/40 transition-colors shadow-lg space-y-3">
-              <div class="flex items-center gap-2.5 text-[#E6C875]">
-                <span class="text-xl">📞</span>
-                <span class="text-xs font-bold uppercase tracking-widest text-white">Direct Hotlines &amp; WhatsApp</span>
-              </div>
-              <div class="space-y-1">
-                <a href="tel:+94775124170" class="text-lg font-bold text-[#E6C875] hover:underline font-mono block">
-                  +94 77 512 4170
-                </a>
-                <span class="text-xs text-neutral-400 font-mono block">Secondary: +94 11 255 8920</span>
-              </div>
-              <p class="text-xs text-neutral-400 font-light">
-                Call for table reservations, family party bulk takeaways, or direct parcel inquiries.
-              </p>
-            </div>
-
-            <!-- 3 Quick Action Buttons -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-              <a 
-                href="tel:+94775124170" 
-                class="py-3.5 px-4 rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#E6C875] text-[#0A1612] font-bold text-xs uppercase tracking-widest shadow-xl flex items-center justify-center gap-2 hover:scale-[1.02] transition-transform">
-                <svg class="w-4 h-4 text-[#0A1612]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
-                <span>Call Hotline</span>
-              </a>
-
-              <a 
-                href="https://wa.me/94775124170?text=Hello%20Sri%20Kandan%20Villas%2C%20I%20would%20like%20to%20place%20a%20food%20order." 
-                target="_blank" 
-                rel="noopener noreferrer" 
-                class="py-3.5 px-4 rounded-xl bg-[#25D366] hover:bg-[#20ba59] text-white font-bold text-xs uppercase tracking-widest shadow-xl flex items-center justify-center gap-2 hover:scale-[1.02] transition-transform">
-                <span>💬 WhatsApp Order</span>
-              </a>
-            </div>
-
           </div>
 
         </div>
+
       </div>
 
     </div>
@@ -1151,18 +973,33 @@
       </div>
 
       <div class="space-y-3">
-        <span class="text-xs uppercase tracking-widest text-white font-semibold block">Find Us</span>
+        <span class="text-xs uppercase tracking-widest text-white font-semibold block">Find Us &amp; Order</span>
         <p class="text-xs leading-relaxed">
-          Conveniently situated along Galle Road with access to Bolgoda Lakefront.
+          532 Galle Rd, Katubedda, Moratuwa. Open daily 6:00 AM – 10:00 PM.
         </p>
-        <a 
-          href="https://maps.app.goo.gl/DDL94U6jZL4suUqe8" 
-          target="_blank" 
-          rel="noopener" 
-          class="inline-flex items-center gap-2 text-xs text-[#E6C875] font-semibold hover:underline">
-          <span>Open in Google Maps</span>
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-        </a>
+        <div class="flex flex-col gap-2 pt-1 text-xs">
+          <a 
+            href="https://maps.app.goo.gl/DDL94U6jZL4suUqe8" 
+            target="_blank" 
+            rel="noopener" 
+            class="inline-flex items-center gap-2 text-[#E6C875] font-semibold hover:underline">
+            <span>📍 Google Maps Directions</span>
+          </a>
+          <a 
+            href="https://www.ubereats.com/store-browse-uuid/79885798-c403-4971-b2c2-c5571fb58d66?diningMode=DELIVERY" 
+            target="_blank" 
+            rel="noopener noreferrer" 
+            class="inline-flex items-center gap-2 text-[#06C167] font-semibold hover:underline">
+            <span>🟢 Order on Uber Eats</span>
+          </a>
+          <a 
+            href="https://pickme-app-sl.onelink.me/Fore/xlpguh0n" 
+            target="_blank" 
+            rel="noopener noreferrer" 
+            class="inline-flex items-center gap-2 text-[#F7A600] font-semibold hover:underline">
+            <span>🟡 Order on PickMe Food</span>
+          </a>
+        </div>
       </div>
 
     </div>
