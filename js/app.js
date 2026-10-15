@@ -1632,8 +1632,41 @@
       updateStarDisplay(currentRating);
     }
 
-    // Modal helpers
+    // Review Form Modal Overlay controls
+    const formModal = document.getElementById('review-form-modal');
+    const openFormBtn = document.getElementById('open-review-form-btn');
+    const openFormBtnBottom = document.getElementById('open-review-form-btn-bottom');
+    const closeFormBtn = document.getElementById('close-review-form-modal-btn');
+
+    function openReviewFormModal() {
+      if (formModal) {
+        formModal.classList.remove('hidden');
+        formModal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+        if (nameInput) setTimeout(() => nameInput.focus(), 100);
+      }
+    }
+
+    function closeReviewFormModal() {
+      if (formModal) {
+        formModal.classList.add('hidden');
+        formModal.classList.remove('flex');
+        document.body.style.overflow = '';
+      }
+    }
+
+    if (openFormBtn) openFormBtn.addEventListener('click', openReviewFormModal);
+    if (openFormBtnBottom) openFormBtnBottom.addEventListener('click', openReviewFormModal);
+    if (closeFormBtn) closeFormBtn.addEventListener('click', closeReviewFormModal);
+    if (formModal) {
+      formModal.addEventListener('click', (e) => {
+        if (e.target === formModal) closeReviewFormModal();
+      });
+    }
+
+    // Modal helpers (Thank you / Success Modal)
     function openModal(author, rating, comment) {
+      closeReviewFormModal();
       if (modalAuthor) modalAuthor.textContent = author;
       if (modalRating) modalRating.textContent = '★'.repeat(rating) + ' ' + `${rating}.0 / 5.0`;
       if (modalComment) modalComment.textContent = `"${comment}"`;
@@ -1654,7 +1687,10 @@
     if (continueBtn) continueBtn.addEventListener('click', closeModal);
     if (modal) modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
     window.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && modal && !modal.classList.contains('hidden')) closeModal();
+      if (e.key === 'Escape') {
+        if (formModal && !formModal.classList.contains('hidden')) closeReviewFormModal();
+        if (modal && !modal.classList.contains('hidden')) closeModal();
+      }
     });
 
     // Form submit → POST to Google Sheet

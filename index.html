@@ -601,125 +601,47 @@
             <span>View on Google Maps</span>
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
           </a>
-          <a 
-            href="#review-form-card" 
-            class="px-5 py-3 rounded-full bg-gradient-to-r from-[#D4AF37] to-[#E6C875] text-[#0A1612] font-bold text-xs tracking-wider uppercase transition-all shadow-lg hover:scale-105 flex items-center gap-2">
+          <button 
+            type="button" 
+            id="open-review-form-btn" 
+            class="px-5 py-3 rounded-full bg-gradient-to-r from-[#D4AF37] to-[#E6C875] text-[#0A1612] font-bold text-xs tracking-wider uppercase transition-all shadow-lg hover:scale-105 flex items-center gap-2 cursor-pointer">
             <span>✍️ Write a Review</span>
-          </a>
+          </button>
         </div>
       </div>
 
-      <!-- Main Section Content: Grid with Testimonial Cards & Review Submission Form -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-        
-        <!-- Left Column: Reviews loaded from Google Sheet -->
-        <div class="lg:col-span-7 space-y-6">
-          <div class="flex items-center justify-between pb-2 border-b border-neutral-800">
-            <h3 class="font-serif-luxury text-xl sm:text-2xl text-white">
-              Customer Reviews
-            </h3>
-            <span class="text-[11px] font-mono text-[#D4AF37] uppercase tracking-wider">
-              Google Maps Rating (4.9 / 5.0)
-            </span>
-          </div>
+      <!-- Main Section Content: Full-Width Reviews Feed Loaded from Google Sheet -->
+      <div class="space-y-8">
+        <div class="flex items-center justify-between pb-3 border-b border-neutral-800">
+          <h3 class="font-serif-luxury text-xl sm:text-2xl text-white">
+            Customer Reviews
+          </h3>
+          <span class="text-[11px] font-mono text-[#D4AF37] uppercase tracking-wider">
+            Google Maps Rating (4.9 / 5.0)
+          </span>
+        </div>
 
-          <!-- All reviews loaded here from Google Sheet -->
-          <div id="dynamic-reviews-container" class="space-y-4">
-            <!-- Loading state -->
-            <div id="reviews-loading" class="flex items-center gap-3 py-6 text-neutral-400 text-sm">
-              <svg class="w-5 h-5 animate-spin text-[#D4AF37]" fill="none" viewBox="0 0 24 24">
-                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
-              </svg>
-              <span>Loading reviews...</span>
-            </div>
+        <!-- All reviews loaded dynamically into responsive grid -->
+        <div id="dynamic-reviews-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Loading state -->
+          <div id="reviews-loading" class="col-span-full flex items-center justify-center gap-3 py-12 text-neutral-400 text-sm">
+            <svg class="w-5 h-5 animate-spin text-[#D4AF37]" fill="none" viewBox="0 0 24 24">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
+            </svg>
+            <span>Loading reviews...</span>
           </div>
         </div>
 
-        <!-- Right Column: Interactive "Write a Review" Form -->
-        <div id="review-form-card" class="lg:col-span-5 scroll-mt-28">
-          <div class="rounded-3xl p-7 sm:p-9 bg-[#0E1D18]/95 border border-[#D4AF37]/40 shadow-2xl backdrop-blur-xl relative">
-            <div class="space-y-2 mb-6">
-              <span class="text-[11px] font-mono text-[#D4AF37] uppercase tracking-widest block">
-                Share Your Feedback
-              </span>
-              <h3 class="font-serif-luxury text-2xl sm:text-3xl text-white">
-                Write a Review
-              </h3>
-              <p class="text-xs text-neutral-300 font-light">
-                Your feedback helps us continuously elevate our food quality and service. Reviews sync with Google Sheet <code class="text-[#E6C875] font-mono">SriKandanVillas_Reviews</code>.
-              </p>
-            </div>
-
-            <!-- Form -->
-            <form id="customer-review-form" class="space-y-4">
-              <!-- Name Input -->
-              <div>
-                <label for="review-author-name" class="block text-xs uppercase tracking-wider text-neutral-300 mb-1.5 font-medium">
-                  Your Name *
-                </label>
-                <input 
-                  type="text" 
-                  id="review-author-name" 
-                  name="name" 
-                  required 
-                  placeholder="e.g. Ramesh Sivaraman" 
-                  class="w-full px-4 py-3.5 rounded-xl bg-[#0A1612] border border-neutral-800 text-white text-sm placeholder-neutral-500 focus:border-[#D4AF37] focus:ring-1 focus:ring-[#D4AF37] focus:outline-none transition-all"
-                />
-              </div>
-
-              <!-- Star Rating Interactive Selector -->
-              <div>
-                <label class="block text-xs uppercase tracking-wider text-neutral-300 mb-1.5 font-medium">
-                  Your Rating *
-                </label>
-                <div class="flex items-center gap-2 p-3 rounded-xl bg-[#0A1612] border border-neutral-800">
-                  <div id="star-picker" class="flex gap-1.5 text-2xl cursor-pointer select-none">
-                    <button type="button" class="star-btn text-[#D4AF37] transition-transform hover:scale-125 focus:outline-none" data-value="1">★</button>
-                    <button type="button" class="star-btn text-[#D4AF37] transition-transform hover:scale-125 focus:outline-none" data-value="2">★</button>
-                    <button type="button" class="star-btn text-[#D4AF37] transition-transform hover:scale-125 focus:outline-none" data-value="3">★</button>
-                    <button type="button" class="star-btn text-[#D4AF37] transition-transform hover:scale-125 focus:outline-none" data-value="4">★</button>
-                    <button type="button" class="star-btn text-[#D4AF37] transition-transform hover:scale-125 focus:outline-none" data-value="5">★</button>
-                  </div>
-                  <input type="hidden" id="selected-rating-value" name="rating" value="5" />
-                  <span id="star-rating-caption" class="text-xs font-semibold text-[#E6C875] ml-auto font-mono">
-                    5 / 5 (Excellent)
-                  </span>
-                </div>
-              </div>
-
-              <!-- Review Comments Textarea -->
-              <div>
-                <label for="review-comment-text" class="block text-xs uppercase tracking-wider text-neutral-300 mb-1.5 font-medium">
-                  Your Review Comments *
-                </label>
-                <textarea 
-                  id="review-comment-text" 
-                  name="review" 
-                  rows="4" 
-                  required 
-                  placeholder="Tell us what dishes you loved (dosas, curries, koththu) or your experience with service..."
-                  class="w-full px-4 py-3 rounded-xl bg-[#0A1612] border border-neutral-800 text-white text-sm placeholder-neutral-500 focus:border-[#D4AF37] focus:ring-1 focus:ring-[#D4AF37] focus:outline-none transition-all resize-none"></textarea>
-              </div>
-
-              <!-- Submit Button -->
-              <button 
-                type="submit" 
-                id="review-submit-btn" 
-                class="w-full py-4 rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#E6C875] text-[#0A1612] font-bold text-xs uppercase tracking-widest shadow-xl hover:scale-[1.02] active:scale-98 transition-all flex items-center justify-center gap-2 cursor-pointer mt-2">
-                <span id="review-btn-text">Submit Customer Review</span>
-                <svg id="review-btn-spinner" class="hidden w-4 h-4 animate-spin text-[#0A1612]" fill="none" viewBox="0 0 24 24">
-                  <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                  <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
-                </svg>
-              </button>
-
-              <div id="review-form-feedback" class="hidden text-xs text-center py-2 rounded-lg bg-emerald-900/40 text-emerald-300 border border-emerald-500/40"></div>
-            </form>
-
-          </div>
+        <!-- Bottom Review CTA Button -->
+        <div class="text-center pt-4">
+          <button 
+            type="button" 
+            id="open-review-form-btn-bottom" 
+            class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-[#162E25] border border-[#D4AF37]/50 text-[#E6C875] hover:bg-[#D4AF37] hover:text-[#0A1612] font-semibold text-xs uppercase tracking-wider transition-all shadow-md hover:scale-105 cursor-pointer">
+            <span>✍️ Share Your Dining Experience</span>
+          </button>
         </div>
-
       </div>
 
     </div>
@@ -1072,6 +994,102 @@
           Done &amp; Continue Exploring
         </button>
       </div>
+
+    </div>
+  </div>
+
+  <!-- REVIEW SUBMISSION MODAL OVERLAY -->
+  <div id="review-form-modal" class="fixed inset-0 z-50 bg-black/85 modal-backdrop-blur hidden items-center justify-center p-4">
+    <div class="bg-[#10211B] border border-[#D4AF37]/50 rounded-3xl max-w-lg w-full p-6 sm:p-8 relative shadow-2xl animate-fadeIn max-h-[92vh] overflow-y-auto">
+      
+      <!-- Close Button -->
+      <button 
+        type="button" 
+        id="close-review-form-modal-btn" 
+        class="absolute top-5 right-5 text-neutral-400 hover:text-white p-2 transition-colors cursor-pointer" 
+        aria-label="Close review form">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+
+      <div class="space-y-2 mb-6 pr-8">
+        <span class="text-[11px] font-mono text-[#D4AF37] uppercase tracking-widest block">
+          Share Your Feedback
+        </span>
+        <h3 class="font-serif-luxury text-2xl sm:text-3xl text-white">
+          Write a Review
+        </h3>
+        <p class="text-xs text-neutral-300 font-light">
+          Your feedback helps us continuously elevate our food quality and service.
+        </p>
+      </div>
+
+      <!-- Form -->
+      <form id="customer-review-form" class="space-y-4">
+        <!-- Name Input -->
+        <div>
+          <label for="review-author-name" class="block text-xs uppercase tracking-wider text-neutral-300 mb-1.5 font-medium">
+            Your Name *
+          </label>
+          <input 
+            type="text" 
+            id="review-author-name" 
+            name="name" 
+            required 
+            placeholder="e.g. Ramesh Sivaraman" 
+            class="w-full px-4 py-3 rounded-xl bg-[#0A1612] border border-neutral-800 text-white text-sm placeholder-neutral-500 focus:border-[#D4AF37] focus:ring-1 focus:ring-[#D4AF37] focus:outline-none transition-all"
+          />
+        </div>
+
+        <!-- Star Rating Interactive Selector -->
+        <div>
+          <label class="block text-xs uppercase tracking-wider text-neutral-300 mb-1.5 font-medium">
+            Your Rating *
+          </label>
+          <div class="flex items-center gap-2 p-3 rounded-xl bg-[#0A1612] border border-neutral-800">
+            <div id="star-picker" class="flex gap-1.5 text-2xl cursor-pointer select-none">
+              <button type="button" class="star-btn text-[#D4AF37] transition-transform hover:scale-125 focus:outline-none" data-value="1">★</button>
+              <button type="button" class="star-btn text-[#D4AF37] transition-transform hover:scale-125 focus:outline-none" data-value="2">★</button>
+              <button type="button" class="star-btn text-[#D4AF37] transition-transform hover:scale-125 focus:outline-none" data-value="3">★</button>
+              <button type="button" class="star-btn text-[#D4AF37] transition-transform hover:scale-125 focus:outline-none" data-value="4">★</button>
+              <button type="button" class="star-btn text-[#D4AF37] transition-transform hover:scale-125 focus:outline-none" data-value="5">★</button>
+            </div>
+            <input type="hidden" id="selected-rating-value" name="rating" value="5" />
+            <span id="star-rating-caption" class="text-xs font-semibold text-[#E6C875] ml-auto font-mono">
+              5 / 5 (Excellent)
+            </span>
+          </div>
+        </div>
+
+        <!-- Review Comments Textarea -->
+        <div>
+          <label for="review-comment-text" class="block text-xs uppercase tracking-wider text-neutral-300 mb-1.5 font-medium">
+            Your Review Comments *
+          </label>
+          <textarea 
+            id="review-comment-text" 
+            name="review" 
+            rows="3" 
+            required 
+            placeholder="Tell us what dishes you loved (dosas, curries, koththu) or your experience with service..."
+            class="w-full px-4 py-3 rounded-xl bg-[#0A1612] border border-neutral-800 text-white text-sm placeholder-neutral-500 focus:border-[#D4AF37] focus:ring-1 focus:ring-[#D4AF37] focus:outline-none transition-all resize-none"></textarea>
+        </div>
+
+        <!-- Submit Button -->
+        <button 
+          type="submit" 
+          id="review-submit-btn" 
+          class="w-full py-3.5 rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#E6C875] text-[#0A1612] font-bold text-xs uppercase tracking-widest shadow-xl hover:scale-[1.02] active:scale-98 transition-all flex items-center justify-center gap-2 cursor-pointer mt-2">
+          <span id="review-btn-text">Submit Customer Review</span>
+          <svg id="review-btn-spinner" class="hidden w-4 h-4 animate-spin text-[#0A1612]" fill="none" viewBox="0 0 24 24">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
+          </svg>
+        </button>
+
+        <div id="review-form-feedback" class="hidden text-xs text-center py-2 rounded-lg bg-emerald-900/40 text-emerald-300 border border-emerald-500/40"></div>
+      </form>
 
     </div>
   </div>
