@@ -91,7 +91,7 @@
         si: "නැවුම් පොල් සහ කරඳමුංගු සුවඳැති පිට්ටු"
       },
       descriptions: {
-        en: "Indigenous Sri Lankan red raw rice coarse flour layered with freshly grated coconut, steamed gently inside natural mountain bamboo cylinders. Served alongside warm sweetened coconut milk (Theen Paal) or savory Jaffna spiced chickpea sodhi.",
+        en: "Indigenous Sri Lankan red raw rice coarse flour layered with freshly grated coconut, steamed gently inside natural mountain bamboo cylinders. Served alongside warm sweetened coconut milk (Theen Paal) or savory South Indian spiced chickpea sodhi.",
         ta: "பாரம்பரிய இலங்கை செவ்வரிசி மாவில், இளந்தேங்காய் துருவல் சேர்த்து மூங்கில் குழலில் வைத்து ஆவியில் சுடப்படும் புட்டு. நறுமண தேங்காய்ப்பால் அல்லது காரசாரமான கொண்டைக்கடலை கறியுடன் சுவைக்க ஏற்றது.",
         si: "ශ්‍රී ලාංකීය පෝෂණීය රතු කැකුළු පිටි සහ ගා ගත් පොල් ස්ථර උණ බම්බු තුළ වාෂ්පයෙන් පිසිනු ලැබේ. රසවත් පොල් කිරි හෝ කඩල හොදි සමඟ පිළිගන්වයි."
       },
@@ -130,18 +130,18 @@
     {
       id: "feast",
       number: "05",
-      name: "The Royal Jaffna Banana Leaf Grand Feast",
-      tamilName: "ராஜபோக யாழ்ப்பாண இலைச் சாப்பாடு",
-      sinhalaName: "රාජකීය යාපනය කෙසෙල් කොළ බත් සංග්‍රහය",
+      name: "The Royal Banana Leaf Grand Feast",
+      tamilName: "ராஜபோக பாரம்பரிய இலைச் சாப்பாடு",
+      sinhalaName: "රාජකීය කෙසෙල් කොළ බත් සංග්‍රහය",
       subtitle: {
         en: "A Symphony of 12 Traditional Curries & Coastal Flavours",
         ta: "12 வகை பாரம்பரிய கறிகள் மற்றும் நெய்சோறு சங்கமம்",
         si: "ව්‍යංජන 12ක් සහිත පාරම්පරික රාජ භෝජනය"
       },
       descriptions: {
-        en: "The pinnacle of Tamil and Sri Lankan hospitality: fragrant steamed Samba rice centered on the leaf, enveloped by slow-simmered Jaffna roasted curries, spiced lentil dal with hot ghee, crispy medu vadai, brinjal moju, mango sweet pachadi, and crunchy papadams.",
-        ta: "விருந்தின் உச்சகட்டம்: மணமணக்கும் சம்பா சோறு, வறுத்தரைத்த யாழ்ப்பாண மசாலா கறிகள், வாழைக்காய் வறுவல், மொறுமொறு வடை, மோர் மிளகாய், மாங்காய் பச்சடி மற்றும் அப்பளத்துடன் கூடிய நிறைவான இலை விருந்து.",
-        si: "සුවඳැති සම්බා බත් සමඟ යාපනයේ සම්ප්‍රදායික තුනපහ ව්‍යංජන, වම්බටු මෝජු, පරිප්පු, වඩේ, අඹ චට්නි සහ පපඩම් ඇතුළු අංගසම්පූර්ණ භෝජනයකි."
+        en: "The pinnacle of Tamil and South Indian hospitality: fragrant steamed Samba rice centered on the leaf, enveloped by slow-simmered South Indian roasted curries, spiced lentil dal with hot ghee, crispy medu vadai, brinjal moju, mango sweet pachadi, and crunchy papadams.",
+        ta: "விருந்தின் உச்சகட்டம்: மணமணக்கும் சம்பா சோறு, வறுத்தரைத்த தென்னிந்திய மசாலா கறிகள், வாழைக்காய் வறுவல், மொறுமொறு வடை, மோர் மிளகாய், மாங்காய் பச்சடி மற்றும் அப்பளத்துடன் கூடிய நிறைவான இலை விருந்து.",
+        si: "සුවඳැති සම්බා බත් සමඟ දකුණු ඉන්දීය සම්ප්‍රදායික තුනපහ ව්‍යංජන, වම්බටු මෝජු, පරිප්පු, වඩේ, අඹ චට්නි සහ පපඩම් ඇතුළු අංගසම්පූර්ණ භෝජනයකි."
       },
       ritual: {
         en: "Heritage: Spices dry-roasted in seasoned clay pots with Ceylon true cinnamon, highland black pepper, and coriander seeds.",
@@ -149,7 +149,7 @@
         si: "පාරම්පරික කුළුබඩු: මැටි වළංවල බැද අඹරා ගත් සුවඳැති කුළුබඩු මිශ්‍රණය."
       },
       image: "images/story_feast.jpg",
-      tags: ["12 Heritage Curries", "Jaffna Roasted Masala", "Clay Pot Cooked"]
+      tags: ["12 Heritage Curries", "South Indian Roasted Masala", "Clay Pot Cooked"]
     }
   ];
 
@@ -281,7 +281,7 @@
     },
     {
       id: "gal-6",
-      title: { en: "Traditional Jaffna Seafood Kottu", ta: "யாழ்ப்பாண கடல் உணவு கொத்து", si: "යාපනය මුහුදු ආහාර කොත්තු" },
+      title: { en: "Traditional Seafood Kottu", ta: "கடல் உணவு கொத்து", si: "මුහුදු ආහාර කොත්තු" },
       category: "Gastronomy",
       spanClass: "sm:col-span-1 lg:col-span-6 lg:row-span-1",
       image: "images/gallery_koththu.jpg"
@@ -365,7 +365,7 @@
       navContact: "Contact",
       loyaltyBadge: "Customer Loyalty & Offers Club",
       loyaltyTitle: "Join Sri Kandan Villas Club",
-      loyaltySubtitle: "Be the first to receive our special weekend Jaffna food offers, secret festive recipes, and exclusive loyalty discounts directly via SMS text message.",
+      loyaltySubtitle: "Be the first to receive our special weekend South Indian food offers, secret festive recipes, and exclusive loyalty discounts directly via SMS text message.",
       btnReserve: "Call Us Today",
       btnExploreGastronomy: "Explore Banana Leaf Meals",
       btnExploreMenu: "Explore Full Menu",
@@ -374,7 +374,7 @@
       btnCollapseGallery: "Show Featured Moments",
       heroEyebrow: "WELCOME TO SRI KANDAN VILLAS • MORATUWA",
       heroTitle: "Authentic Tamil & South Indian Food",
-      heroSubtitle: "Serving Pure Vegetarian & Rich Non-Vegetarian Specialities. Enjoy ghee dosas, banana leaf meals, Jaffna curries, and warm hospitality every day.",
+      heroSubtitle: "Serving Pure Vegetarian & Rich Non-Vegetarian Specialities. Enjoy ghee dosas, banana leaf meals, South Indian curries, and warm hospitality every day.",
       heroScroll: "SCROLL DOWN",
       introBadge: "ABOUT US",
       introTitle: "Tamil & South Indian Cuisine – Veg & Non-Veg",
@@ -382,11 +382,11 @@
       introText2: "From crispy golden dosas and soft steamed idlis to flavorful non-veg curries, koththu, and fresh fruit juices, we serve delicious wholesome food daily in a clean, welcoming atmosphere.",
       statVillas: "Comfortable Dining Area",
       statSpices: "Pure Spices & Fresh Ghee",
-      statRitual: "Authentic Jaffna Recipes",
+      statRitual: "Authentic South Indian Recipes",
       statRating: "Google Maps Rating",
       storyBadge: "TRADITIONAL MEALS",
       storyTitle: "Our Banana Leaf Meals",
-      storySubtitle: "Enjoy authentic Jaffna curries and traditional delicacies served fresh on a real banana leaf.",
+      storySubtitle: "Enjoy authentic South Indian curries and traditional delicacies served fresh on a real banana leaf.",
       btnReserveBananaLeaf: "Order Banana Leaf Meal",
       menuBadge: "OUR MENU",
       menuTitle: "Popular Dishes & Specials",
@@ -398,7 +398,10 @@
       filterBeverages: "Drinks & Desserts",
       expBadge: "OUR RESTAURANT",
       expTitle: "Dining & Experiences",
-      expSubtitle: "A welcoming place to enjoy authentic food with family and friends."
+      expSubtitle: "A welcoming place to enjoy authentic food with family and friends.",
+      heritageTitle: "Authentic South Indian Taste & Traditional Cooking",
+      heritageText1: "In traditional South Indian & Tamil culinary culture, good food is prepared with care, pure spices, and wholesome ingredients. Our recipes are passed down to give you authentic home-cooked flavor.",
+      heritageText2: "We use pure Ceylon spices, fresh vegetables, and quality ingredients every day, ensuring every meal is healthy, tasty, and satisfying."
     },
     ta: {
       navHome: "முகப்பு",
@@ -413,7 +416,7 @@
       navContact: "தொடர்புக்கு",
       loyaltyBadge: "வாடிக்கையாளர் சலுகை மன்றம்",
       loyaltyTitle: "ஸ்ரீ கந்தன் விலாஸ் சலுகை மன்றத்தில் இணையுங்கள்",
-      loyaltySubtitle: "எங்களின் சிறப்பு வார இறுதி யாழ்ப்பாண உணவுச் சலுகைகள் மற்றும் தள்ளுபடிகளை நேரடியாக எஸ்.எம்.எஸ் (SMS) மூலம் பெறுங்கள்.",
+      loyaltySubtitle: "எங்களின் சிறப்பு வார இறுதி தென்னிந்திய உணவுச் சலுகைகள் மற்றும் தள்ளுபடிகளை நேரடியாக எஸ்.எம்.எஸ் (SMS) மூலம் பெறுங்கள்.",
       btnReserve: "தொடர்பு கொள்க",
       btnExploreGastronomy: "வாழை இலை விருந்து",
       btnExploreMenu: "முழு மெனுவை காண்க",
@@ -421,20 +424,20 @@
       btnExploreGallery: "முழு புகைப்படங்களை காண்க",
       btnCollapseGallery: "சிறப்பு புகைப்படங்கள்",
       heroEyebrow: "ஸ்ரீ கந்தன் விலாஸ் • மொறட்டுவ, இலங்கை",
-      heroTitle: "உண்மையான யாழ்ப்பாண உணவு & சிறந்த விருந்தோம்பல்",
-      heroSubtitle: "சுவையான நெய் தோசைகள், வாழை இலை சாப்பாடு, மணக்கும் யாழ்ப்பாண கறிகள் மற்றும் அன்பான உபசரிப்பு.",
+      heroTitle: "உண்மையான தமிழ் & தென்னிந்திய உணவு",
+      heroSubtitle: "சுவையான நெய் தோசைகள், வாழை இலை சாப்பாடு, மணக்கும் தென்னிந்திய கறிகள் மற்றும் அன்பான உபசரிப்பு.",
       heroScroll: "கீழே உருட்டி அறியவும்",
       introBadge: "எங்களைப் பற்றி",
-      introTitle: "உண்மையான யாழ்ப்பாண உணவு & சிறந்த விருந்தோம்பல்",
-      introText1: "மொறட்டுவ காலி வீதியில் அமைந்துள்ள ஸ்ரீ கந்தன் விலாஸ், சுவையான பாரம்பரிய யாழ்ப்பாண மற்றும் தென்னிந்திய சைவ உணவுகளை வழங்குகிறது.",
+      introTitle: "தமிழ் & தென்னிந்திய உணவு – சைவம் & அசைவம்",
+      introText1: "மொறட்டுவ காலி வீதியில் அமைந்துள்ள ஸ்ரீ கந்தன் விலாஸ், சுவையான பாரம்பரிய தென்னிந்திய மற்றும் தமிழ் சைவ, அசைவ உணவுகளை வழங்குகிறது.",
       introText2: "சுடச்சுட நெய் தோசை, மெதுவான இட்லி முதல் மணமணக்கும் கறிகள் வரை, சுத்தமான முறையில் அன்புடன் தயாரிக்கப்படுகிறது.",
       statVillas: "வசதியான இருக்கைகள்",
       statSpices: "தூய மசாலா & நெய்",
-      statRitual: "பாரம்பரிய சமையல்",
+      statRitual: "பாரம்பரிய தென்னிந்திய சமையல்",
       statRating: "கூகிள் மதிப்பீடு",
       storyBadge: "வாழை இலை உணவு",
       storyTitle: "வாழை இலை விருந்து முறை",
-      storySubtitle: "பாரம்பரிய வாழை இலையில் சுடச்சுட பரிமாறப்படும் உணவுகளை கண்டு சுவையுங்கள்.",
+      storySubtitle: "பாரம்பரிய வாழை இலையில் சுடச்சுட பரிமாறப்படும் தென்னிந்திய உணவுகளை கண்டு சுவையுங்கள்.",
       btnReserveBananaLeaf: "வாழை இலை சாப்பாடு",
       menuBadge: "எங்கள் மெனு",
       menuTitle: "சிறப்பு உணவு வகைகள்",
@@ -446,7 +449,10 @@
       filterBeverages: "பானங்கள் & இனிப்புகள்",
       expBadge: "விருந்தோம்பல்",
       expTitle: "உணவக அனுபவம்",
-      expSubtitle: "குடும்பத்தோடு அமர்ந்து சுவையான உணவை நிம்மதியாக ருசிக்க ஏற்ற இடம்."
+      expSubtitle: "குடும்பத்தோடு அமர்ந்து சுவையான உணவை நிம்மதியாக ருசிக்க ஏற்ற இடம்.",
+      heritageTitle: "உண்மையான தென்னிந்திய சுவை & பாரம்பரிய சமையல்",
+      heritageText1: "பாரம்பரிய தென்னிந்திய மற்றும் தமிழ் உணவுப் பழக்கத்தில், தூய மசாலாப் பொருட்கள் மற்றும் தரமான மூலப்பொருட்களுடன் உணவு தயாரிக்கப்படுகிறது.",
+      heritageText2: "நாங்கள் தூய மசாலாக்கள், புதிய காய்கறிகள் மற்றும் தரமான பொருட்களைப் பயன்படுத்தி, தினமும் ஆரோக்கியமான, சுவையான உணவை வழங்குகிறோம்."
     },
     si: {
       navHome: "ප්‍රධාන පිටුව",
@@ -461,7 +467,7 @@
       navContact: "සම්බන්ධ වන්න",
       loyaltyBadge: "පාරිභෝගික වට්ටම් සහ දීමනා",
       loyaltyTitle: "ශ්‍රී කන්දන් විලාස් සමාජයට එක්වන්න",
-      loyaltySubtitle: "අපගේ සති අන්ත විශේෂ යාපනය ආහාර දීමනා සහ වට්ටම් කෙලින්ම කෙටි පණිවිඩ (SMS) හරහා ලබාගන්න.",
+      loyaltySubtitle: "අපගේ සති අන්ත විශේෂ දකුණු ඉන්දීය ආහාර දීමනා සහ වට්ටම් කෙලින්ම කෙටි පණිවිඩ (SMS) හරහා ලබාගන්න.",
       btnReserve: "අමතන්න",
       btnExploreGastronomy: "කෙසෙල් කොළ ආහාර අත්දැකීම",
       btnExploreMenu: "සම්පූර්ණ මෙනුව බලන්න",
@@ -469,20 +475,20 @@
       btnExploreGallery: "සම්පූර්ණ ඡායාරූප එකතුව",
       btnCollapseGallery: "විශේෂිත ඡායාරූප",
       heroEyebrow: "ශ්‍රී කන්දන් විලාස් • මොරටුව, ශ්‍රී ලංකාව",
-      heroTitle: "සුවිශේෂී යාපනය ආහාර සහ ආගන්තුක සත්කාරය",
-      heroSubtitle: "රසවත් තෝසේ, කෙසෙල් කොළ බත්, නැවුම් යාපනය ව්‍යංජන සහ සුහද සත්කාරය දිනපතා විඳගන්න.",
+      heroTitle: "සුවිශේෂී දකුණු ඉන්දීය ආහාර සහ ආගන්තුක සත්කාරය",
+      heroSubtitle: "රසවත් තෝසේ, කෙසෙල් කොළ බත්, නැවුම් දකුණු ඉන්දීය ව්‍යංජන සහ සුහද සත්කාරය දිනපතා විඳගන්න.",
       heroScroll: "තවදුරටත් බලන්න",
       introBadge: "අප ගැන",
-      introTitle: "සුවිශේෂී යාපනය ආහාර සහ ආගන්තුක සත්කාරය",
-      introText1: "මොරටුව ගාලු පාරේ පිහිටි ශ්‍රී කන්දන් විලාස්, රසවත් සහ පාරම්පරික යාපනය ආහාර අත්දැකීමක් ඔබ වෙත ගෙන එයි.",
+      introTitle: "සුවිශේෂී දකුණු ඉන්දීය ආහාර සහ ආගන්තුක සත්කාරය",
+      introText1: "මොරටුව ගාලු පාරේ පිහිටි ශ්‍රී කන්දන් විලාස්, රසවත් සහ පාරම්පරික දකුණු ඉන්දීය ආහාර අත්දැකීමක් ඔබ වෙත ගෙන එයි.",
       introText2: "රන්වන් තෝසේ, මෘදු ඉඩ්ලි සහ සුවඳවත් ව්‍යංජන පිරිසිදුව හා නැවුම්ව දිනපතා පිළියෙල කෙරේ.",
       statVillas: "සුවපහසු ඉඩකඩ",
       statSpices: "පිරිසිදු කුළුබඩු සහ එළඟිතෙල්",
-      statRitual: "පාරම්පරික වට්ටෝරු",
+      statRitual: "පාරම්පරික දකුණු ඉන්දීය වට්ටෝරු",
       statRating: "Google Maps ඇගයීම",
       storyBadge: "කෙසෙල් කොළ බත්",
       storyTitle: "කෙසෙල් කොළ භෝජන සංග්‍රහය",
-      storySubtitle: "නැවුම් කෙසෙල් කොළයක පිළිගන්වන උණුසුම් යාපනයේ රසවත් ආහාර.",
+      storySubtitle: "නැවුම් කෙසෙල් කොළයක පිළිගන්වන උණුසුම් දකුණු ඉන්දීය රසවත් ආහාර.",
       btnReserveBananaLeaf: "කෙසෙල් කොළ බත් ඇණවුම් කරන්න",
       menuBadge: "අපගේ මෙනුව",
       menuTitle: "විශේෂ ආහාර වර්ග",
@@ -494,7 +500,10 @@
       filterBeverages: "බීම සහ අතුරුපස",
       expBadge: "ආගන්තුක සත්කාරය",
       expTitle: "ආපනශාලා අත්දැකීම",
-      expSubtitle: "පවුලේ සැමට එකට එක්ව රසවත් ආහාර විඳගැනීමට සුදුසුම තැනක්."
+      expSubtitle: "පවුලේ සැමට එකට එක්ව රසවත් ආහාර විඳගැනීමට සුදුසුම තැනක්.",
+      heritageTitle: "සැබෑ දකුණු ඉන්දීය රසය සහ පාරම්පරික ඉවුම් පිහුම්",
+      heritageText1: "පාරම්පරික දකුණු ඉන්දීය සහ දෙමළ ආහාර සංස්කෘතිය තුළ, පිරිසිදු කුළුබඩු සහ ගුණාත්මක අමුද්‍රව්‍ය සමඟින් ආහාර ඉතා සැලකිල්ලෙන් පිළියෙල කෙරේ.",
+      heritageText2: "අප දිනපතා නැවුම් එළවළු, පිරිසිදු කුළුබඩු සහ උසස් තත්ත්වයේ අමුද්‍රව්‍ය භාවිතයෙන් සෞඛ්‍යාරක්ෂිත හා රසවත් ආහාර ලබාදෙන්නෙමු."
     }
   };
 
