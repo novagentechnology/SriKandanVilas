@@ -9,13 +9,13 @@
 
   // 1. DATA DEFINITIONS
   const RESTAURANT_INFO = {
-    name: "Kandan Heritage Villas & Sanctuary",
-    tagline: "Where Heritage Meets the Soul of Hospitality",
+    name: "Sri Kandan Villas",
+    tagline: "Authentic Tamil & South Indian Food · Veg & Non-Veg",
     address: "532 Galle Rd, Katubedda, Moratuwa 10400, Sri Lanka",
     phone: "+94 77 512 4170",
     secondaryPhone: "+94 11 255 8920",
     whatsapp: "94775124170",
-    email: "sanctuary@kandanvillas.com",
+    email: "info@srikandanvillas.com",
     hours: "Dining: 06:00 AM – 10:00 PM Daily",
     uberEatsUrl: "https://www.ubereats.com/store-browse-uuid/79885798-c403-4971-b2c2-c5571fb58d66?diningMode=DELIVERY",
     pickMeUrl: "https://pickme-app-sl.onelink.me/Fore/xlpguh0n",
@@ -91,7 +91,7 @@
         si: "නැවුම් පොල් සහ කරඳමුංගු සුවඳැති පිට්ටු"
       },
       descriptions: {
-        en: "Indigenous Sri Lankan red raw rice coarse flour layered with freshly grated coconut, steamed gently inside natural mountain bamboo cylinders. Served alongside warm sweetened coconut milk (Theen Paal) or savory Jaffna spiced chickpea sodhi.",
+        en: "Indigenous Sri Lankan red raw rice coarse flour layered with freshly grated coconut, steamed gently inside natural mountain bamboo cylinders. Served alongside warm sweetened coconut milk (Theen Paal) or savory South Indian spiced chickpea sodhi.",
         ta: "பாரம்பரிய இலங்கை செவ்வரிசி மாவில், இளந்தேங்காய் துருவல் சேர்த்து மூங்கில் குழலில் வைத்து ஆவியில் சுடப்படும் புட்டு. நறுமண தேங்காய்ப்பால் அல்லது காரசாரமான கொண்டைக்கடலை கறியுடன் சுவைக்க ஏற்றது.",
         si: "ශ්‍රී ලාංකීය පෝෂණීය රතු කැකුළු පිටි සහ ගා ගත් පොල් ස්ථර උණ බම්බු තුළ වාෂ්පයෙන් පිසිනු ලැබේ. රසවත් පොල් කිරි හෝ කඩල හොදි සමඟ පිළිගන්වයි."
       },
@@ -130,18 +130,18 @@
     {
       id: "feast",
       number: "05",
-      name: "The Royal Jaffna Banana Leaf Grand Feast",
-      tamilName: "ராஜபோக யாழ்ப்பாண இலைச் சாப்பாடு",
-      sinhalaName: "රාජකීය යාපනය කෙසෙල් කොළ බත් සංග්‍රහය",
+      name: "The Royal Banana Leaf Grand Feast",
+      tamilName: "ராஜபோக பாரம்பரிய இலைச் சாப்பாடு",
+      sinhalaName: "රාජකීය කෙසෙල් කොළ බත් සංග්‍රහය",
       subtitle: {
         en: "A Symphony of 12 Traditional Curries & Coastal Flavours",
         ta: "12 வகை பாரம்பரிய கறிகள் மற்றும் நெய்சோறு சங்கமம்",
         si: "ව්‍යංජන 12ක් සහිත පාරම්පරික රාජ භෝජනය"
       },
       descriptions: {
-        en: "The pinnacle of Tamil and Sri Lankan hospitality: fragrant steamed Samba rice centered on the leaf, enveloped by slow-simmered Jaffna roasted curries, spiced lentil dal with hot ghee, crispy medu vadai, brinjal moju, mango sweet pachadi, and crunchy papadams.",
-        ta: "விருந்தின் உச்சகட்டம்: மணமணக்கும் சம்பா சோறு, வறுத்தரைத்த யாழ்ப்பாண மசாலா கறிகள், வாழைக்காய் வறுவல், மொறுமொறு வடை, மோர் மிளகாய், மாங்காய் பச்சடி மற்றும் அப்பளத்துடன் கூடிய நிறைவான இலை விருந்து.",
-        si: "සුවඳැති සම්බා බත් සමඟ යාපනයේ සම්ප්‍රදායික තුනපහ ව්‍යංජන, වම්බටු මෝජු, පරිප්පු, වඩේ, අඹ චට්නි සහ පපඩම් ඇතුළු අංගසම්පූර්ණ භෝජනයකි."
+        en: "The pinnacle of Tamil and South Indian hospitality: fragrant steamed Samba rice centered on the leaf, enveloped by slow-simmered South Indian roasted curries, spiced lentil dal with hot ghee, crispy medu vadai, brinjal moju, mango sweet pachadi, and crunchy papadams.",
+        ta: "விருந்தின் உச்சகட்டம்: மணமணக்கும் சம்பா சோறு, வறுத்தரைத்த தென்னிந்திய மசாலா கறிகள், வாழைக்காய் வறுவல், மொறுமொறு வடை, மோர் மிளகாய், மாங்காய் பச்சடி மற்றும் அப்பளத்துடன் கூடிய நிறைவான இலை விருந்து.",
+        si: "සුවඳැති සම්බා බත් සමඟ දකුණු ඉන්දීය සම්ප්‍රදායික තුනපහ ව්‍යංජන, වම්බටු මෝජු, පරිප්පු, වඩේ, අඹ චට්නි සහ පපඩම් ඇතුළු අංගසම්පූර්ණ භෝජනයකි."
       },
       ritual: {
         en: "Heritage: Spices dry-roasted in seasoned clay pots with Ceylon true cinnamon, highland black pepper, and coriander seeds.",
@@ -149,7 +149,7 @@
         si: "පාරම්පරික කුළුබඩු: මැටි වළංවල බැද අඹරා ගත් සුවඳැති කුළුබඩු මිශ්‍රණය."
       },
       image: "images/story_feast.jpg",
-      tags: ["12 Heritage Curries", "Jaffna Roasted Masala", "Clay Pot Cooked"]
+      tags: ["12 Heritage Curries", "South Indian Roasted Masala", "Clay Pot Cooked"]
     }
   ];
 
@@ -281,7 +281,7 @@
     },
     {
       id: "gal-6",
-      title: { en: "Traditional Jaffna Seafood Kottu", ta: "யாழ்ப்பாண கடல் உணவு கொத்து", si: "යාපනය මුහුදු ආහාර කොත්තු" },
+      title: { en: "Traditional Seafood Kottu", ta: "கடல் உணவு கொத்து", si: "මුහුදු ආහාර කොත්තු" },
       category: "Gastronomy",
       spanClass: "sm:col-span-1 lg:col-span-6 lg:row-span-1",
       image: "images/gallery_koththu.jpg"
@@ -365,7 +365,7 @@
       navContact: "Contact",
       loyaltyBadge: "Customer Loyalty & Offers Club",
       loyaltyTitle: "Join Sri Kandan Villas Club",
-      loyaltySubtitle: "Be the first to receive our special weekend Jaffna food offers, secret festive recipes, and exclusive loyalty discounts directly via SMS text message.",
+      loyaltySubtitle: "Be the first to receive our special weekend South Indian food offers, secret festive recipes, and exclusive loyalty discounts directly via SMS text message.",
       btnReserve: "Call Us Today",
       btnExploreGastronomy: "Explore Banana Leaf Meals",
       btnExploreMenu: "Explore Full Menu",
@@ -373,20 +373,20 @@
       btnExploreGallery: "View Full Photography",
       btnCollapseGallery: "Show Featured Moments",
       heroEyebrow: "WELCOME TO SRI KANDAN VILLAS • MORATUWA",
-      heroTitle: "Authentic Jaffna Food & Traditional Dining",
-      heroSubtitle: "Enjoy delicious ghee dosas, traditional banana leaf meals, fresh Jaffna curries, and warm hospitality every day.",
+      heroTitle: "Authentic Tamil & South Indian Food",
+      heroSubtitle: "Serving Pure Vegetarian & Rich Non-Vegetarian Specialities. Enjoy ghee dosas, banana leaf meals, South Indian curries, and warm hospitality every day.",
       heroScroll: "SCROLL DOWN",
       introBadge: "ABOUT US",
-      introTitle: "Authentic Jaffna Food & Warm Hospitality",
-      introText1: "Conveniently located along Galle Road in Katubedda, Moratuwa, Sri Kandan Villas brings authentic Jaffna cuisine and traditional South Indian cooking to Colombo.",
-      introText2: "From crispy golden dosas and soft steamed idlis to flavorful curries and fresh fruit juices, we serve delicious, wholesome food daily in a clean, welcoming atmosphere.",
+      introTitle: "Tamil & South Indian Cuisine – Veg & Non-Veg",
+      introText1: "Conveniently located along Galle Road in Katubedda, Moratuwa, Sri Kandan Villas brings authentic Tamil & South Indian cuisine – both Pure Vegetarian and Rich Non-Vegetarian – to Colombo.",
+      introText2: "From crispy golden dosas and soft steamed idlis to flavorful non-veg curries, koththu, and fresh fruit juices, we serve delicious wholesome food daily in a clean, welcoming atmosphere.",
       statVillas: "Comfortable Dining Area",
       statSpices: "Pure Spices & Fresh Ghee",
-      statRitual: "Authentic Jaffna Recipes",
+      statRitual: "Authentic South Indian Recipes",
       statRating: "Google Maps Rating",
       storyBadge: "TRADITIONAL MEALS",
       storyTitle: "Our Banana Leaf Meals",
-      storySubtitle: "Enjoy authentic Jaffna curries and traditional delicacies served fresh on a real banana leaf.",
+      storySubtitle: "Enjoy authentic South Indian curries and traditional delicacies served fresh on a real banana leaf.",
       btnReserveBananaLeaf: "Order Banana Leaf Meal",
       menuBadge: "OUR MENU",
       menuTitle: "Popular Dishes & Specials",
@@ -398,7 +398,10 @@
       filterBeverages: "Drinks & Desserts",
       expBadge: "OUR RESTAURANT",
       expTitle: "Dining & Experiences",
-      expSubtitle: "A welcoming place to enjoy authentic food with family and friends."
+      expSubtitle: "A welcoming place to enjoy authentic food with family and friends.",
+      heritageTitle: "Authentic South Indian Taste & Traditional Cooking",
+      heritageText1: "In traditional South Indian & Tamil culinary culture, good food is prepared with care, pure spices, and wholesome ingredients. Our recipes are passed down to give you authentic home-cooked flavor.",
+      heritageText2: "We use pure Ceylon spices, fresh vegetables, and quality ingredients every day, ensuring every meal is healthy, tasty, and satisfying."
     },
     ta: {
       navHome: "முகப்பு",
@@ -413,7 +416,7 @@
       navContact: "தொடர்புக்கு",
       loyaltyBadge: "வாடிக்கையாளர் சலுகை மன்றம்",
       loyaltyTitle: "ஸ்ரீ கந்தன் விலாஸ் சலுகை மன்றத்தில் இணையுங்கள்",
-      loyaltySubtitle: "எங்களின் சிறப்பு வார இறுதி யாழ்ப்பாண உணவுச் சலுகைகள் மற்றும் தள்ளுபடிகளை நேரடியாக எஸ்.எம்.எஸ் (SMS) மூலம் பெறுங்கள்.",
+      loyaltySubtitle: "எங்களின் சிறப்பு வார இறுதி தென்னிந்திய உணவுச் சலுகைகள் மற்றும் தள்ளுபடிகளை நேரடியாக எஸ்.எம்.எஸ் (SMS) மூலம் பெறுங்கள்.",
       btnReserve: "தொடர்பு கொள்க",
       btnExploreGastronomy: "வாழை இலை விருந்து",
       btnExploreMenu: "முழு மெனுவை காண்க",
@@ -421,20 +424,20 @@
       btnExploreGallery: "முழு புகைப்படங்களை காண்க",
       btnCollapseGallery: "சிறப்பு புகைப்படங்கள்",
       heroEyebrow: "ஸ்ரீ கந்தன் விலாஸ் • மொறட்டுவ, இலங்கை",
-      heroTitle: "உண்மையான யாழ்ப்பாண உணவு & சிறந்த விருந்தோம்பல்",
-      heroSubtitle: "சுவையான நெய் தோசைகள், வாழை இலை சாப்பாடு, மணக்கும் யாழ்ப்பாண கறிகள் மற்றும் அன்பான உபசரிப்பு.",
+      heroTitle: "உண்மையான தமிழ் & தென்னிந்திய உணவு",
+      heroSubtitle: "சுவையான நெய் தோசைகள், வாழை இலை சாப்பாடு, மணக்கும் தென்னிந்திய கறிகள் மற்றும் அன்பான உபசரிப்பு.",
       heroScroll: "கீழே உருட்டி அறியவும்",
       introBadge: "எங்களைப் பற்றி",
-      introTitle: "உண்மையான யாழ்ப்பாண உணவு & சிறந்த விருந்தோம்பல்",
-      introText1: "மொறட்டுவ காலி வீதியில் அமைந்துள்ள ஸ்ரீ கந்தன் விலாஸ், சுவையான பாரம்பரிய யாழ்ப்பாண மற்றும் தென்னிந்திய சைவ உணவுகளை வழங்குகிறது.",
+      introTitle: "தமிழ் & தென்னிந்திய உணவு – சைவம் & அசைவம்",
+      introText1: "மொறட்டுவ காலி வீதியில் அமைந்துள்ள ஸ்ரீ கந்தன் விலாஸ், சுவையான பாரம்பரிய தென்னிந்திய மற்றும் தமிழ் சைவ, அசைவ உணவுகளை வழங்குகிறது.",
       introText2: "சுடச்சுட நெய் தோசை, மெதுவான இட்லி முதல் மணமணக்கும் கறிகள் வரை, சுத்தமான முறையில் அன்புடன் தயாரிக்கப்படுகிறது.",
       statVillas: "வசதியான இருக்கைகள்",
       statSpices: "தூய மசாலா & நெய்",
-      statRitual: "பாரம்பரிய சமையல்",
+      statRitual: "பாரம்பரிய தென்னிந்திய சமையல்",
       statRating: "கூகிள் மதிப்பீடு",
       storyBadge: "வாழை இலை உணவு",
       storyTitle: "வாழை இலை விருந்து முறை",
-      storySubtitle: "பாரம்பரிய வாழை இலையில் சுடச்சுட பரிமாறப்படும் உணவுகளை கண்டு சுவையுங்கள்.",
+      storySubtitle: "பாரம்பரிய வாழை இலையில் சுடச்சுட பரிமாறப்படும் தென்னிந்திய உணவுகளை கண்டு சுவையுங்கள்.",
       btnReserveBananaLeaf: "வாழை இலை சாப்பாடு",
       menuBadge: "எங்கள் மெனு",
       menuTitle: "சிறப்பு உணவு வகைகள்",
@@ -446,7 +449,10 @@
       filterBeverages: "பானங்கள் & இனிப்புகள்",
       expBadge: "விருந்தோம்பல்",
       expTitle: "உணவக அனுபவம்",
-      expSubtitle: "குடும்பத்தோடு அமர்ந்து சுவையான உணவை நிம்மதியாக ருசிக்க ஏற்ற இடம்."
+      expSubtitle: "குடும்பத்தோடு அமர்ந்து சுவையான உணவை நிம்மதியாக ருசிக்க ஏற்ற இடம்.",
+      heritageTitle: "உண்மையான தென்னிந்திய சுவை & பாரம்பரிய சமையல்",
+      heritageText1: "பாரம்பரிய தென்னிந்திய மற்றும் தமிழ் உணவுப் பழக்கத்தில், தூய மசாலாப் பொருட்கள் மற்றும் தரமான மூலப்பொருட்களுடன் உணவு தயாரிக்கப்படுகிறது.",
+      heritageText2: "நாங்கள் தூய மசாலாக்கள், புதிய காய்கறிகள் மற்றும் தரமான பொருட்களைப் பயன்படுத்தி, தினமும் ஆரோக்கியமான, சுவையான உணவை வழங்குகிறோம்."
     },
     si: {
       navHome: "ප්‍රධාන පිටුව",
@@ -461,7 +467,7 @@
       navContact: "සම්බන්ධ වන්න",
       loyaltyBadge: "පාරිභෝගික වට්ටම් සහ දීමනා",
       loyaltyTitle: "ශ්‍රී කන්දන් විලාස් සමාජයට එක්වන්න",
-      loyaltySubtitle: "අපගේ සති අන්ත විශේෂ යාපනය ආහාර දීමනා සහ වට්ටම් කෙලින්ම කෙටි පණිවිඩ (SMS) හරහා ලබාගන්න.",
+      loyaltySubtitle: "අපගේ සති අන්ත විශේෂ දකුණු ඉන්දීය ආහාර දීමනා සහ වට්ටම් කෙලින්ම කෙටි පණිවිඩ (SMS) හරහා ලබාගන්න.",
       btnReserve: "අමතන්න",
       btnExploreGastronomy: "කෙසෙල් කොළ ආහාර අත්දැකීම",
       btnExploreMenu: "සම්පූර්ණ මෙනුව බලන්න",
@@ -469,20 +475,20 @@
       btnExploreGallery: "සම්පූර්ණ ඡායාරූප එකතුව",
       btnCollapseGallery: "විශේෂිත ඡායාරූප",
       heroEyebrow: "ශ්‍රී කන්දන් විලාස් • මොරටුව, ශ්‍රී ලංකාව",
-      heroTitle: "සුවිශේෂී යාපනය ආහාර සහ ආගන්තුක සත්කාරය",
-      heroSubtitle: "රසවත් තෝසේ, කෙසෙල් කොළ බත්, නැවුම් යාපනය ව්‍යංජන සහ සුහද සත්කාරය දිනපතා විඳගන්න.",
+      heroTitle: "සුවිශේෂී දකුණු ඉන්දීය ආහාර සහ ආගන්තුක සත්කාරය",
+      heroSubtitle: "රසවත් තෝසේ, කෙසෙල් කොළ බත්, නැවුම් දකුණු ඉන්දීය ව්‍යංජන සහ සුහද සත්කාරය දිනපතා විඳගන්න.",
       heroScroll: "තවදුරටත් බලන්න",
       introBadge: "අප ගැන",
-      introTitle: "සුවිශේෂී යාපනය ආහාර සහ ආගන්තුක සත්කාරය",
-      introText1: "මොරටුව ගාලු පාරේ පිහිටි ශ්‍රී කන්දන් විලාස්, රසවත් සහ පාරම්පරික යාපනය ආහාර අත්දැකීමක් ඔබ වෙත ගෙන එයි.",
+      introTitle: "සුවිශේෂී දකුණු ඉන්දීය ආහාර සහ ආගන්තුක සත්කාරය",
+      introText1: "මොරටුව ගාලු පාරේ පිහිටි ශ්‍රී කන්දන් විලාස්, රසවත් සහ පාරම්පරික දකුණු ඉන්දීය ආහාර අත්දැකීමක් ඔබ වෙත ගෙන එයි.",
       introText2: "රන්වන් තෝසේ, මෘදු ඉඩ්ලි සහ සුවඳවත් ව්‍යංජන පිරිසිදුව හා නැවුම්ව දිනපතා පිළියෙල කෙරේ.",
       statVillas: "සුවපහසු ඉඩකඩ",
       statSpices: "පිරිසිදු කුළුබඩු සහ එළඟිතෙල්",
-      statRitual: "පාරම්පරික වට්ටෝරු",
+      statRitual: "පාරම්පරික දකුණු ඉන්දීය වට්ටෝරු",
       statRating: "Google Maps ඇගයීම",
       storyBadge: "කෙසෙල් කොළ බත්",
       storyTitle: "කෙසෙල් කොළ භෝජන සංග්‍රහය",
-      storySubtitle: "නැවුම් කෙසෙල් කොළයක පිළිගන්වන උණුසුම් යාපනයේ රසවත් ආහාර.",
+      storySubtitle: "නැවුම් කෙසෙල් කොළයක පිළිගන්වන උණුසුම් දකුණු ඉන්දීය රසවත් ආහාර.",
       btnReserveBananaLeaf: "කෙසෙල් කොළ බත් ඇණවුම් කරන්න",
       menuBadge: "අපගේ මෙනුව",
       menuTitle: "විශේෂ ආහාර වර්ග",
@@ -494,7 +500,10 @@
       filterBeverages: "බීම සහ අතුරුපස",
       expBadge: "ආගන්තුක සත්කාරය",
       expTitle: "ආපනශාලා අත්දැකීම",
-      expSubtitle: "පවුලේ සැමට එකට එක්ව රසවත් ආහාර විඳගැනීමට සුදුසුම තැනක්."
+      expSubtitle: "පවුලේ සැමට එකට එක්ව රසවත් ආහාර විඳගැනීමට සුදුසුම තැනක්.",
+      heritageTitle: "සැබෑ දකුණු ඉන්දීය රසය සහ පාරම්පරික ඉවුම් පිහුම්",
+      heritageText1: "පාරම්පරික දකුණු ඉන්දීය සහ දෙමළ ආහාර සංස්කෘතිය තුළ, පිරිසිදු කුළුබඩු සහ ගුණාත්මක අමුද්‍රව්‍ය සමඟින් ආහාර ඉතා සැලකිල්ලෙන් පිළියෙල කෙරේ.",
+      heritageText2: "අප දිනපතා නැවුම් එළවළු, පිරිසිදු කුළුබඩු සහ උසස් තත්ත්වයේ අමුද්‍රව්‍ය භාවිතයෙන් සෞඛ්‍යාරක්ෂිත හා රසවත් ආහාර ලබාදෙන්නෙමු."
     }
   };
 
@@ -694,9 +703,7 @@
   // Fetch Menu Items from Google Sheet via SheetDB
   async function loadMenu() {
     try {
-      // Add timestamp to URL so browser never uses cached old data
-      const cacheBuster = '?_t=' + Date.now();
-      const response = await fetch('https://sheetdb.io/api/v1/vg2tonpiqw1vf' + cacheBuster, {
+      const response = await fetch('https://sheetdb.io/api/v1/vg2tonpiqw1vf?sheet=menu&_t=' + Date.now(), {
         cache: 'no-store'
       });
       const menuData = await response.json();
@@ -705,15 +712,25 @@
       if (Array.isArray(menuData) && menuData.length > 0) {
         const catMap = {
           dosas: { en: "Dosas", ta: "தோசை", si: "තෝසේ" },
-          breakfast: { en: "Breakfast", ta: "காலை உணவு", si: "උදෑසන ආහාර" },
+          'non-veg-dosas': { en: "Non-Veg Dosas", ta: "அசைவ தோசை", si: "තෝසේ වර්ග" },
+          breakfast: { en: "Breads & Starters", ta: "காலை உணவு", si: "උදෑසන ආහාර" },
+          'breads-starters': { en: "Breads & Starters", ta: "சிற்றுண்டிகள்", si: "ආරම්භක ආහාර" },
           feasts: { en: "Meals & Rice", ta: "சாப்பாடு", si: "බත් සහ ව්‍යංජන" },
+          curries: { en: "Curries", ta: "கறிகள்", si: "ව්‍යංජන" },
+          'fried-rice': { en: "Nasi & Fried Rice", ta: "வறுத்த சோறு", si: "ෆ්‍රයිඩ් රයිස්" },
+          'koththu-noodles': { en: "Koththu & Noodles", ta: "கொத்து ரொட்டி", si: "කොත්තු" },
           beverages: { en: "Drinks & Desserts", ta: "பானங்கள்", si: "බීම සහ අතුරුපස" }
         };
 
         const defaultImages = {
           dosas: 'images/ghee_dosa.jpg',
+          'non-veg-dosas': 'images/chicken_keema_dosa.jpg',
           breakfast: 'images/idli_vada.jpg',
+          'breads-starters': 'images/idli_vada.jpg',
           feasts: 'images/story_feast.jpg',
+          curries: 'images/gallery_koththu.jpg',
+          'fried-rice': 'images/story_feast.jpg',
+          'koththu-noodles': 'images/gallery_koththu.jpg',
           beverages: 'images/filter_coffee.jpg'
         };
 
@@ -800,6 +817,10 @@
 
     const itemsToShow = isMenuExpanded ? filtered : filtered.slice(0, 6);
 
+    if (window.updateMobileMenuWithSheet) {
+      window.updateMobileMenuWithSheet(currentMenuItems);
+    }
+
     container.innerHTML = itemsToShow.map((item) => {
       const title = lang === 'ta' ? item.tamilName : (lang === 'si' ? item.sinhalaName : item.name);
       const desc = item.description[lang] || item.description.en;
@@ -846,12 +867,19 @@
               </p>
             </div>
 
-            <div class="pt-4 border-t border-neutral-800/80 flex items-center justify-between">
+            <div class="pt-4 border-t border-neutral-800/80 flex items-center justify-between gap-2 flex-wrap">
+              <a 
+                href="https://wa.me/94775124170?text=${encodeURIComponent(`Hello Sri Kandan Villas, I would like to order: ${item.name} (${item.priceFormatted}). Please confirm availability and delivery.`)}" 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#E6C875] text-[#0A1612] font-bold text-xs uppercase tracking-wider shadow-md hover:scale-105 transition-all flex items-center gap-1.5 whitespace-nowrap">
+                <span>💬 Order on WhatsApp</span>
+              </a>
               <a 
                 href="menu.html?item=${item.id}" 
-                class="inline-flex items-center gap-2 text-xs uppercase tracking-wider text-[#D4AF37] font-semibold hover:text-white transition-colors">
-                <span>View Details</span>
-                <svg class="w-4 h-4 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                class="inline-flex items-center gap-1.5 text-xs uppercase tracking-wider text-[#D4AF37] font-semibold hover:text-white transition-colors">
+                <span>Details</span>
+                <svg class="w-3.5 h-3.5 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
                 </svg>
               </a>
@@ -1152,7 +1180,7 @@
       });
     }
 
-    const sectionIds = ['sanctuary', 'culinary-menu', 'order-online', 'loyalty-club', 'reviews', 'heritage', 'contact'];
+    const sectionIds = ['sanctuary', 'culinary-menu', 'loyalty-club', 'reviews', 'heritage', 'location-delivery', 'contact'];
     const sectionElements = sectionIds
       .map((id) => document.getElementById(id))
       .filter(Boolean);
@@ -1303,7 +1331,44 @@
     const closeBtn = document.getElementById('close-loyalty-modal-btn');
     const continueBtn = document.getElementById('loyalty-modal-continue-btn');
 
+    const formModal = document.getElementById('loyalty-form-modal');
+    const openFormBtn = document.getElementById('open-loyalty-modal-btn');
+    const closeFormBtn = document.getElementById('close-loyalty-form-modal-btn');
+
     if (!form) return;
+
+    function openLoyaltyFormModal() {
+      if (formModal) {
+        formModal.classList.remove('hidden');
+        formModal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+        if (nameInput) setTimeout(() => nameInput.focus(), 100);
+      }
+    }
+
+    function closeLoyaltyFormModal() {
+      if (formModal) {
+        formModal.classList.add('hidden');
+        formModal.classList.remove('flex');
+        document.body.style.overflow = '';
+      }
+    }
+
+    if (openFormBtn) openFormBtn.addEventListener('click', openLoyaltyFormModal);
+    if (closeFormBtn) closeFormBtn.addEventListener('click', closeLoyaltyFormModal);
+    if (formModal) {
+      formModal.addEventListener('click', (e) => {
+        if (e.target === formModal) closeLoyaltyFormModal();
+      });
+    }
+
+    // Also support any element with [data-open-loyalty-modal]
+    document.querySelectorAll('[data-open-loyalty-modal]').forEach((el) => {
+      el.addEventListener('click', (e) => {
+        e.preventDefault();
+        openLoyaltyFormModal();
+      });
+    });
 
     function openSuccessModal(name, phone) {
       if (modalName) modalName.textContent = name;
@@ -1338,8 +1403,12 @@
       });
     }
     window.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && modal && !modal.classList.contains('hidden')) {
-        closeSuccessModal();
+      if (e.key === 'Escape') {
+        if (modal && !modal.classList.contains('hidden')) {
+          closeSuccessModal();
+        } else if (formModal && !formModal.classList.contains('hidden')) {
+          closeLoyaltyFormModal();
+        }
       }
     });
 
@@ -1444,6 +1513,7 @@
         if (btnText) btnText.textContent = 'Join Offers Club & Unlock Rewards';
 
         form.reset();
+        closeLoyaltyFormModal();
         openSuccessModal(name, formattedPhone);
       }
     });
@@ -1617,8 +1687,41 @@
       updateStarDisplay(currentRating);
     }
 
-    // Modal helpers
+    // Review Form Modal Overlay controls
+    const formModal = document.getElementById('review-form-modal');
+    const openFormBtn = document.getElementById('open-review-form-btn');
+    const openFormBtnBottom = document.getElementById('open-review-form-btn-bottom');
+    const closeFormBtn = document.getElementById('close-review-form-modal-btn');
+
+    function openReviewFormModal() {
+      if (formModal) {
+        formModal.classList.remove('hidden');
+        formModal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+        if (nameInput) setTimeout(() => nameInput.focus(), 100);
+      }
+    }
+
+    function closeReviewFormModal() {
+      if (formModal) {
+        formModal.classList.add('hidden');
+        formModal.classList.remove('flex');
+        document.body.style.overflow = '';
+      }
+    }
+
+    if (openFormBtn) openFormBtn.addEventListener('click', openReviewFormModal);
+    if (openFormBtnBottom) openFormBtnBottom.addEventListener('click', openReviewFormModal);
+    if (closeFormBtn) closeFormBtn.addEventListener('click', closeReviewFormModal);
+    if (formModal) {
+      formModal.addEventListener('click', (e) => {
+        if (e.target === formModal) closeReviewFormModal();
+      });
+    }
+
+    // Modal helpers (Thank you / Success Modal)
     function openModal(author, rating, comment) {
+      closeReviewFormModal();
       if (modalAuthor) modalAuthor.textContent = author;
       if (modalRating) modalRating.textContent = '★'.repeat(rating) + ' ' + `${rating}.0 / 5.0`;
       if (modalComment) modalComment.textContent = `"${comment}"`;
@@ -1639,7 +1742,10 @@
     if (continueBtn) continueBtn.addEventListener('click', closeModal);
     if (modal) modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
     window.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && modal && !modal.classList.contains('hidden')) closeModal();
+      if (e.key === 'Escape') {
+        if (formModal && !formModal.classList.contains('hidden')) closeReviewFormModal();
+        if (modal && !modal.classList.contains('hidden')) closeModal();
+      }
     });
 
     // Form submit → POST to Google Sheet
@@ -1707,7 +1813,649 @@
     loadReviews();
   }
 
-  // 10. BOOTSTRAP INITIALIZATION
+  // 10. MOBILE FOOD ORDERING MENU COMPONENT (UBER EATS / PICKME STYLE)
+  function initMobileFoodApp() {
+    const categoriesBar = document.getElementById('mobile-categories-bar');
+    const categoryMenuBtn = document.getElementById('mobile-category-menu-btn');
+    const categoryHeading = document.getElementById('mobile-category-heading');
+    const itemCountBadge = document.getElementById('mobile-item-count-badge');
+    const foodListContainer = document.getElementById('mobile-food-list');
+    const emptyState = document.getElementById('mobile-empty-state');
+
+    const searchToggleBtn = document.getElementById('mobile-search-toggle-btn');
+    const searchBar = document.getElementById('mobile-search-bar');
+    const searchInput = document.getElementById('mobile-search-input');
+    const searchClearBtn = document.getElementById('mobile-search-clear-btn');
+    const resetSearchBtn = document.getElementById('mobile-reset-search-btn');
+
+    const cartBar = document.getElementById('mobile-cart-bar');
+    const cartBtn = document.getElementById('mobile-cart-btn');
+    const cartCountEl = document.getElementById('mobile-cart-count');
+    const cartTotalEl = document.getElementById('mobile-cart-total');
+
+    const cartModal = document.getElementById('mobile-cart-modal');
+    const cartCloseBtn = document.getElementById('mobile-cart-close-btn');
+    const cartClearBtn = document.getElementById('mobile-cart-clear-btn');
+    const cartItemsList = document.getElementById('mobile-cart-items-list');
+    const cartSubtotalEl = document.getElementById('mobile-cart-subtotal');
+    const cartWhatsAppBtn = document.getElementById('mobile-cart-whatsapp-btn');
+
+    if (!foodListContainer) return;
+
+    // Cart state: { [id]: { item, qty } }
+    let mobileCart = {};
+    let activeCategory = 'all';
+    let searchQuery = '';
+
+    const MOBILE_CATEGORIES = [
+      { id: 'all', name: 'All Dishes' },
+      { id: 'cheese-kottu', name: 'Cheese Kottu' },
+      { id: 'dosas', name: 'Dosas' },
+      { id: 'meals-rice', name: 'Meals & Rice' },
+      { id: 'curries', name: 'Curries' },
+      { id: 'fried-rice', name: 'Fried Rice & Nasi' },
+      { id: 'breads-starters', name: 'Breads & Starters' },
+      { id: 'beverages', name: 'Drinks & Sweets' }
+    ];
+
+    const MOBILE_DEFAULT_DISHES = [
+      // 1. CHEESE KOTHTHU (Featured prominently matching user screenshot)
+      {
+        id: "mob-ck-1",
+        name: "Chicken Cheese Kottu",
+        emoji: "🍗",
+        category: "cheese-kottu",
+        price: 1450,
+        priceFormatted: "LKR 1,450.00",
+        rating: "83% (311)",
+        description: "Cheese kottu cream wet gathiyata thiyena nisa obata labena rasawath ahara welak. Tender chicken pieces and gooey melted cheese.",
+        dietTag: "Chef's Special 🔥",
+        image: "images/gallery_koththu.jpg",
+        isVeg: false
+      },
+      {
+        id: "mob-ck-2",
+        name: "Mix cheese kottu",
+        emoji: "🦞🍗",
+        category: "cheese-kottu",
+        price: 1600,
+        priceFormatted: "LKR 1,600.00",
+        rating: "88% (9)",
+        description: "Deluxe combination of chicken, seafood, egg and rich melted cheese folded into sizzling kottu.",
+        dietTag: "No pork no beef 🚫",
+        image: "",
+        isVeg: false
+      },
+      {
+        id: "mob-ck-3",
+        name: "Egg Cheese Kottu",
+        emoji: "🍳",
+        category: "cheese-kottu",
+        price: 1250,
+        priceFormatted: "LKR 1,250.00",
+        rating: "75% (40)",
+        description: "Farm-fresh eggs tossed with flaky chopped paratta and rich melted cheese cream.",
+        dietTag: "Popular Choice ⭐",
+        image: "images/gallery_koththu.jpg",
+        isVeg: false
+      },
+      {
+        id: "mob-ck-4",
+        name: "Vegetable Cheese Kottu",
+        emoji: "🧀",
+        category: "cheese-kottu",
+        price: 1090,
+        priceFormatted: "LKR 1,090.00",
+        rating: "93% (31)",
+        description: "Garden fresh carrots, leeks, onions tossed with hot paratta and smothered in rich cheese.",
+        dietTag: "Pure Veg 🥬",
+        image: "images/gallery_koththu.jpg",
+        isVeg: true
+      },
+      // 2. DOSAS
+      {
+        id: "mob-dosa-1",
+        name: "Golden Ghee Roast Dosai",
+        emoji: "🌿",
+        category: "dosas",
+        price: 1300,
+        priceFormatted: "LKR 1,300.00",
+        rating: "96% (482)",
+        description: "Crispy red rice crepe roasted in pure cow ghee. Served with hot sambar and fresh coconut chutney.",
+        dietTag: "Pure Veg 🥬",
+        image: "images/ghee_dosa.jpg",
+        isVeg: true
+      },
+      {
+        id: "mob-dosa-2",
+        name: "Chicken Keema Dosai",
+        emoji: "🍗",
+        category: "dosas",
+        price: 1800,
+        priceFormatted: "LKR 1,800.00",
+        rating: "95% (354)",
+        description: "Crispy golden dosa stuffed with spicy roasted curry chicken keema and fresh coriander.",
+        dietTag: "Special Non-Veg 🌶️",
+        image: "images/chicken_keema_dosa.jpg",
+        isVeg: false
+      },
+      {
+        id: "mob-dosa-3",
+        name: "Mutton Keema Dosai",
+        emoji: "🥩",
+        category: "dosas",
+        price: 1950,
+        priceFormatted: "LKR 1,950.00",
+        rating: "97% (189)",
+        description: "Slow-braised minced tender mutton keema stuffed in a large crispy South Indian ghee roast dosa.",
+        dietTag: "Royal Special 👑",
+        image: "images/chicken_keema_dosa.jpg",
+        isVeg: false
+      },
+      {
+        id: "mob-dosa-4",
+        name: "Masala Dosa",
+        emoji: "🥔",
+        category: "dosas",
+        price: 750,
+        priceFormatted: "LKR 750.00",
+        rating: "91% (140)",
+        description: "Classic crisp dosa filled with savory tempered potato, mustard seeds, green chilies, and curry leaves.",
+        dietTag: "Pure Veg 🥬",
+        image: "images/ghee_dosa.jpg",
+        isVeg: true
+      },
+      // 3. MEALS & RICE
+      {
+        id: "mob-meal-1",
+        name: "The Royal Banana Leaf Grand Feast",
+        emoji: "🍛",
+        category: "meals-rice",
+        price: 1950,
+        priceFormatted: "LKR 1,950.00",
+        rating: "98% (523)",
+        description: "A grand South Indian spread served on a real banana leaf: Samba rice, 12 curries, dhal, ghee & crispy appalam.",
+        dietTag: "House Signature 🌟",
+        image: "images/story_feast.jpg",
+        isVeg: true
+      },
+      {
+        id: "mob-meal-2",
+        name: "Mutton Rice & Curry",
+        emoji: "🍖",
+        category: "meals-rice",
+        price: 1550,
+        priceFormatted: "LKR 1,550.00",
+        rating: "94% (210)",
+        description: "Slow-cooked succulent tender mutton pieces simmered in dark, aromatic curry with steaming rice and accompaniments.",
+        dietTag: "Non-Veg Favourite 🍲",
+        image: "images/story_feast.jpg",
+        isVeg: false
+      },
+      // 4. CURRIES & SPECIALS
+      {
+        id: "mob-curry-1",
+        name: "Mutton Masala Curry",
+        emoji: "🥩",
+        category: "curries",
+        price: 1150,
+        priceFormatted: "LKR 1,150.00",
+        rating: "93% (140)",
+        description: "Thick, deeply flavorful gravy with tender chunks of bone-in mutton slow-cooked with roasted spices.",
+        dietTag: "Rich Gravy 🍲",
+        image: "images/story_feast.jpg",
+        isVeg: false
+      },
+      {
+        id: "mob-curry-2",
+        name: "Fish Curry (South Indian Red Curry)",
+        emoji: "🐟",
+        category: "curries",
+        price: 950,
+        priceFormatted: "LKR 950.00",
+        rating: "90% (88)",
+        description: "Traditional sea fish steak simmered in tangy tamarind and spicy red gravy. Perfect with paratta or rice.",
+        dietTag: "Seafood Special 🌊",
+        image: "images/story_feast.jpg",
+        isVeg: false
+      },
+      // 5. FRIED RICE & NASI
+      {
+        id: "mob-fr-1",
+        name: "Chicken Fried Rice",
+        emoji: "🍚",
+        category: "fried-rice",
+        price: 1000,
+        priceFormatted: "LKR 1,000.00",
+        rating: "89% (230)",
+        description: "Steaming basmathi rice wok-tossed with marinated chicken breast bites, eggs, scallions, and chili paste.",
+        dietTag: "Popular Choice ⭐",
+        image: "images/story_feast.jpg",
+        isVeg: false
+      },
+      {
+        id: "mob-fr-2",
+        name: "Chicken Nasi Goreng",
+        emoji: "🍳",
+        category: "fried-rice",
+        price: 1100,
+        priceFormatted: "LKR 1,100.00",
+        rating: "92% (115)",
+        description: "Wok-tossed basmathi rice with chicken, sweet soy, chilli paste, topped with a fried bullseye egg & chicken skewer.",
+        dietTag: "Chef's Special 🥢",
+        image: "images/story_feast.jpg",
+        isVeg: false
+      },
+      // 6. BREADS & STARTERS
+      {
+        id: "mob-bs-1",
+        name: "Steamed Idli & Medu Vada Platter",
+        emoji: "🌿",
+        category: "breads-starters",
+        price: 1150,
+        priceFormatted: "LKR 1,150.00",
+        rating: "94% (210)",
+        description: "Soft steamed idlis paired with crispy golden medu vada and our trio of fresh coconut chutneys.",
+        dietTag: "Pure Veg 🥬",
+        image: "images/idli_vada.jpg",
+        isVeg: true
+      },
+      {
+        id: "mob-bs-2",
+        name: "Ulundu Vadai (2 Pcs)",
+        emoji: "🍩",
+        category: "breads-starters",
+        price: 280,
+        priceFormatted: "LKR 280.00",
+        rating: "96% (320)",
+        description: "Crispy golden urad dal fritters infused with curry leaves, black pepper and ginger, served with chutney.",
+        dietTag: "Pure Veg 🥬",
+        image: "images/idli_vada.jpg",
+        isVeg: true
+      },
+      // 7. DRINKS & DESSERTS
+      {
+        id: "mob-dr-1",
+        name: "South Indian Filter Coffee",
+        emoji: "☕",
+        category: "beverages",
+        price: 450,
+        priceFormatted: "LKR 450.00",
+        rating: "97% (410)",
+        description: "Authentic chicory-infused brew frothed with fresh hot milk in traditional brass dabarah.",
+        dietTag: "Traditional Morning Ritual ☀️",
+        image: "images/filter_coffee.jpg",
+        isVeg: true
+      }
+    ];
+
+    let allMobileDishes = [...MOBILE_DEFAULT_DISHES];
+
+    function escapeHtml(str) {
+      return (str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderCategoriesBar() {
+      if (!categoriesBar) return;
+      categoriesBar.innerHTML = MOBILE_CATEGORIES.map(cat => `
+        <button 
+          type="button" 
+          data-mobile-cat="${cat.id}" 
+          class="mobile-cat-tab ${cat.id === activeCategory ? 'active' : ''}">
+          ${cat.name}
+        </button>
+      `).join('');
+
+      categoriesBar.querySelectorAll('.mobile-cat-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          const catId = tab.getAttribute('data-mobile-cat');
+          activeCategory = catId;
+          renderCategoriesBar();
+          renderDishes();
+          tab.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+        });
+      });
+    }
+
+    function renderDishes() {
+      if (!foodListContainer) return;
+
+      const matchedCat = MOBILE_CATEGORIES.find(c => c.id === activeCategory);
+      if (categoryHeading) {
+        categoryHeading.textContent = matchedCat ? matchedCat.name : 'Dishes';
+      }
+
+      let filtered = allMobileDishes;
+
+      if (activeCategory !== 'all') {
+        filtered = filtered.filter(item => {
+          if (activeCategory === 'cheese-kottu') {
+            return item.category === 'cheese-kottu' || item.category === 'koththu-noodles' || (item.name && item.name.toLowerCase().includes('kottu'));
+          }
+          if (activeCategory === 'dosas') {
+            return item.category === 'dosas' || item.category === 'non-veg-dosas';
+          }
+          if (activeCategory === 'meals-rice') {
+            return item.category === 'meals-rice' || item.category === 'feasts';
+          }
+          if (activeCategory === 'breads-starters') {
+            return item.category === 'breads-starters' || item.category === 'breakfast';
+          }
+          return item.category === activeCategory;
+        });
+      }
+
+      if (searchQuery.trim() !== '') {
+        const q = searchQuery.toLowerCase().trim();
+        filtered = filtered.filter(item => 
+          (item.name && item.name.toLowerCase().includes(q)) ||
+          (item.description && item.description.toLowerCase().includes(q)) ||
+          (item.category && item.category.toLowerCase().includes(q))
+        );
+      }
+
+      if (itemCountBadge) {
+        itemCountBadge.textContent = `${filtered.length} items`;
+      }
+
+      if (filtered.length === 0) {
+        foodListContainer.innerHTML = '';
+        if (emptyState) emptyState.classList.remove('hidden');
+        return;
+      }
+
+      if (emptyState) emptyState.classList.add('hidden');
+
+      foodListContainer.innerHTML = filtered.map(item => {
+        const hasImage = item.image && item.image.trim() !== '';
+        const itemQty = mobileCart[item.id] ? mobileCart[item.id].qty : 0;
+
+        return `
+          <div class="mobile-food-row flex items-start justify-between gap-3 px-4 py-4 bg-white hover:bg-gray-50/50 transition-colors border-b border-gray-100" data-dish-id="${item.id}">
+            
+            <!-- Left Info Column -->
+            <div class="flex-1 min-w-0 pr-1">
+              <h3 class="font-sans font-bold text-[15px] sm:text-base text-gray-950 leading-snug flex items-center gap-1.5 flex-wrap">
+                <span>${escapeHtml(item.name)}</span>
+                ${item.emoji ? `<span>${item.emoji}</span>` : ''}
+              </h3>
+              
+              <div class="flex items-center gap-2 text-xs text-gray-600 mt-1 font-medium flex-wrap">
+                <span class="font-bold text-gray-950">${escapeHtml(item.priceFormatted)}</span>
+                ${item.rating ? `
+                  <span class="text-gray-400">•</span>
+                  <span class="text-amber-700 flex items-center gap-0.5">👍 ${escapeHtml(item.rating)}</span>
+                ` : ''}
+              </div>
+
+              ${item.description ? `
+                <p class="text-xs text-gray-500 line-clamp-2 mt-1 leading-relaxed font-normal">
+                  ${escapeHtml(item.description)}
+                </p>
+              ` : ''}
+
+              <div class="flex items-center gap-1.5 mt-2 flex-wrap">
+                ${item.dietTag ? `
+                  <span class="text-[10px] text-gray-600 bg-gray-100 font-medium px-2 py-0.5 rounded-full">
+                    ${escapeHtml(item.dietTag)}
+                  </span>
+                ` : (item.isVeg ? `
+                  <span class="text-[10px] text-emerald-800 bg-emerald-50 font-medium px-2 py-0.5 rounded-full">
+                    Pure Veg 🥬
+                  </span>
+                ` : `
+                  <span class="text-[10px] text-amber-900 bg-amber-50 font-medium px-2 py-0.5 rounded-full">
+                    Non-Veg 🍗
+                  </span>
+                `)}
+                ${itemQty > 0 ? `
+                  <span class="text-[10px] font-bold text-black bg-amber-200 px-2 py-0.5 rounded-full">
+                    ✓ In Cart (${itemQty})
+                  </span>
+                ` : ''}
+              </div>
+            </div>
+
+            <!-- Right Image Column with floating Add button -->
+            <div class="relative shrink-0 flex items-center justify-end ${hasImage ? 'w-24 h-24' : 'w-10 h-10 self-center'}">
+              ${hasImage ? `
+                <img 
+                  src="${escapeHtml(item.image)}" 
+                  alt="${escapeHtml(item.name)}" 
+                  loading="lazy"
+                  class="w-24 h-24 rounded-2xl object-cover bg-gray-100 border border-gray-100 shadow-xs"
+                />
+              ` : ''}
+              
+              <!-- Floating Circular + Add Button -->
+              <button 
+                type="button" 
+                data-add-id="${item.id}"
+                class="mobile-add-btn ${hasImage ? 'absolute -bottom-1 -right-1' : ''} w-9 h-9 rounded-full bg-white text-gray-950 border border-gray-200 shadow-md flex items-center justify-center font-bold text-xl hover:scale-110 active:scale-95 transition-all cursor-pointer"
+                aria-label="Add ${escapeHtml(item.name)} to cart">
+                +
+              </button>
+            </div>
+
+          </div>
+        `;
+      }).join('');
+
+      foodListContainer.querySelectorAll('.mobile-add-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const dishId = btn.getAttribute('data-add-id');
+          const dish = allMobileDishes.find(d => d.id === dishId);
+          if (dish) {
+            addToMobileCart(dish);
+            btn.classList.add('scale-125', 'bg-emerald-50');
+            setTimeout(() => btn.classList.remove('scale-125', 'bg-emerald-50'), 200);
+          }
+        });
+      });
+    }
+
+    function addToMobileCart(dish) {
+      if (mobileCart[dish.id]) {
+        mobileCart[dish.id].qty += 1;
+      } else {
+        mobileCart[dish.id] = {
+          item: dish,
+          qty: 1
+        };
+      }
+      if (navigator.vibrate) navigator.vibrate(40);
+      updateCartUI();
+      renderDishes();
+    }
+
+    function updateCartItemQty(dishId, delta) {
+      if (!mobileCart[dishId]) return;
+      mobileCart[dishId].qty += delta;
+      if (mobileCart[dishId].qty <= 0) {
+        delete mobileCart[dishId];
+      }
+      updateCartUI();
+      renderDishes();
+    }
+
+    function updateCartUI() {
+      const items = Object.values(mobileCart);
+      const totalCount = items.reduce((sum, entry) => sum + entry.qty, 0);
+      const totalPrice = items.reduce((sum, entry) => sum + (entry.item.price * entry.qty), 0);
+
+      if (cartCountEl) cartCountEl.textContent = totalCount;
+      if (cartTotalEl) cartTotalEl.textContent = `LKR ${totalPrice.toLocaleString()}.00`;
+      if (cartSubtotalEl) cartSubtotalEl.textContent = `LKR ${totalPrice.toLocaleString()}.00`;
+
+      if (totalCount > 0) {
+        if (cartBar) {
+          cartBar.classList.remove('hidden');
+        }
+      } else {
+        if (cartBar) cartBar.classList.add('hidden');
+        if (cartModal && !cartModal.classList.contains('hidden')) {
+          closeCartModal();
+        }
+      }
+
+      if (cartItemsList) {
+        if (items.length === 0) {
+          cartItemsList.innerHTML = `
+            <div class="text-center py-8 text-gray-500 text-sm">
+              Your cart is empty. Add delicious South Indian dishes to get started!
+            </div>
+          `;
+        } else {
+          cartItemsList.innerHTML = items.map(entry => {
+            const item = entry.item;
+            const lineTotal = item.price * entry.qty;
+            return `
+              <div class="flex items-center justify-between gap-3 py-3">
+                <div class="flex-1 min-w-0 pr-2">
+                  <h4 class="font-bold text-sm text-gray-900 leading-tight">${escapeHtml(item.name)}</h4>
+                  <span class="text-xs text-gray-500 font-mono">LKR ${item.price.toLocaleString()} each</span>
+                </div>
+                
+                <div class="flex items-center gap-2.5 shrink-0">
+                  <div class="flex items-center bg-gray-100 rounded-full border border-gray-200">
+                    <button type="button" class="w-7 h-7 flex items-center justify-center font-bold text-gray-600 hover:text-black rounded-l-full active:bg-gray-200 cursor-pointer" data-cart-action="dec" data-id="${item.id}">−</button>
+                    <span class="w-6 text-center text-xs font-bold font-mono text-gray-900">${entry.qty}</span>
+                    <button type="button" class="w-7 h-7 flex items-center justify-center font-bold text-gray-600 hover:text-black rounded-r-full active:bg-gray-200 cursor-pointer" data-cart-action="inc" data-id="${item.id}">+</button>
+                  </div>
+                  <span class="font-bold font-mono text-xs text-gray-900 w-16 text-right">LKR ${lineTotal.toLocaleString()}</span>
+                </div>
+              </div>
+            `;
+          }).join('');
+
+          cartItemsList.querySelectorAll('[data-cart-action]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const action = btn.getAttribute('data-cart-action');
+              const id = btn.getAttribute('data-id');
+              if (action === 'inc') updateCartItemQty(id, 1);
+              if (action === 'dec') updateCartItemQty(id, -1);
+            });
+          });
+        }
+      }
+
+      if (cartWhatsAppBtn) {
+        const orderSummaryLines = items.map(entry => `• ${entry.item.name} (x${entry.qty}) - LKR ${(entry.item.price * entry.qty).toLocaleString()}`);
+        const waText = `Hello Sri Kandan Villas (Moratuwa),\n\nI would like to place an order:\n\n${orderSummaryLines.join('\n')}\n\n*Total: LKR ${totalPrice.toLocaleString()}.00*\n\nPlease confirm availability and delivery time to my address. Thank you!`;
+        cartWhatsAppBtn.href = `https://wa.me/94775124170?text=${encodeURIComponent(waText)}`;
+      }
+    }
+
+    function openCartModal() {
+      if (cartModal) {
+        cartModal.classList.remove('hidden');
+        cartModal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      }
+    }
+
+    function closeCartModal() {
+      if (cartModal) {
+        cartModal.classList.add('hidden');
+        cartModal.classList.remove('flex');
+        document.body.style.overflow = '';
+      }
+    }
+
+    if (cartBtn) cartBtn.addEventListener('click', openCartModal);
+    if (cartCloseBtn) cartCloseBtn.addEventListener('click', closeCartModal);
+    if (cartClearBtn) {
+      cartClearBtn.addEventListener('click', () => {
+        mobileCart = {};
+        updateCartUI();
+        renderDishes();
+      });
+    }
+    if (cartModal) {
+      cartModal.addEventListener('click', (e) => {
+        if (e.target === cartModal) closeCartModal();
+      });
+    }
+
+    if (searchToggleBtn && searchBar) {
+      searchToggleBtn.addEventListener('click', () => {
+        searchBar.classList.toggle('hidden');
+        if (!searchBar.classList.contains('hidden')) {
+          if (searchInput) searchInput.focus();
+        }
+      });
+    }
+
+    if (searchInput) {
+      searchInput.addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        if (searchClearBtn) {
+          searchClearBtn.classList.toggle('hidden', searchQuery.length === 0);
+        }
+        renderDishes();
+      });
+    }
+
+    if (searchClearBtn && searchInput) {
+      searchClearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        searchQuery = '';
+        searchClearBtn.classList.add('hidden');
+        renderDishes();
+        searchInput.focus();
+      });
+    }
+
+    if (resetSearchBtn && searchInput) {
+      resetSearchBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        searchQuery = '';
+        activeCategory = 'all';
+        renderCategoriesBar();
+        renderDishes();
+      });
+    }
+
+    window.updateMobileMenuWithSheet = function (sheetItems) {
+      if (!Array.isArray(sheetItems) || sheetItems.length === 0) return;
+      const converted = sheetItems.map((si, idx) => {
+        const rawPrice = String(si.priceFormatted || si.price || '950').replace(/[^0-9]/g, '');
+        const numPrice = parseInt(rawPrice, 10) || 950;
+        return {
+          id: si.id || `sheet-${idx}`,
+          name: si.name,
+          emoji: si.isVeg ? '🌿' : '🍗',
+          category: si.category || 'dosas',
+          price: numPrice,
+          priceFormatted: si.priceFormatted || `LKR ${numPrice.toLocaleString()}.00`,
+          rating: '95% (120)',
+          description: si.description?.en || si.description || '',
+          dietTag: si.isVeg ? 'Pure Veg 🥬' : 'Non-Veg 🍗',
+          image: si.image || 'images/ghee_dosa.jpg',
+          isVeg: si.isVeg
+        };
+      });
+
+      const existingNames = new Set(allMobileDishes.map(d => d.name.toLowerCase()));
+      converted.forEach(item => {
+        if (!existingNames.has(item.name.toLowerCase())) {
+          allMobileDishes.push(item);
+        }
+      });
+      renderDishes();
+    };
+
+    renderCategoriesBar();
+    renderDishes();
+    updateCartUI();
+  }
+
+  // 11. BOOTSTRAP INITIALIZATION
   function initApp() {
     initNavigation();
     initBananaLeafStory();
@@ -1716,6 +2464,7 @@
     initCustomerReviews();
     initReservationModal();
     initI18n();
+    initMobileFoodApp();
   }
 
   if (document.readyState === 'loading') {

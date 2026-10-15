@@ -4,18 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
   
-  <title>Editorial Photography & Atmosphere | Kandan Heritage Villas</title>
-  <meta name="description" content="Explore the full photography archive of Kandan Heritage Villas & Sanctuary: living traditions, lotus pavilions, lakefront views, and sacred gastronomy." />
+  <title>Food &amp; Restaurant Gallery | Sri Kandan Villas</title>
+  <meta name="description" content="Explore culinary moments and authentic Tamil &amp; South Indian dishes at Sri Kandan Villas." />
 
   <!-- Mobile & PWA Optimization -->
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Kandan Villas" />
-  <meta name="application-name" content="Kandan Villas" />
-  <meta name="msapplication-TileColor" content="#0A1612" />
-  <meta name="msapplication-TileImage" content="images/icon-192.png" />
-  <meta name="theme-color" content="#0A1612" />
+  <meta name="theme-color" content="#F8F5E8" />
 
   <!-- Favicon & PWA Icons -->
   <link rel="icon" type="image/png" sizes="192x192" href="images/icon-192.png" />
@@ -29,22 +24,15 @@
       theme: {
         extend: {
           colors: {
-            forest: {
-              950: '#060E0C',
-              900: '#0A1612',
-              800: '#10211B',
-              700: '#162E25',
-            },
-            gold: {
-              300: '#E6C875',
-              400: '#D4AF37',
-              500: '#C59D42',
-            }
+            cream: { DEFAULT: '#F8F5E8', card: '#FFFDF4' },
+            espresso: { DEFAULT: '#3B2A20', light: '#5A4335', muted: '#7C6758' },
+            gold: { DEFAULT: '#E5B82E', hover: '#D4A61C' },
+            leaf: { DEFAULT: '#607A35' },
+            beige: { DEFAULT: '#D8CCAA' }
           },
           fontFamily: {
-            serif: ['Cormorant Garamond', 'Georgia', 'serif'],
-            display: ['Playfair Display', 'Georgia', 'serif'],
-            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
           }
         }
       }
@@ -54,23 +42,23 @@
   <!-- Custom Styles -->
   <link rel="stylesheet" href="css/styles.css" />
 </head>
-<body class="bg-[#0A1612] text-[#FAF7F0] selection:bg-[#D4AF37] selection:text-[#0A1612] min-h-screen flex flex-col justify-between">
+<body class="bg-[#F8F5E8] text-[#3B2A20] min-h-screen flex flex-col justify-between">
 
   <!-- Header -->
-  <header class="py-6 px-6 md:px-12 border-b border-neutral-900 bg-[#0A1612]/90 sticky top-0 z-40 backdrop-blur-md">
+  <header class="py-4 px-6 md:px-12 border-b border-[#D8CCAA] bg-[#FFFDF4]/95 sticky top-0 z-40 backdrop-blur-md">
     <div class="max-w-7xl mx-auto flex items-center justify-between">
-      <a href="index.html" class="flex items-center gap-3.5">
-        <div class="w-9 h-9 rounded-full border border-[#D4AF37]/50 p-1 flex items-center justify-center bg-[#10211B] shadow-lg">
-          <span class="font-serif-luxury text-lg font-bold text-[#E6C875]">KV</span>
+      <a href="index.html" class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full border-2 border-[#E5B82E] p-1 flex items-center justify-center bg-[#3B2A20] text-[#E5B82E] font-serif font-bold shadow-sm">
+          SKV
         </div>
         <div>
-          <span class="font-serif-luxury text-lg md:text-xl font-bold text-white tracking-wider">KANDAN VILLAS</span>
-          <span class="block text-[8px] uppercase tracking-[0.25em] text-[#D4AF37] font-semibold">Sanctuary Gallery</span>
+          <span class="font-serif text-xl font-bold text-[#3B2A20] tracking-tight">Sri Kandan Villas</span>
+          <span class="block text-[9px] uppercase tracking-wider text-[#7C6758] font-semibold">Food &amp; Dining Gallery</span>
         </div>
       </a>
 
       <div class="flex items-center gap-4">
-        <a href="index.html" class="text-xs uppercase tracking-widest text-[#E6C875] hover:text-white transition-colors flex items-center gap-1.5 font-medium">
+        <a href="index.html" class="text-xs uppercase tracking-wider font-bold text-[#3B2A20] hover:text-[#E5B82E] transition-colors flex items-center gap-1.5">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
           <span>Return Home</span>
         </a>
@@ -79,52 +67,54 @@
   </header>
 
   <!-- Gallery Main Content -->
-  <main class="flex-1 py-16 px-6 md:px-12">
-    <div class="max-w-7xl mx-auto space-y-12">
+  <main class="flex-1 py-12 md:py-16 px-6 md:px-12">
+    <div class="max-w-7xl mx-auto space-y-10">
       
-      <div class="text-center max-w-3xl mx-auto space-y-4">
-        <span class="text-xs font-semibold tracking-[0.3em] text-[#D4AF37] uppercase block">
-          PHOTOGRAPHY ARCHIVE
+      <div class="text-center max-w-2xl mx-auto space-y-2">
+        <span class="text-xs font-bold tracking-wider text-[#607A35] uppercase block">
+          AUTHENTIC CULINARY MOMENTS
         </span>
-        <h1 class="font-serif-luxury text-4xl sm:text-6xl text-white font-normal">
-          Atmosphere & Sanctuary Moments
+        <h1 class="font-serif text-3xl sm:text-5xl text-[#3B2A20] font-bold">
+          Fresh From Our Kitchen
         </h1>
-        <p class="text-neutral-300 text-sm md:text-base font-light">
-          Click on any moment to open the high-resolution lightbox view.
+        <p class="text-[#7C6758] text-sm">
+          Pure Vegetarian feasts and rich Tamil Non-Vegetarian delicacies prepared daily.
         </p>
       </div>
 
-      <div id="editorial-gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-6 auto-rows-[220px] md:auto-rows-[260px]"></div>
+      <!-- Food Gallery Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="rounded-2xl overflow-hidden border border-[#D8CCAA] bg-[#FFFDF4] shadow-sm card-hover-lift">
+          <img src="images/ghee_dosa.jpg" alt="Golden Ghee Roast Dosa" class="w-full h-64 object-cover" />
+          <div class="p-4"><h3 class="font-serif text-lg font-bold text-[#3B2A20]">Crispy Golden Ghee Roast</h3></div>
+        </div>
+        <div class="rounded-2xl overflow-hidden border border-[#D8CCAA] bg-[#FFFDF4] shadow-sm card-hover-lift">
+          <img src="images/gallery_koththu.jpg" alt="Coastal Crab Koththu" class="w-full h-64 object-cover" />
+          <div class="p-4"><h3 class="font-serif text-lg font-bold text-[#3B2A20]">Coastal Crab Koththu</h3></div>
+        </div>
+        <div class="rounded-2xl overflow-hidden border border-[#D8CCAA] bg-[#FFFDF4] shadow-sm card-hover-lift">
+          <img src="images/chicken_keema_dosa.jpg" alt="Chicken Keema Dosa" class="w-full h-64 object-cover" />
+          <div class="p-4"><h3 class="font-serif text-lg font-bold text-[#3B2A20]">Chicken Keema Dosa</h3></div>
+        </div>
+        <div class="rounded-2xl overflow-hidden border border-[#D8CCAA] bg-[#FFFDF4] shadow-sm card-hover-lift">
+          <img src="images/idli_vada.jpg" alt="Steamed Idli Platter" class="w-full h-64 object-cover" />
+          <div class="p-4"><h3 class="font-serif text-lg font-bold text-[#3B2A20]">Steamed Idli &amp; Medu Vada</h3></div>
+        </div>
+        <div class="rounded-2xl overflow-hidden border border-[#D8CCAA] bg-[#FFFDF4] shadow-sm card-hover-lift">
+          <img src="images/story_feast.jpg" alt="Banana Leaf Meal" class="w-full h-64 object-cover" />
+          <div class="p-4"><h3 class="font-serif text-lg font-bold text-[#3B2A20]">Grand Banana Leaf Feast</h3></div>
+        </div>
+        <div class="rounded-2xl overflow-hidden border border-[#D8CCAA] bg-[#FFFDF4] shadow-sm card-hover-lift">
+          <img src="images/filter_coffee.jpg" alt="Kumbuk Filter Coffee" class="w-full h-64 object-cover" />
+          <div class="p-4"><h3 class="font-serif text-lg font-bold text-[#3B2A20]">Traditional Kumbuk Filter Coffee</h3></div>
+        </div>
+      </div>
 
     </div>
   </main>
 
-  <!-- Fullscreen Lightbox Modal -->
-  <div id="gallery-lightbox" class="fixed inset-0 z-50 bg-black/95 modal-backdrop-blur hidden flex-col justify-between p-6 md:p-12">
-    <div class="flex items-center justify-between">
-      <span id="lightbox-counter" class="text-xs font-mono text-[#E6C875] tracking-widest">01 / 09</span>
-      <button id="lightbox-close" class="p-2 text-neutral-400 hover:text-white transition-colors">
-        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-      </button>
-    </div>
-
-    <div class="relative my-auto flex items-center justify-center max-h-[75vh]">
-      <button id="lightbox-prev" class="absolute left-2 md:left-6 z-10 p-3 rounded-full bg-black/60 hover:bg-[#D4AF37] text-white hover:text-black transition-all" aria-label="Previous Image">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
-      </button>
-      <img id="lightbox-image" src="" alt="Fullscreen Photography" class="max-h-[70vh] max-w-full object-contain rounded-2xl shadow-2xl transition-all duration-300"/>
-      <button id="lightbox-next" class="absolute right-2 md:right-6 z-10 p-3 rounded-full bg-black/60 hover:bg-[#D4AF37] text-white hover:text-black transition-all" aria-label="Next Image">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-      </button>
-    </div>
-
-    <div class="text-center">
-      <h3 id="lightbox-caption" class="font-serif-luxury text-xl md:text-2xl text-white"></h3>
-    </div>
-  </div>
-
-  <footer class="bg-[#0A1612] border-t border-neutral-900 py-8 px-6 text-center text-xs text-neutral-500">
-    © 2026 Kandan Heritage Villas & Sanctuary. All rights reserved.
+  <footer class="bg-[#3B2A20] border-t border-[#D8CCAA]/40 py-6 px-6 text-center text-xs text-neutral-300">
+    © 2026 Sri Kandan Villas. Authentic Tamil &amp; South Indian Food.
   </footer>
 
   <script src="js/app.js"></script>

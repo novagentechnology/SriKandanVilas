@@ -1,9 +1,9 @@
 {
   "$schema": "https://json.schemastore.org/web-manifest-combined.json",
-  "id": "kandan-villas-sanctuary-pwa",
-  "name": "Kandan Heritage Villas & Sanctuary",
-  "short_name": "Kandan Villas",
-  "description": "Luxury Gastronomy, Bolgoda Lakeside Retreat & Authentic Ceylon Heritage in Moratuwa, Sri Lanka.",
+  "id": "sri-kandan-villas-pwa",
+  "name": "Sri Kandan Villas",
+  "short_name": "Sri Kandan",
+  "description": "Authentic Tamil & South Indian Cuisine - Pure Vegetarian & Non-Vegetarian. 532 Galle Rd, Moratuwa, Sri Lanka.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
@@ -53,7 +53,7 @@
     {
       "name": "Culinary Heritage Menu",
       "short_name": "Menu",
-      "description": "View authentic Jaffna & Ceylon dishes",
+      "description": "View authentic South Indian & Tamil dishes",
       "url": "./menu.html",
       "icons": [
         {
