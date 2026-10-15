@@ -1813,27 +1813,20 @@
     loadReviews();
   }
 
-  // 10. DEDICATED MOBILE FOOD ORDERING APP (UBER EATS / PICKME STYLE)
+  // 10. MOBILE FOOD ORDERING MENU COMPONENT (UBER EATS / PICKME STYLE)
   function initMobileFoodApp() {
-    const mobileAppView = document.getElementById('mobile-app-view');
-    const desktopView = document.getElementById('desktop-view');
-    const backToAppBar = document.getElementById('mobile-back-to-app-bar');
-    const switchToDesktopBtn = document.getElementById('mobile-switch-to-desktop-btn');
-    const switchBackToAppBtn = document.getElementById('switch-back-to-app-btn');
-    const storeSwitchDesktopBtn = document.getElementById('mobile-store-switch-desktop-btn');
-    
-    const searchToggleBtn = document.getElementById('mobile-search-toggle-btn');
-    const searchBar = document.getElementById('mobile-search-bar');
-    const searchInput = document.getElementById('mobile-search-input');
-    const searchClearBtn = document.getElementById('mobile-search-clear-btn');
-    const resetSearchBtn = document.getElementById('mobile-reset-search-btn');
-
     const categoriesBar = document.getElementById('mobile-categories-bar');
     const categoryMenuBtn = document.getElementById('mobile-category-menu-btn');
     const categoryHeading = document.getElementById('mobile-category-heading');
     const itemCountBadge = document.getElementById('mobile-item-count-badge');
     const foodListContainer = document.getElementById('mobile-food-list');
     const emptyState = document.getElementById('mobile-empty-state');
+
+    const searchToggleBtn = document.getElementById('mobile-search-toggle-btn');
+    const searchBar = document.getElementById('mobile-search-bar');
+    const searchInput = document.getElementById('mobile-search-input');
+    const searchClearBtn = document.getElementById('mobile-search-clear-btn');
+    const resetSearchBtn = document.getElementById('mobile-reset-search-btn');
 
     const cartBar = document.getElementById('mobile-cart-bar');
     const cartBtn = document.getElementById('mobile-cart-btn');
@@ -1847,13 +1840,7 @@
     const cartSubtotalEl = document.getElementById('mobile-cart-subtotal');
     const cartWhatsAppBtn = document.getElementById('mobile-cart-whatsapp-btn');
 
-    const infoToggleBtn = document.getElementById('mobile-info-toggle-btn');
-    const storeModal = document.getElementById('mobile-store-modal');
-    const storeCloseBtn = document.getElementById('mobile-store-close-btn');
-    const storeOffersBtn = document.getElementById('mobile-store-offers-btn');
-    const mobileOpenOffersBtn = document.getElementById('mobile-open-offers-btn');
-
-    if (!mobileAppView) return;
+    if (!foodListContainer) return;
 
     // Cart state: { [id]: { item, qty } }
     let mobileCart = {};
@@ -2380,22 +2367,6 @@
       }
     }
 
-    function openStoreModal() {
-      if (storeModal) {
-        storeModal.classList.remove('hidden');
-        storeModal.classList.add('flex');
-        document.body.style.overflow = 'hidden';
-      }
-    }
-
-    function closeStoreModal() {
-      if (storeModal) {
-        storeModal.classList.add('hidden');
-        storeModal.classList.remove('flex');
-        document.body.style.overflow = '';
-      }
-    }
-
     if (cartBtn) cartBtn.addEventListener('click', openCartModal);
     if (cartCloseBtn) cartCloseBtn.addEventListener('click', closeCartModal);
     if (cartClearBtn) {
@@ -2408,35 +2379,6 @@
     if (cartModal) {
       cartModal.addEventListener('click', (e) => {
         if (e.target === cartModal) closeCartModal();
-      });
-    }
-
-    if (infoToggleBtn) infoToggleBtn.addEventListener('click', openStoreModal);
-    if (storeCloseBtn) storeCloseBtn.addEventListener('click', closeStoreModal);
-    if (storeModal) {
-      storeModal.addEventListener('click', (e) => {
-        if (e.target === storeModal) closeStoreModal();
-      });
-    }
-
-    const loyaltyModal = document.getElementById('loyalty-form-modal');
-    if (storeOffersBtn) {
-      storeOffersBtn.addEventListener('click', () => {
-        closeStoreModal();
-        if (loyaltyModal) {
-          loyaltyModal.classList.remove('hidden');
-          loyaltyModal.classList.add('flex');
-          document.body.style.overflow = 'hidden';
-        }
-      });
-    }
-    if (mobileOpenOffersBtn) {
-      mobileOpenOffersBtn.addEventListener('click', () => {
-        if (loyaltyModal) {
-          loyaltyModal.classList.remove('hidden');
-          loyaltyModal.classList.add('flex');
-          document.body.style.overflow = 'hidden';
-        }
       });
     }
 
@@ -2478,26 +2420,6 @@
         renderDishes();
       });
     }
-
-    function switchToDesktopMode() {
-      closeStoreModal();
-      closeCartModal();
-      if (mobileAppView) mobileAppView.classList.add('hidden');
-      if (desktopView) desktopView.classList.remove('hidden');
-      if (backToAppBar) backToAppBar.classList.remove('hidden');
-      window.scrollTo(0, 0);
-    }
-
-    function switchToMobileAppMode() {
-      if (desktopView) desktopView.classList.add('hidden');
-      if (backToAppBar) backToAppBar.classList.add('hidden');
-      if (mobileAppView) mobileAppView.classList.remove('hidden');
-      window.scrollTo(0, 0);
-    }
-
-    if (switchToDesktopBtn) switchToDesktopBtn.addEventListener('click', switchToDesktopMode);
-    if (storeSwitchDesktopBtn) storeSwitchDesktopBtn.addEventListener('click', switchToDesktopMode);
-    if (switchBackToAppBtn) switchBackToAppBtn.addEventListener('click', switchToMobileAppMode);
 
     window.updateMobileMenuWithSheet = function (sheetItems) {
       if (!Array.isArray(sheetItems) || sheetItems.length === 0) return;

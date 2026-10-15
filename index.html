@@ -79,205 +79,8 @@
 </head>
 <body class="bg-[#0A1612] text-[#FAF7F0] selection:bg-[#D4AF37] selection:text-[#0A1612] overflow-x-hidden">
 
-  <!-- ======================================================== -->
-  <!-- 0. DEDICATED MOBILE FOOD ORDERING APP VIEW (UBER EATS STYLE) -->
-  <!-- Active strictly on Mobile devices (< 768px) -->
-  <!-- ======================================================== -->
-  <div id="mobile-app-view" class="block md:hidden bg-white text-[#111111] min-h-screen pb-28 font-sans selection:bg-amber-100 selection:text-black">
-    
-    <!-- Top Mobile App Bar (Fixed/Sticky Header) -->
-    <header class="sticky top-0 z-40 bg-white/98 backdrop-blur-md border-b border-gray-100 px-4 py-3 shadow-xs">
-      <div class="flex items-center justify-between gap-3">
-        <!-- Left: Logo / Back -->
-        <div class="flex items-center gap-2.5">
-          <div class="w-8 h-8 rounded-full bg-[#10211B] border border-[#D4AF37] flex items-center justify-center text-[#E6C875] font-serif font-bold text-xs shadow-xs">
-            SK
-          </div>
-          <div>
-            <h1 class="font-sans font-bold text-[17px] text-gray-950 leading-tight tracking-tight">
-              Sri Kandan Villas
-            </h1>
-            <p class="text-[11px] text-gray-500 font-medium flex items-center gap-1">
-              <span class="text-emerald-600 font-semibold">● Open Now</span>
-              <span>•</span>
-              <span>⭐ 4.9 (8)</span>
-              <span>•</span>
-              <span>Moratuwa</span>
-            </p>
-          </div>
-        </div>
-
-        <!-- Right Action Icons: Search & Store Info -->
-        <div class="flex items-center gap-2">
-          <button 
-            type="button" 
-            id="mobile-search-toggle-btn" 
-            class="w-9 h-9 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center text-gray-700 transition-colors cursor-pointer"
-            aria-label="Search Menu">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
-            </svg>
-          </button>
-          
-          <button 
-            type="button" 
-            id="mobile-info-toggle-btn" 
-            class="w-9 h-9 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center text-gray-700 transition-colors cursor-pointer"
-            aria-label="Restaurant Info">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
-            </svg>
-          </button>
-        </div>
-      </div>
-
-      <!-- Expandable Search Input -->
-      <div id="mobile-search-bar" class="hidden pt-3">
-        <div class="relative">
-          <input 
-            type="text" 
-            id="mobile-search-input" 
-            placeholder="Search dosas, cheese kottu, curries..." 
-            class="w-full bg-gray-100 rounded-xl py-2.5 pl-10 pr-9 text-sm text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-black transition-all"
-          />
-          <svg class="w-4 h-4 absolute left-3.5 top-3 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
-          </svg>
-          <button 
-            type="button" 
-            id="mobile-search-clear-btn" 
-            class="hidden absolute right-3 top-2.5 text-gray-400 hover:text-gray-700 p-1 text-xs font-bold"
-            aria-label="Clear search">
-            ✕
-          </button>
-        </div>
-      </div>
-    </header>
-
-    <!-- Quick Store Info & Delivery Banner -->
-    <div class="bg-gray-50 border-b border-gray-100 px-4 py-2 flex items-center justify-between text-xs text-gray-600">
-      <div class="flex items-center gap-1.5 font-medium">
-        <span>🛵 20–30 min</span>
-        <span>•</span>
-        <span>South Indian • Veg &amp; Non-Veg</span>
-      </div>
-      <button 
-        type="button" 
-        id="mobile-switch-to-desktop-btn" 
-        class="text-[11px] font-semibold text-gray-700 underline hover:text-black cursor-pointer">
-        Desktop View
-      </button>
-    </div>
-
-    <!-- Quick Ordering Partner Pills (Uber Eats, PickMe, WhatsApp) -->
-    <div class="px-4 py-2.5 bg-white border-b border-gray-100 flex items-center gap-2 overflow-x-auto no-scrollbar">
-      <a 
-        href="https://www.ubereats.com/store-browse-uuid/79885798-c403-4971-b2c2-c5571fb58d66?diningMode=DELIVERY" 
-        target="_blank" 
-        rel="noopener noreferrer" 
-        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] font-bold tracking-tight whitespace-nowrap shadow-2xs hover:bg-emerald-100 active:scale-95 transition-all">
-        <span class="w-2 h-2 rounded-full bg-[#06C167]"></span>
-        <span>Uber Eats</span>
-      </a>
-      <a 
-        href="https://pickme-app-sl.onelink.me/Fore/xlpguh0n" 
-        target="_blank" 
-        rel="noopener noreferrer" 
-        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-50 border border-amber-200 text-amber-900 text-[11px] font-bold tracking-tight whitespace-nowrap shadow-2xs hover:bg-amber-100 active:scale-95 transition-all">
-        <span class="w-2 h-2 rounded-full bg-amber-500"></span>
-        <span>PickMe Food</span>
-      </a>
-      <a 
-        href="https://wa.me/94775124170?text=Hello%20Sri%20Kandan%20Villas%2C%20I%20would%20like%20to%20place%20a%20food%20order." 
-        target="_blank" 
-        rel="noopener noreferrer" 
-        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-gray-100 border border-gray-200 text-gray-800 text-[11px] font-bold tracking-tight whitespace-nowrap shadow-2xs hover:bg-gray-200 active:scale-95 transition-all">
-        <span>💬 Direct WhatsApp</span>
-      </a>
-      <button 
-        type="button" 
-        id="mobile-open-offers-btn" 
-        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#10211B] text-[#E6C875] text-[11px] font-bold tracking-tight whitespace-nowrap shadow-2xs hover:bg-black active:scale-95 transition-all cursor-pointer">
-        <span>✨ Offers Club</span>
-      </button>
-    </div>
-
-    <!-- Sticky Horizontal Category Tabs (Screenshot style: Menu icon + Underlined tabs) -->
-    <div class="sticky top-[57px] z-30 bg-white border-b border-gray-200 px-4 pt-1 pb-0 flex items-center gap-4 overflow-x-auto no-scrollbar scroll-smooth">
-      <button 
-        type="button" 
-        id="mobile-category-menu-btn" 
-        class="shrink-0 pb-2 text-gray-800 hover:text-black focus:outline-none cursor-pointer" 
-        aria-label="Category Menu">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6h16M4 12h16M4 18h7"/>
-        </svg>
-      </button>
-
-      <div id="mobile-categories-bar" class="flex items-center gap-5 whitespace-nowrap">
-        <!-- Rendered dynamically: All, Cheese Kottu, Dosas, Meals & Rice, Curries, etc. -->
-      </div>
-    </div>
-
-    <!-- Active Category Title Heading -->
-    <div class="px-4 pt-5 pb-1 flex items-center justify-between">
-      <h2 id="mobile-category-heading" class="font-sans font-bold text-2xl text-gray-950 tracking-tight">
-        Cheese Kottu
-      </h2>
-      <span id="mobile-item-count-badge" class="text-xs text-gray-500 font-medium"></span>
-    </div>
-
-    <!-- Food Item List Container (Screenshot style: Left text, Right square photo with + button) -->
-    <div id="mobile-food-list" class="divide-y divide-gray-100">
-      <!-- Food rows populated by renderMobileFoodList() -->
-    </div>
-
-    <!-- Empty search state -->
-    <div id="mobile-empty-state" class="hidden text-center py-16 px-4 space-y-3">
-      <span class="text-4xl">🔍</span>
-      <h3 class="font-bold text-gray-900 text-lg">No dishes found</h3>
-      <p class="text-xs text-gray-500 max-w-xs mx-auto">Try searching for cheese kottu, dosa, idli, rice, or mutton curry.</p>
-      <button type="button" id="mobile-reset-search-btn" class="px-4 py-2 rounded-full bg-black text-white text-xs font-semibold cursor-pointer">
-        View All Dishes
-      </button>
-    </div>
-
-    <!-- Floating Bottom Cart Button (Pill - Matches Screenshot) -->
-    <div id="mobile-cart-bar" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-40 w-auto max-w-[90%]">
-      <button 
-        type="button" 
-        id="mobile-cart-btn" 
-        class="px-6 py-3.5 rounded-full bg-black text-white font-bold text-sm shadow-2xl flex items-center gap-3.5 hover:scale-105 active:scale-95 transition-all cursor-pointer whitespace-nowrap">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
-        </svg>
-        <span>View cart • <span id="mobile-cart-count">1</span></span>
-        <span class="text-gray-500">|</span>
-        <span id="mobile-cart-total" class="font-mono text-emerald-400 text-xs">LKR 1,450.00</span>
-      </button>
-    </div>
-
-  </div>
-
-  <!-- ======================================================== -->
-  <!-- 1. DESKTOP / TABLET WEBSITE CONTAINER (LUXURY DINING VIEW) -->
-  <!-- Active strictly on Desktop & Tablets (>= 768px) -->
-  <!-- ======================================================== -->
-  <div id="desktop-view" class="hidden md:block">
-
-    <!-- Top Notice Banner for Mobile users who explicitly switched to Desktop Mode -->
-    <div id="mobile-back-to-app-bar" class="hidden sticky top-0 left-0 right-0 z-50 bg-[#0A1612] border-b border-[#D4AF37]/50 text-white px-4 py-2 text-xs flex items-center justify-between shadow-xl">
-      <span class="flex items-center gap-1.5 text-neutral-300">
-        <span>💻</span>
-        <span>Viewing Full Website Mode</span>
-      </span>
-      <button type="button" id="switch-back-to-app-btn" class="px-3 py-1 bg-gradient-to-r from-[#D4AF37] to-[#E6C875] text-[#0A1612] font-bold rounded-full text-[11px] uppercase tracking-wider shadow-sm cursor-pointer">
-        📱 Back to Order App
-      </button>
-    </div>
-
-    <!-- 1. STICKY LUXURY NAVIGATION -->
-    <header id="main-navbar" class="fixed top-0 left-0 w-full z-50 transition-all duration-500 bg-transparent border-b border-transparent py-4 md:py-6 px-6 md:px-12">
+  <!-- 1. STICKY LUXURY NAVIGATION -->
+  <header id="main-navbar" class="fixed top-0 left-0 w-full z-50 transition-all duration-500 bg-transparent border-b border-transparent py-4 md:py-6 px-6 md:px-12">
     <div class="max-w-7xl mx-auto flex items-center justify-between">
       
       <!-- Brand Logo / Wordmark -->
@@ -545,65 +348,165 @@
 
 
   <!-- 5. FOOD EXPLORATION SECTION -->
-  <section id="culinary-menu" class="scroll-mt-24 py-28 md:py-36 px-6 md:px-12 bg-[#10211B] border-t border-neutral-900">
+  <section id="culinary-menu" class="scroll-mt-24 py-16 md:py-36 px-4 md:px-12 bg-[#10211B] border-t border-neutral-900">
     <div class="max-w-7xl mx-auto space-y-12">
       
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
-        <div class="space-y-3">
-          <span class="text-xs font-semibold tracking-[0.3em] text-[#D4AF37] uppercase block" data-i18n="menuBadge">
-            OUR MENU
-          </span>
-          <h2 class="font-serif-luxury text-3xl sm:text-5xl text-white font-normal" data-i18n="menuTitle">
-            Popular Dishes &amp; Specials
-          </h2>
-          <p class="text-neutral-300 text-sm md:text-base font-light max-w-xl" data-i18n="menuSubtitle">
-            Freshly prepared daily with quality ingredients, pure cow ghee, and traditional spices.
-          </p>
+      <!-- DESKTOP / LAPTOP / TABLET MENU (>= 768px): Luxury Dark Grid with Category Buttons -->
+      <div class="hidden md:block space-y-12">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div class="space-y-3">
+            <span class="text-xs font-semibold tracking-[0.3em] text-[#D4AF37] uppercase block" data-i18n="menuBadge">
+              OUR MENU
+            </span>
+            <h2 class="font-serif-luxury text-3xl sm:text-5xl text-white font-normal" data-i18n="menuTitle">
+              Popular Dishes &amp; Specials
+            </h2>
+            <p class="text-neutral-300 text-sm md:text-base font-light max-w-xl" data-i18n="menuSubtitle">
+              Freshly prepared daily with quality ingredients, pure cow ghee, and traditional spices.
+            </p>
+          </div>
+
+          <!-- Filter Category Tabs -->
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-category="all" class="menu-filter-btn px-4 py-2 rounded-full text-xs uppercase tracking-wider font-bold bg-[#D4AF37] text-[#0A1612] transition-all" data-i18n="filterAll">
+              All Dishes
+            </button>
+            <button type="button" data-category="dosas" class="menu-filter-btn px-4 py-2 rounded-full text-xs uppercase tracking-wider bg-[#0A1612] text-neutral-300 hover:text-white border border-neutral-800 transition-all" data-i18n="filterDosas">
+              Dosas
+            </button>
+            <button type="button" data-category="breakfast" class="menu-filter-btn px-4 py-2 rounded-full text-xs uppercase tracking-wider bg-[#0A1612] text-neutral-300 hover:text-white border border-neutral-800 transition-all" data-i18n="filterBreakfast">
+              Breads &amp; Starters
+            </button>
+            <button type="button" data-category="feasts" class="menu-filter-btn px-4 py-2 rounded-full text-xs uppercase tracking-wider bg-[#0A1612] text-neutral-300 hover:text-white border border-neutral-800 transition-all" data-i18n="filterFeasts">
+              Meals &amp; Rice
+            </button>
+            <button type="button" data-category="curries" class="menu-filter-btn px-4 py-2 rounded-full text-xs uppercase tracking-wider bg-[#0A1612] text-neutral-300 hover:text-white border border-neutral-800 transition-all">
+              Curries
+            </button>
+            <button type="button" data-category="fried-rice" class="menu-filter-btn px-4 py-2 rounded-full text-xs uppercase tracking-wider bg-[#0A1612] text-neutral-300 hover:text-white border border-neutral-800 transition-all">
+              Nasi &amp; Fried Rice
+            </button>
+            <button type="button" data-category="koththu-noodles" class="menu-filter-btn px-4 py-2 rounded-full text-xs uppercase tracking-wider bg-[#0A1612] text-neutral-300 hover:text-white border border-neutral-800 transition-all">
+              Koththu &amp; Noodles
+            </button>
+            <button type="button" data-category="beverages" class="menu-filter-btn px-4 py-2 rounded-full text-xs uppercase tracking-wider bg-[#0A1612] text-neutral-300 hover:text-white border border-neutral-800 transition-all" data-i18n="filterBeverages">
+              Drinks &amp; Sweets
+            </button>
+          </div>
         </div>
 
-        <!-- Filter Category Tabs -->
-        <div class="flex flex-wrap gap-2">
-          <button type="button" data-category="all" class="menu-filter-btn px-4 py-2 rounded-full text-xs uppercase tracking-wider font-bold bg-[#D4AF37] text-[#0A1612] transition-all" data-i18n="filterAll">
-            All Dishes
-          </button>
-          <button type="button" data-category="dosas" class="menu-filter-btn px-4 py-2 rounded-full text-xs uppercase tracking-wider bg-[#0A1612] text-neutral-300 hover:text-white border border-neutral-800 transition-all" data-i18n="filterDosas">
-            Dosas
-          </button>
-          <button type="button" data-category="breakfast" class="menu-filter-btn px-4 py-2 rounded-full text-xs uppercase tracking-wider bg-[#0A1612] text-neutral-300 hover:text-white border border-neutral-800 transition-all" data-i18n="filterBreakfast">
-            Breads &amp; Starters
-          </button>
-          <button type="button" data-category="feasts" class="menu-filter-btn px-4 py-2 rounded-full text-xs uppercase tracking-wider bg-[#0A1612] text-neutral-300 hover:text-white border border-neutral-800 transition-all" data-i18n="filterFeasts">
-            Meals &amp; Rice
-          </button>
-          <button type="button" data-category="curries" class="menu-filter-btn px-4 py-2 rounded-full text-xs uppercase tracking-wider bg-[#0A1612] text-neutral-300 hover:text-white border border-neutral-800 transition-all">
-            Curries
-          </button>
-          <button type="button" data-category="fried-rice" class="menu-filter-btn px-4 py-2 rounded-full text-xs uppercase tracking-wider bg-[#0A1612] text-neutral-300 hover:text-white border border-neutral-800 transition-all">
-            Nasi &amp; Fried Rice
-          </button>
-          <button type="button" data-category="koththu-noodles" class="menu-filter-btn px-4 py-2 rounded-full text-xs uppercase tracking-wider bg-[#0A1612] text-neutral-300 hover:text-white border border-neutral-800 transition-all">
-            Koththu &amp; Noodles
-          </button>
-          <button type="button" data-category="beverages" class="menu-filter-btn px-4 py-2 rounded-full text-xs uppercase tracking-wider bg-[#0A1612] text-neutral-300 hover:text-white border border-neutral-800 transition-all" data-i18n="filterBeverages">
-            Drinks &amp; Sweets
+        <!-- Food Menu Grid -->
+        <div id="food-menu-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+
+        <!-- Expand / Collapse Full Menu CTA -->
+        <div class="text-center pt-8">
+          <button 
+            id="menu-expand-btn" 
+            type="button" 
+            class="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-[#0A1612] border border-[#D4AF37]/60 text-[#E6C875] hover:bg-[#D4AF37] hover:text-[#0A1612] font-semibold text-xs tracking-widest uppercase transition-all shadow-xl hover:scale-105">
+            <span data-i18n="btnExploreMenu">Explore Full Menu</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+            </svg>
           </button>
         </div>
       </div>
 
-      <!-- Food Menu Grid -->
-      <div id="food-menu-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+      <!-- MOBILE / PHONE MENU (< 768px): Online Food Ordering App UI Matching User Screenshot -->
+      <div class="block md:hidden bg-white text-[#111111] rounded-3xl p-4 sm:p-5 shadow-2xl font-sans overflow-hidden">
+        
+        <!-- Header: Search Bar & Partner Links -->
+        <div class="flex items-center justify-between pb-3 border-b border-gray-100 gap-2">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-full bg-[#10211B] border border-[#D4AF37] flex items-center justify-center text-[#E6C875] font-serif font-bold text-xs shadow-xs">
+              SK
+            </div>
+            <div>
+              <h3 class="font-sans font-bold text-[17px] text-gray-950 leading-tight tracking-tight">
+                Sri Kandan Villas
+              </h3>
+              <p class="text-[11px] text-gray-500 font-medium flex items-center gap-1">
+                <span class="text-emerald-600 font-semibold">● Open Now</span>
+                <span>•</span>
+                <span>⭐ 4.9 (8)</span>
+                <span>•</span>
+                <span>Moratuwa</span>
+              </p>
+            </div>
+          </div>
 
-      <!-- Expand / Collapse Full Menu CTA -->
-      <div class="text-center pt-8">
-        <button 
-          id="menu-expand-btn" 
-          type="button" 
-          class="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-[#0A1612] border border-[#D4AF37]/60 text-[#E6C875] hover:bg-[#D4AF37] hover:text-[#0A1612] font-semibold text-xs tracking-widest uppercase transition-all shadow-xl hover:scale-105">
-          <span data-i18n="btnExploreMenu">Explore Full Menu</span>
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-          </svg>
-        </button>
+          <button 
+            type="button" 
+            id="mobile-search-toggle-btn" 
+            class="w-9 h-9 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center text-gray-700 transition-colors cursor-pointer"
+            aria-label="Search Menu">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Expandable Search Input -->
+        <div id="mobile-search-bar" class="hidden pt-3 pb-1">
+          <div class="relative">
+            <input 
+              type="text" 
+              id="mobile-search-input" 
+              placeholder="Search cheese kottu, dosas, curries..." 
+              class="w-full bg-gray-100 rounded-xl py-2.5 pl-10 pr-9 text-sm text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-black transition-all"
+            />
+            <svg class="w-4 h-4 absolute left-3.5 top-3 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+            </svg>
+            <button 
+              type="button" 
+              id="mobile-search-clear-btn" 
+              class="hidden absolute right-3 top-2.5 text-gray-400 hover:text-gray-700 p-1 text-xs font-bold"
+              aria-label="Clear search">
+              ✕
+            </button>
+          </div>
+        </div>
+
+        <!-- Sticky Horizontal Category Tabs (Screenshot style: Menu icon + Underlined tabs) -->
+        <div class="sticky top-0 z-20 bg-white pt-2.5 pb-0 border-b border-gray-200 flex items-center gap-3 overflow-x-auto no-scrollbar scroll-smooth">
+          <button 
+            type="button" 
+            id="mobile-category-menu-btn" 
+            class="shrink-0 pb-2 text-gray-800 hover:text-black focus:outline-none cursor-pointer" 
+            aria-label="Category Menu">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6h16M4 12h16M4 18h7"/>
+            </svg>
+          </button>
+
+          <div id="mobile-categories-bar" class="flex items-center gap-5 whitespace-nowrap">
+            <!-- Dynamically populated categories -->
+          </div>
+        </div>
+
+        <!-- Active Category Title Heading -->
+        <div class="pt-4 pb-2 flex items-center justify-between">
+          <h2 id="mobile-category-heading" class="font-sans font-bold text-2xl text-gray-950 tracking-tight">
+            Cheese Kottu
+          </h2>
+          <span id="mobile-item-count-badge" class="text-xs text-gray-500 font-medium"></span>
+        </div>
+
+        <!-- Food Item List Container (Screenshot style: Left text, Right square photo with + button) -->
+        <div id="mobile-food-list" class="divide-y divide-gray-100">
+          <!-- Food rows populated by renderMobileFoodList() -->
+        </div>
+
+        <!-- Empty search state -->
+        <div id="mobile-empty-state" class="hidden text-center py-12 px-4 space-y-2">
+          <span class="text-3xl">🔍</span>
+          <h3 class="font-bold text-gray-900 text-base">No dishes found</h3>
+          <p class="text-xs text-gray-500 max-w-xs mx-auto">Try searching for cheese kottu, dosa, idli, rice, or mutton curry.</p>
+          <button type="button" id="mobile-reset-search-btn" class="px-4 py-1.5 rounded-full bg-black text-white text-xs font-semibold cursor-pointer">
+            View All Dishes
+          </button>
+        </div>
       </div>
 
     </div>
@@ -1050,7 +953,20 @@
     </div>
   </footer>
 
-  </div> <!-- /#desktop-view -->
+  <!-- Floating Bottom Cart Button (Mobile Screen: Matches Screenshot) -->
+  <div id="mobile-cart-bar" class="hidden md:hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 w-auto max-w-[90%]">
+    <button 
+      type="button" 
+      id="mobile-cart-btn" 
+      class="px-6 py-3.5 rounded-full bg-black text-white font-bold text-sm shadow-2xl flex items-center gap-3.5 hover:scale-105 active:scale-95 transition-all cursor-pointer whitespace-nowrap">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+      </svg>
+      <span>View cart • <span id="mobile-cart-count">1</span></span>
+      <span class="text-gray-500">|</span>
+      <span id="mobile-cart-total" class="font-mono text-emerald-400 text-xs">LKR 1,450.00</span>
+    </button>
+  </div>
 
   <!-- MOBILE CART BOTTOM-SHEET MODAL -->
   <div id="mobile-cart-modal" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs hidden items-end justify-center md:hidden">
@@ -1118,54 +1034,6 @@
         </div>
       </div>
 
-    </div>
-  </div>
-
-  <!-- MOBILE STORE INFO BOTTOM SHEET -->
-  <div id="mobile-store-modal" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs hidden items-end justify-center md:hidden">
-    <div class="bg-white text-gray-900 rounded-t-3xl max-w-lg w-full max-h-[85vh] overflow-y-auto p-6 shadow-2xl animate-slideUp space-y-5">
-      <div class="flex items-center justify-between pb-3 border-b border-gray-100">
-        <h3 class="font-bold text-lg text-gray-950">Store Information</h3>
-        <button type="button" id="mobile-store-close-btn" class="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center text-gray-500 hover:text-black cursor-pointer">✕</button>
-      </div>
-
-      <div class="space-y-3 text-sm">
-        <div class="flex items-start gap-3">
-          <span class="text-lg">📍</span>
-          <div>
-            <span class="font-bold text-gray-900 block">Address</span>
-            <p class="text-xs text-gray-600">532 Galle Rd, Katubedda, Moratuwa 10400, Sri Lanka</p>
-            <a href="https://maps.app.goo.gl/DDL94U6jZL4suUqe8" target="_blank" class="text-xs text-[#D4AF37] font-semibold underline mt-1 inline-block">Open in Google Maps (4.9 ★)</a>
-          </div>
-        </div>
-
-        <div class="flex items-start gap-3">
-          <span class="text-lg">🕒</span>
-          <div>
-            <span class="font-bold text-gray-900 block">Opening Hours</span>
-            <p class="text-xs text-gray-600">06:00 AM – 10:00 PM Daily (Dining & Takeaway)</p>
-          </div>
-        </div>
-
-        <div class="flex items-start gap-3">
-          <span class="text-lg">📞</span>
-          <div>
-            <span class="font-bold text-gray-900 block">Contact Phone</span>
-            <a href="tel:+94775124170" class="text-xs text-blue-600 font-semibold">+94 77 512 4170</a>
-            <span class="text-gray-400 mx-1">/</span>
-            <a href="tel:+94112558920" class="text-xs text-blue-600 font-semibold">+94 11 255 8920</a>
-          </div>
-        </div>
-
-        <div class="pt-3 border-t border-gray-100 flex flex-col gap-2">
-          <button type="button" id="mobile-store-offers-btn" class="w-full py-3 rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#E6C875] text-[#0A1612] font-bold text-xs uppercase tracking-wider cursor-pointer">
-            ✨ Join Loyalty &amp; Offers Club
-          </button>
-          <button type="button" id="mobile-store-switch-desktop-btn" class="w-full py-3 rounded-xl bg-gray-100 text-gray-800 font-bold text-xs uppercase tracking-wider cursor-pointer">
-            💻 Switch to Full Desktop Website
-          </button>
-        </div>
-      </div>
     </div>
   </div>
 
