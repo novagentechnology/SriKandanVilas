@@ -9,13 +9,13 @@
 
   // 1. DATA DEFINITIONS
   const RESTAURANT_INFO = {
-    name: "Kandan Heritage Villas & Sanctuary",
-    tagline: "Where Heritage Meets the Soul of Hospitality",
+    name: "Sri Kandan Villas",
+    tagline: "Authentic Tamil & South Indian Food · Veg & Non-Veg",
     address: "532 Galle Rd, Katubedda, Moratuwa 10400, Sri Lanka",
     phone: "+94 77 512 4170",
     secondaryPhone: "+94 11 255 8920",
     whatsapp: "94775124170",
-    email: "sanctuary@kandanvillas.com",
+    email: "info@srikandanvillas.com",
     hours: "Dining: 06:00 AM – 10:00 PM Daily",
     uberEatsUrl: "https://www.ubereats.com/store-browse-uuid/79885798-c403-4971-b2c2-c5571fb58d66?diningMode=DELIVERY",
     pickMeUrl: "https://pickme-app-sl.onelink.me/Fore/xlpguh0n",
@@ -373,13 +373,13 @@
       btnExploreGallery: "View Full Photography",
       btnCollapseGallery: "Show Featured Moments",
       heroEyebrow: "WELCOME TO SRI KANDAN VILLAS • MORATUWA",
-      heroTitle: "Authentic Jaffna Food & Traditional Dining",
-      heroSubtitle: "Enjoy delicious ghee dosas, traditional banana leaf meals, fresh Jaffna curries, and warm hospitality every day.",
+      heroTitle: "Authentic Tamil & South Indian Food",
+      heroSubtitle: "Serving Pure Vegetarian & Rich Non-Vegetarian Specialities. Enjoy ghee dosas, banana leaf meals, Jaffna curries, and warm hospitality every day.",
       heroScroll: "SCROLL DOWN",
       introBadge: "ABOUT US",
-      introTitle: "Authentic Jaffna Food & Warm Hospitality",
-      introText1: "Conveniently located along Galle Road in Katubedda, Moratuwa, Sri Kandan Villas brings authentic Jaffna cuisine and traditional South Indian cooking to Colombo.",
-      introText2: "From crispy golden dosas and soft steamed idlis to flavorful curries and fresh fruit juices, we serve delicious, wholesome food daily in a clean, welcoming atmosphere.",
+      introTitle: "Tamil & South Indian Cuisine – Veg & Non-Veg",
+      introText1: "Conveniently located along Galle Road in Katubedda, Moratuwa, Sri Kandan Villas brings authentic Tamil & South Indian cuisine – both Pure Vegetarian and Rich Non-Vegetarian – to Colombo.",
+      introText2: "From crispy golden dosas and soft steamed idlis to flavorful non-veg curries, koththu, and fresh fruit juices, we serve delicious wholesome food daily in a clean, welcoming atmosphere.",
       statVillas: "Comfortable Dining Area",
       statSpices: "Pure Spices & Fresh Ghee",
       statRitual: "Authentic Jaffna Recipes",
@@ -694,9 +694,7 @@
   // Fetch Menu Items from Google Sheet via SheetDB
   async function loadMenu() {
     try {
-      // Add timestamp to URL so browser never uses cached old data
-      const cacheBuster = '?_t=' + Date.now();
-      const response = await fetch('https://sheetdb.io/api/v1/vg2tonpiqw1vf' + cacheBuster, {
+      const response = await fetch('https://sheetdb.io/api/v1/vg2tonpiqw1vf?sheet=menu&_t=' + Date.now(), {
         cache: 'no-store'
       });
       const menuData = await response.json();
@@ -705,15 +703,25 @@
       if (Array.isArray(menuData) && menuData.length > 0) {
         const catMap = {
           dosas: { en: "Dosas", ta: "தோசை", si: "තෝසේ" },
-          breakfast: { en: "Breakfast", ta: "காலை உணவு", si: "උදෑසන ආහාර" },
+          'non-veg-dosas': { en: "Non-Veg Dosas", ta: "அசைவ தோசை", si: "තෝසේ වර්ග" },
+          breakfast: { en: "Breads & Starters", ta: "காலை உணவு", si: "උදෑසන ආහාර" },
+          'breads-starters': { en: "Breads & Starters", ta: "சிற்றுண்டிகள்", si: "ආරම්භක ආහාර" },
           feasts: { en: "Meals & Rice", ta: "சாப்பாடு", si: "බත් සහ ව්‍යංජන" },
+          curries: { en: "Curries", ta: "கறிகள்", si: "ව්‍යංජන" },
+          'fried-rice': { en: "Nasi & Fried Rice", ta: "வறுத்த சோறு", si: "ෆ්‍රයිඩ් රයිස්" },
+          'koththu-noodles': { en: "Koththu & Noodles", ta: "கொத்து ரொட்டி", si: "කොත්තු" },
           beverages: { en: "Drinks & Desserts", ta: "பானங்கள்", si: "බීම සහ අතුරුපස" }
         };
 
         const defaultImages = {
           dosas: 'images/ghee_dosa.jpg',
+          'non-veg-dosas': 'images/chicken_keema_dosa.jpg',
           breakfast: 'images/idli_vada.jpg',
+          'breads-starters': 'images/idli_vada.jpg',
           feasts: 'images/story_feast.jpg',
+          curries: 'images/gallery_koththu.jpg',
+          'fried-rice': 'images/story_feast.jpg',
+          'koththu-noodles': 'images/gallery_koththu.jpg',
           beverages: 'images/filter_coffee.jpg'
         };
 
@@ -846,12 +854,19 @@
               </p>
             </div>
 
-            <div class="pt-4 border-t border-neutral-800/80 flex items-center justify-between">
+            <div class="pt-4 border-t border-neutral-800/80 flex items-center justify-between gap-2 flex-wrap">
+              <a 
+                href="https://wa.me/94775124170?text=${encodeURIComponent(`Hello Sri Kandan Villas, I would like to order: ${item.name} (${item.priceFormatted}). Please confirm availability and delivery.`)}" 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#E6C875] text-[#0A1612] font-bold text-xs uppercase tracking-wider shadow-md hover:scale-105 transition-all flex items-center gap-1.5 whitespace-nowrap">
+                <span>💬 Order on WhatsApp</span>
+              </a>
               <a 
                 href="menu.html?item=${item.id}" 
-                class="inline-flex items-center gap-2 text-xs uppercase tracking-wider text-[#D4AF37] font-semibold hover:text-white transition-colors">
-                <span>View Details</span>
-                <svg class="w-4 h-4 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                class="inline-flex items-center gap-1.5 text-xs uppercase tracking-wider text-[#D4AF37] font-semibold hover:text-white transition-colors">
+                <span>Details</span>
+                <svg class="w-3.5 h-3.5 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
                 </svg>
               </a>
