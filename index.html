@@ -80,19 +80,19 @@
 <body class="bg-[#0A1612] text-[#FAF7F0] selection:bg-[#D4AF37] selection:text-[#0A1612]">
 
   <!-- 1. STICKY LUXURY NAVIGATION -->
-  <header id="main-navbar" class="fixed top-0 left-0 w-full z-50 transition-all duration-500 bg-transparent border-b border-transparent py-4 md:py-6 px-6 md:px-12">
+  <header id="main-navbar" class="fixed top-0 left-0 w-full z-50 transition-all duration-500 bg-transparent border-b border-transparent py-3 sm:py-4 md:py-6 px-3.5 sm:px-6 md:px-12">
     <div class="max-w-7xl mx-auto flex items-center justify-between">
       
       <!-- Brand Logo / Wordmark -->
-      <a href="index.html" class="group flex items-center gap-3.5 shrink-0">
-        <div class="w-10 h-10 rounded-full border border-[#D4AF37]/50 p-1 flex items-center justify-center bg-[#10211B] group-hover:border-[#E6C875] transition-colors shadow-lg shrink-0">
-          <span class="font-serif-luxury text-xl font-bold text-[#E6C875]">SK</span>
+      <a href="index.html" class="group flex items-center gap-2.5 sm:gap-3.5 shrink-0">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-[#D4AF37]/50 p-1 flex items-center justify-center bg-[#10211B] group-hover:border-[#E6C875] transition-colors shadow-lg shrink-0">
+          <span class="font-serif-luxury text-lg sm:text-xl font-bold text-[#E6C875]">SK</span>
         </div>
         <div>
-          <span class="block font-serif-luxury text-xl md:text-2xl font-bold tracking-wider text-white group-hover:text-[#E6C875] transition-colors whitespace-nowrap">
+          <span class="block font-serif-luxury text-lg sm:text-xl md:text-2xl font-bold tracking-wider text-white group-hover:text-[#E6C875] transition-colors whitespace-nowrap">
             SRI KANDAN VILLAS
           </span>
-          <span class="block text-[9px] uppercase tracking-[0.25em] text-[#D4AF37] font-semibold whitespace-nowrap">
+          <span class="block text-[8px] sm:text-[9px] uppercase tracking-normal sm:tracking-[0.25em] text-[#D4AF37] font-semibold truncate max-w-[190px] xs:max-w-none whitespace-nowrap">
             Tamil & South Indian Cuisine · Veg & Non-Veg
           </span>
         </div>
@@ -412,8 +412,93 @@
           </div>
         </div>
 
-        <!-- Food Menu Grid -->
-        <div id="food-menu-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+        <!-- Food Menu Grid (with 6 shimmer placeholders for zero CLS on desktop & tablet) -->
+        <div id="food-menu-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div class="menu-card bg-[#0D1F18] border border-neutral-800/80 rounded-2xl overflow-hidden shadow-lg flex flex-col justify-between">
+            <div class="skeleton h-60 w-full"></div>
+            <div class="p-6 space-y-3 flex-1 flex flex-col justify-between">
+              <div class="space-y-2">
+                <div class="skeleton h-6 w-3/4 rounded-md"></div>
+                <div class="skeleton h-4 w-full rounded-md"></div>
+                <div class="skeleton h-4 w-2/3 rounded-md"></div>
+              </div>
+              <div class="pt-4 border-t border-neutral-800/80 flex items-center justify-between">
+                <div class="skeleton h-7 w-24 rounded-lg"></div>
+                <div class="skeleton h-7 w-28 rounded-full"></div>
+              </div>
+            </div>
+          </div>
+          <div class="menu-card bg-[#0D1F18] border border-neutral-800/80 rounded-2xl overflow-hidden shadow-lg flex flex-col justify-between">
+            <div class="skeleton h-60 w-full"></div>
+            <div class="p-6 space-y-3 flex-1 flex flex-col justify-between">
+              <div class="space-y-2">
+                <div class="skeleton h-6 w-3/4 rounded-md"></div>
+                <div class="skeleton h-4 w-full rounded-md"></div>
+                <div class="skeleton h-4 w-2/3 rounded-md"></div>
+              </div>
+              <div class="pt-4 border-t border-neutral-800/80 flex items-center justify-between">
+                <div class="skeleton h-7 w-24 rounded-lg"></div>
+                <div class="skeleton h-7 w-28 rounded-full"></div>
+              </div>
+            </div>
+          </div>
+          <div class="menu-card bg-[#0D1F18] border border-neutral-800/80 rounded-2xl overflow-hidden shadow-lg flex flex-col justify-between">
+            <div class="skeleton h-60 w-full"></div>
+            <div class="p-6 space-y-3 flex-1 flex flex-col justify-between">
+              <div class="space-y-2">
+                <div class="skeleton h-6 w-3/4 rounded-md"></div>
+                <div class="skeleton h-4 w-full rounded-md"></div>
+                <div class="skeleton h-4 w-2/3 rounded-md"></div>
+              </div>
+              <div class="pt-4 border-t border-neutral-800/80 flex items-center justify-between">
+                <div class="skeleton h-7 w-24 rounded-lg"></div>
+                <div class="skeleton h-7 w-28 rounded-full"></div>
+              </div>
+            </div>
+          </div>
+          <div class="menu-card bg-[#0D1F18] border border-neutral-800/80 rounded-2xl overflow-hidden shadow-lg flex flex-col justify-between">
+            <div class="skeleton h-60 w-full"></div>
+            <div class="p-6 space-y-3 flex-1 flex flex-col justify-between">
+              <div class="space-y-2">
+                <div class="skeleton h-6 w-3/4 rounded-md"></div>
+                <div class="skeleton h-4 w-full rounded-md"></div>
+                <div class="skeleton h-4 w-2/3 rounded-md"></div>
+              </div>
+              <div class="pt-4 border-t border-neutral-800/80 flex items-center justify-between">
+                <div class="skeleton h-7 w-24 rounded-lg"></div>
+                <div class="skeleton h-7 w-28 rounded-full"></div>
+              </div>
+            </div>
+          </div>
+          <div class="menu-card bg-[#0D1F18] border border-neutral-800/80 rounded-2xl overflow-hidden shadow-lg flex flex-col justify-between">
+            <div class="skeleton h-60 w-full"></div>
+            <div class="p-6 space-y-3 flex-1 flex flex-col justify-between">
+              <div class="space-y-2">
+                <div class="skeleton h-6 w-3/4 rounded-md"></div>
+                <div class="skeleton h-4 w-full rounded-md"></div>
+                <div class="skeleton h-4 w-2/3 rounded-md"></div>
+              </div>
+              <div class="pt-4 border-t border-neutral-800/80 flex items-center justify-between">
+                <div class="skeleton h-7 w-24 rounded-lg"></div>
+                <div class="skeleton h-7 w-28 rounded-full"></div>
+              </div>
+            </div>
+          </div>
+          <div class="menu-card bg-[#0D1F18] border border-neutral-800/80 rounded-2xl overflow-hidden shadow-lg flex flex-col justify-between">
+            <div class="skeleton h-60 w-full"></div>
+            <div class="p-6 space-y-3 flex-1 flex flex-col justify-between">
+              <div class="space-y-2">
+                <div class="skeleton h-6 w-3/4 rounded-md"></div>
+                <div class="skeleton h-4 w-full rounded-md"></div>
+                <div class="skeleton h-4 w-2/3 rounded-md"></div>
+              </div>
+              <div class="pt-4 border-t border-neutral-800/80 flex items-center justify-between">
+                <div class="skeleton h-7 w-24 rounded-lg"></div>
+                <div class="skeleton h-7 w-28 rounded-full"></div>
+              </div>
+            </div>
+          </div>
+        </div>
 
         <!-- Expand / Collapse Full Menu CTA -->
         <div class="text-center pt-8">

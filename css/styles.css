@@ -22,29 +22,41 @@
   --color-border: rgba(212, 175, 55, 0.18);
 }
 
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
 html {
+  -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
   background-color: var(--color-dark-bg);
   color: var(--color-text-main);
   font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
-  /* Prevent horizontal scroll bounce on mobile */
-  overflow-x: hidden;
+  /* Prevent horizontal scroll bounce on all devices without breaking position:sticky */
+  overflow-x: clip;
 }
 
 body {
-  overflow-x: hidden;
+  min-width: 320px;
+  width: 100%;
+  margin: 0;
+  overflow-x: clip;
   /* Prevent content shift from scrollbar appearing/disappearing */
   scrollbar-gutter: stable;
 }
 
-/* Prevent all images from causing layout shift by ensuring they
-   stay within their containers */
-img {
+/* Universal responsive media handling */
+img, picture, video, canvas, svg {
   max-width: 100%;
   height: auto;
   display: block;
+}
+
+iframe {
+  max-width: 100%;
+  border: 0;
 }
 
 /* Fixed-aspect image wrappers prevent CLS when images load */
@@ -253,32 +265,125 @@ img {
 }
 
 /* ===================================================================
-   MOBILE PERFORMANCE FIXES — prevent layout shift & scroll jank
+   UNIVERSAL RESPONSIVE ENGINE (Phones, Tablets, Laptops, 4K Desktops)
    =================================================================== */
 
-/* Stop mobile jitter caused by fixed/sticky + transform on scroll */
-@media (max-width: 768px) {
-  /* Disable Ken-Burns on mobile to eliminate hero jitter */
-  .animate-kenburns {
-    animation: none;
-    transform: scale(1.04);
-  }
-
-  /* Smooth scroll without Tailwind scroll-smooth which can jank on mobile */
-  html {
-    scroll-behavior: auto;
-  }
-
-  /* Prevent sticky category bar from triggering layout recalc on scroll */
+/* --- 1. Touch & Pointer Hardware Optimizations --- */
+@media (pointer: coarse) {
+  /* Touch devices (phones & tablets): optimize for touch scrolling & GPU layers */
   .sticky {
     -webkit-transform: translateZ(0);
     transform: translateZ(0);
   }
-
-  /* Prevent touch-scroll jitter from large blur backgrounds */
   [class*="blur-"] {
     filter: none !important;
   }
+  button, 
+  a.nav-link, 
+  .mobile-nav-link,
+  .lang-btn, 
+  input, 
+  select, 
+  textarea {
+    min-height: 44px; /* Standard Apple & Android touch target */
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  /* Mouse & Desktop devices: enable interactive micro-animations */
+  .card-hover-lift {
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .card-hover-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 32px -8px rgba(0, 0, 0, 0.5);
+  }
+}
+
+/* --- 2. Fluid Responsive Heading & Typography Clamping --- */
+.hero-headline,
+h1 {
+  font-size: clamp(2rem, 5vw + 0.5rem, 4.75rem) !important;
+  line-height: 1.1 !important;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+h2 {
+  font-size: clamp(1.6rem, 3.5vw + 0.25rem, 3rem);
+  line-height: 1.2;
+}
+
+/* --- 3. Extra Small Phones (<= 360px: iPhone SE, Galaxy Fold cover) --- */
+@media (max-width: 360px) {
+  .hero-headline {
+    font-size: 1.85rem !important;
+  }
+  header#main-navbar {
+    padding-left: 0.75rem !important;
+    padding-right: 0.75rem !important;
+  }
+  section {
+    padding-left: 0.75rem !important;
+    padding-right: 0.75rem !important;
+  }
+}
+
+/* --- 4. Mobile Phones (<= 768px) Performance Tuning --- */
+@media (max-width: 768px) {
+  .animate-kenburns {
+    animation: none;
+    transform: scale(1.04);
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* --- 5. Tablets & Foldables (768px to 1024px: iPad, Galaxy Tab) --- */
+@media (min-width: 768px) and (max-width: 1024px) {
+  .food-step-card {
+    padding: 1.5rem !important;
+  }
+  #food-menu-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 1.5rem !important;
+  }
+  #dynamic-reviews-container {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 1.25rem !important;
+  }
+}
+
+/* --- 6. Large Displays & 4K (> 1440px / 1920px) --- */
+@media (min-width: 1920px) {
+  .max-w-7xl {
+    max-width: 1536px;
+  }
+  .max-w-5xl {
+    max-width: 1200px;
+  }
+}
+
+/* --- 7. Safe Area Insets (Notches, Dynamic Island, Home Indicator) --- */
+.safe-area-top {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+.safe-area-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+.pwa-standalone #main-navbar {
+  padding-top: max(1.25rem, calc(env(safe-area-inset-top, 0px) + 0.5rem));
+}
+.pwa-standalone footer {
+  padding-bottom: max(3rem, calc(env(safe-area-inset-bottom, 0px) + 2rem));
+}
+
+/* --- 8. Modals Touch Scroll on All Mobile & Tablet Screens --- */
+#reservation-modal > div,
+#dish-lightbox > div {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
 }
 
 /* Skeleton loader for menu items loading from SheetDB */
@@ -308,66 +413,6 @@ img {
   background-size: 400px 100%;
   animation: shimmer 1.4s ease-in-out infinite;
   border-radius: 0.5rem;
-}
-
-/* ===================================================================
-   RESPONSIVE DESIGN & PWA DISPLAY ENHANCEMENTS (Mobile, Tablet, Desktop)
-   =================================================================== */
-
-/* Safe area support for iOS / Android notches and gestures */
-.safe-area-top {
-  padding-top: env(safe-area-inset-top, 0px);
-}
-
-.safe-area-bottom {
-  padding-bottom: env(safe-area-inset-bottom, 0px);
-}
-
-/* Standalone PWA adjustments when launched from home screen */
-.pwa-standalone #main-navbar {
-  padding-top: max(1.25rem, calc(env(safe-area-inset-top, 0px) + 0.5rem));
-}
-
-.pwa-standalone footer {
-  padding-bottom: max(3rem, calc(env(safe-area-inset-bottom, 0px) + 2rem));
-}
-
-/* Touch friendly minimum tap targets */
-@media (pointer: coarse) {
-  button, 
-  a.nav-link, 
-  .mobile-nav-link,
-  .lang-btn, 
-  input, 
-  select, 
-  textarea {
-    min-height: 42px;
-  }
-}
-
-/* Smooth modal touch scrolling on mobile and tablets */
-#reservation-modal > div,
-#dish-lightbox > div {
-  -webkit-overflow-scrolling: touch;
-  overscroll-behavior: contain;
-}
-
-/* Tablet & Mobile responsive card adjustments */
-@media (max-width: 1024px) {
-  .food-step-card {
-    padding: 1.5rem !important;
-  }
-}
-
-@media (max-width: 640px) {
-  .hero-headline {
-    font-size: 2.25rem !important;
-    line-height: 1.15 !important;
-  }
-  
-  .font-serif-luxury {
-    letter-spacing: -0.01em;
-  }
 }
 
 /* Mobile Food App (Uber Eats Style) UI Utilities */
