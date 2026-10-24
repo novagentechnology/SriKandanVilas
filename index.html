@@ -77,7 +77,7 @@
   <!-- Custom Luxury Stylesheet -->
   <link rel="stylesheet" href="css/styles.css" />
 </head>
-<body class="bg-[#0A1612] text-[#FAF7F0] selection:bg-[#D4AF37] selection:text-[#0A1612] overflow-x-hidden">
+<body class="bg-[#0A1612] text-[#FAF7F0] selection:bg-[#D4AF37] selection:text-[#0A1612]">
 
   <!-- 1. STICKY LUXURY NAVIGATION -->
   <header id="main-navbar" class="fixed top-0 left-0 w-full z-50 transition-all duration-500 bg-transparent border-b border-transparent py-4 md:py-6 px-6 md:px-12">
@@ -225,11 +225,16 @@
 
   <!-- 2. CINEMATIC HERO SECTION -->
   <section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
-    <div class="absolute inset-0 z-0">
+    <div class="absolute inset-0 z-0 overflow-hidden">
       <img 
         src="https://lh3.googleusercontent.com/d/1bwNBOVfVVT01uyUzPxja81g0uH_XRgJA" 
         alt="Kandan Villas Sanctuary Atmosphere" 
         class="w-full h-full object-cover animate-kenburns opacity-60"
+        loading="eager"
+        decoding="async"
+        fetchpriority="high"
+        width="1920"
+        height="1080"
       />
       <div class="absolute inset-0 bg-gradient-to-t from-[#0A1612] via-[#0A1612]/60 to-[#0A1612]/40"></div>
       <div class="absolute inset-0 bg-grain pointer-events-none"></div>
@@ -321,6 +326,10 @@
               src="https://lh3.googleusercontent.com/d/1RtR5QBV-0t9_5cYCZTXxhGX6VrPGK__z" 
               alt="Kandan Villas Sanctuary Culinary Heritage" 
               class="w-full h-[420px] md:h-[480px] object-cover transition-transform duration-700 group-hover:scale-105"
+              loading="lazy"
+              decoding="async"
+              width="600"
+              height="480"
             />
           </div>
           <div class="col-span-4 space-y-4">
@@ -329,6 +338,10 @@
                 src="https://lh3.googleusercontent.com/d/1H0W6lMQ6qGMf9EALkHPaJODiB-zfKiRX" 
                 alt="Heritage Cuisine" 
                 class="w-full h-[200px] md:h-[230px] object-cover transition-transform duration-700 group-hover:scale-105"
+                loading="lazy"
+                decoding="async"
+                width="300"
+                height="230"
               />
             </div>
             <div class="overflow-hidden rounded-2xl border border-neutral-800 shadow-xl group">
@@ -336,6 +349,10 @@
                 src="https://lh3.googleusercontent.com/d/1j9WEN7YlYQDKgc95FT2PfIbD7WEKtYoo" 
                 alt="Traditional Filter Coffee" 
                 class="w-full h-[200px] md:h-[230px] object-cover transition-transform duration-700 group-hover:scale-105"
+                loading="lazy"
+                decoding="async"
+                width="300"
+                height="230"
               />
             </div>
           </div>

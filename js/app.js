@@ -2122,8 +2122,24 @@
       renderDishes();
     };
 
+    // Show skeleton rows immediately while data loads from SheetDB
+    function renderSkeletons(count = 6) {
+      if (!foodListContainer) return;
+      foodListContainer.innerHTML = Array.from({length: count}).map(() => `
+        <div class="flex items-start justify-between gap-3 px-4 py-4 border-b border-gray-100">
+          <div class="flex-1 space-y-2 py-1">
+            <div class="skeleton-white h-4 w-3/4 rounded-md"></div>
+            <div class="skeleton-white h-3 w-1/3 rounded-md"></div>
+            <div class="skeleton-white h-3 w-full rounded-md"></div>
+            <div class="skeleton-white h-3 w-5/6 rounded-md"></div>
+          </div>
+          <div class="skeleton-white w-24 h-24 rounded-2xl shrink-0"></div>
+        </div>
+      `).join('');
+    }
+
     renderCategoriesBar();
-    renderDishes();
+    renderSkeletons(); // show instantly, replaced when sheet data arrives
     updateCartUI();
   }
 

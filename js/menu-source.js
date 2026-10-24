@@ -1,4 +1,4 @@
-/* Public menu reads only. One request shared by all menu views. */
+﻿/* Public menu reads only. One request shared by all menu views. */
 (function (root) {
   'use strict';
   const fallbackImage = 'images/menu-placeholder.svg';
@@ -59,10 +59,10 @@
       const timeout = setTimeout(() => controller.abort(), 10000);
       try {
         const configuredUrl = root.MENU_DATA?.RESTAURANT_CONFIG?.sheetDbApiUrl || '';
-        let response = await fetch(configuredUrl,{method:'GET',cache:'no-store',signal:controller.signal});
+        let response = await fetch(configuredUrl,{method:'GET',cache:'force-cache',signal:controller.signal});
         if (!response.ok && response.status === 404 && configuredUrl.includes('?sheet=')) {
           const fallbackUrl = configuredUrl.split('?')[0];
-          const fallbackRes = await fetch(fallbackUrl,{method:'GET',cache:'no-store',signal:controller.signal});
+          const fallbackRes = await fetch(fallbackUrl,{method:'GET',cache:'force-cache',signal:controller.signal});
           if (fallbackRes.ok) response = fallbackRes;
         }
         if (!response.ok) throw new Error('Menu HTTP '+response.status);
@@ -79,3 +79,4 @@
   }
   root.MenuSource = {load,normalize,escape,image,fallbackImage};
 })(typeof window !== 'undefined' ? window : globalThis);
+
