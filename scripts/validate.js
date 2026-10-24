@@ -67,7 +67,7 @@ jsFiles.forEach((file) => {
 
 // 2. Validate Core HTML Pages
 console.log('\n--- 2. Validating Core HTML Pages ---');
-const htmlPages = ['index.html', 'menu.html', 'gallery.html'];
+const htmlPages = ['index.html', 'menu.html', 'gallery.html', 'admin.html'];
 htmlPages.forEach((file) => {
   if (fs.existsSync(file)) {
     const stat = fs.statSync(file);
