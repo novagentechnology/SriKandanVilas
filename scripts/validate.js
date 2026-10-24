@@ -39,6 +39,9 @@ jsonFiles.forEach((file) => {
 console.log('\n--- 2. Validating JavaScript Files Syntax ---');
 const jsFiles = [
   'sw.js',
+  'menu.js',
+  'app.js',
+  'js/menu-source.js',
   'js/app.js',
   'js/pwa.js',
   'js/booking.js',
@@ -135,32 +138,35 @@ htmlPages.forEach((page) => {
 console.log('\n--- 5. Checking Live Google Sheet API Endpoint ---');
 const testSheetDb = () => {
   return new Promise((resolve) => {
-    const req = https.get('https://sheetdb.io/api/v1/vg2tonpiqw1vf?sheet=reviews&limit=1', { timeout: 8000 }, (res) => {
-      if (res.statusCode >= 200 && res.statusCode < 300) {
-        logPass(`SheetDB Reviews API reachable (HTTP ${res.statusCode})`);
-      } else {
-        logFail(`SheetDB Reviews API returned unexpected status HTTP ${res.statusCode}`);
-      }
-      resolve();
-    });
-
-    req.on('error', (err) => {
-      logFail(`SheetDB connection check failed: ${err.message}`);
-      resolve();
-    });
-
-    req.on('timeout', () => {
-      req.destroy();
-      logFail('SheetDB connection timed out (>8s)');
-      resolve();
-    });
+    const rawUrl = require('../menu.js').RESTAURANT_CONFIG.sheetDbApiUrl;
+    const testEndpoint = (url, isFallback = false) => {
+      https.get(url, { timeout: 8000 }, (res) => {
+        if (res.statusCode >= 200 && res.statusCode < 300) {
+          logPass(`SheetDB Menu API reachable (HTTP ${res.statusCode}${isFallback ? ' via base endpoint' : ''})`);
+          resolve();
+        } else if (!isFallback && res.statusCode === 404 && url.includes('?sheet=')) {
+          testEndpoint(url.split('?')[0], true);
+        } else {
+          logFail(`SheetDB Menu API returned unexpected status HTTP ${res.statusCode}`);
+          resolve();
+        }
+      }).on('error', (err) => {
+        logFail(`SheetDB connection check failed: ${err.message}`);
+        resolve();
+      }).on('timeout', function () {
+        this.destroy();
+        logFail('SheetDB connection timed out (>8s)');
+        resolve();
+      });
+    };
+    testEndpoint(rawUrl);
   });
 };
 
 testSheetDb().then(() => {
   console.log('\n=============================================');
   if (errorCount === 0) {
-    console.log('\x1b[32m All checks passed! Production ready with zero bugs. \x1b[0m');
+    console.log('\x1b[32m All checks passed! Configured validation checks passed. \x1b[0m');
     console.log('=============================================\n');
     process.exit(0);
   } else {

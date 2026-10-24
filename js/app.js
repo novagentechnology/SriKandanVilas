@@ -21,8 +21,8 @@
     pickMeUrl: "https://pickme-app-sl.onelink.me/Fore/xlpguh0n",
     directWhatsAppUrl: "https://wa.me/94775124170?text=Hello%20Sri%20Kandan%20Villas%2C%20I%20would%20like%20to%20place%20a%20takeout%20%2F%20direct%20food%20order.",
     coordinates: { lat: 6.7725, lng: 79.8912 },
-    sheetDbApiUrl: "https://sheetdb.io/api/v1/vg2tonpiqw1vf",
-    sheetDbSheetName: "customers",
+    sheetDbApiUrl: "https://sheetdb.io/api/v1/bn6f6pggiikm5",
+    sheetDbSheetName: "loyalty",
     sheetDbReviewsSheetName: "reviews",
     sheetDbMenuSheetName: "menu",
     googleRating: 4.9,
@@ -631,7 +631,7 @@
               <img 
                 src="${step.image}" 
                 alt="${title}" 
-                loading="lazy" 
+                loading="lazy" onerror="this.onerror=null;this.src='images/menu-placeholder.svg'" 
                 class="w-full h-64 sm:h-80 md:h-[380px] object-cover transition-transform duration-700 group-hover:scale-105"
               />
               <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
@@ -701,72 +701,32 @@
   let currentMenuItems = [];
 
   // Fetch Menu Items from Google Sheet via SheetDB
+  const menuEscape = value => window.MenuSource.escape(value);
+  let menuStatus = 'Loading menu?';
   async function loadMenu() {
-    try {
-      const response = await fetch('https://sheetdb.io/api/v1/vg2tonpiqw1vf?sheet=menu&_t=' + Date.now(), {
-        cache: 'no-store'
-      });
-      const menuData = await response.json();
-      console.log('Fetched menuData from SheetDB:', menuData);
+    const status = document.getElementById('menu-source-status') || document.createElement('p');
+    status.id = 'menu-source-status';
+    status.setAttribute('role', 'status');
+    status.className = 'text-center text-sm py-3';
+    const host = document.getElementById('food-menu-grid') || document.getElementById('mobile-food-list');
+    if (host && !status.parentNode) host.before(status);
+    status.textContent = menuStatus;
+    const result = await window.MenuSource.load();
+    currentMenuItems = result.items;
+    menuStatus = result.source === 'invalid' ? 'Menu rows have invalid names or prices. Please contact the restaurant.' : result.source === 'fallback' ? 'Live menu unavailable. Showing menu poster prices; please confirm availability.' : (result.items.length ? '' : 'No menu items available.');
+    status.textContent = menuStatus;
+    renderFoodMenu();
+    renderMenuDetail();
+    window.updateMobileMenuWithSheet?.(currentMenuItems);
+  }
 
-      if (Array.isArray(menuData) && menuData.length > 0) {
-        const catMap = {
-          dosas: { en: "Dosas", ta: "தோசை", si: "තෝසේ" },
-          'non-veg-dosas': { en: "Non-Veg Dosas", ta: "அசைவ தோசை", si: "තෝසේ වර්ග" },
-          breakfast: { en: "Breads & Starters", ta: "காலை உணவு", si: "උදෑසන ආහාර" },
-          'breads-starters': { en: "Breads & Starters", ta: "சிற்றுண்டிகள்", si: "ආරම්භක ආහාර" },
-          feasts: { en: "Meals & Rice", ta: "சாப்பாடு", si: "බත් සහ ව්‍යංජන" },
-          curries: { en: "Curries", ta: "கறிகள்", si: "ව්‍යංජන" },
-          'fried-rice': { en: "Nasi & Fried Rice", ta: "வறுத்த சோறு", si: "ෆ්‍රයිඩ් රයිස්" },
-          'koththu-noodles': { en: "Koththu & Noodles", ta: "கொத்து ரொட்டி", si: "කොත්තු" },
-          beverages: { en: "Drinks & Desserts", ta: "பானங்கள்", si: "බීම සහ අතුරුපස" }
-        };
-
-        const defaultImages = {
-          dosas: 'images/ghee_dosa.jpg',
-          'non-veg-dosas': 'images/chicken_keema_dosa.jpg',
-          breakfast: 'images/idli_vada.jpg',
-          'breads-starters': 'images/idli_vada.jpg',
-          feasts: 'images/story_feast.jpg',
-          curries: 'images/gallery_koththu.jpg',
-          'fried-rice': 'images/story_feast.jpg',
-          'koththu-noodles': 'images/gallery_koththu.jpg',
-          beverages: 'images/filter_coffee.jpg'
-        };
-
-        const validItems = menuData
-          .filter((row) => row.name && String(row.name).trim() !== '')
-          .map((row, idx) => {
-            const rawCat = (row.category || 'dosas').toLowerCase().trim();
-            const rawPrice = String(row.price || '').trim();
-            const formattedPrice = rawPrice.startsWith('LKR') ? rawPrice : (rawPrice ? `LKR ${rawPrice}` : 'LKR 950');
-
-            return {
-              id: row.id || `sheet-item-${idx}`,
-              name: row.name,
-              tamilName: row.tamil_name || row.name,
-              sinhalaName: row.sinhala_name || row.name,
-              category: rawCat,
-              categoryLabel: catMap[rawCat] || { en: "Special", ta: "சிறப்பு", si: "විශේෂ" },
-              priceFormatted: formattedPrice,
-              isVeg: row.is_veg !== undefined ? (String(row.is_veg).toLowerCase() === 'true' || String(row.is_veg) === '1') : true,
-              image: (row.image_url && String(row.image_url).trim() !== '') ? row.image_url.trim() : (defaultImages[rawCat] || 'images/ghee_dosa.jpg'),
-              description: {
-                en: row.description || 'Prepared fresh daily with authentic ingredients and traditional spices.',
-                ta: row.description_ta || row.description || 'சுவையான பாரம்பரிய உணவு.',
-                si: row.description_si || row.description || 'නැවුම් රසවත් ආහාරයක්.'
-              }
-            };
-          });
-
-        if (validItems.length > 0) {
-          currentMenuItems = validItems;
-          renderFoodMenu();
-        }
-      }
-    } catch (error) {
-      console.warn('Notice: Using default menu items, error fetching from SheetDB:', error);
-    }
+  function renderMenuDetail() {
+    const host = document.getElementById('menu-detail');
+    if (!host) return;
+    const requested = new URLSearchParams(location.search).get('item');
+    const item = currentMenuItems.find(i => i.id === requested) || (!requested ? currentMenuItems[0] : null);
+    if (!item) { host.textContent = 'Menu item unavailable. Return to the live menu for current dishes.'; return; }
+    host.innerHTML = `<img class="w-full rounded-2xl" loading="lazy" src="${menuEscape(item.image)}" onerror="this.onerror=null;this.src='images/menu-placeholder.svg'" alt="${menuEscape(item.name)}"><div class="space-y-4"><h1 class="font-serif text-3xl">${menuEscape(item.name)}</h1>${item.tamilName ? `<p>${menuEscape(item.tamilName)}</p>` : ''}<p>${menuEscape(item.priceFormatted)} ${menuEscape(item.portion)}</p><p>${item.isVeg ? 'Vegetarian' : 'Non-Vegetarian'}</p>${item.description.en ? `<p>${menuEscape(item.description.en)}</p>` : ''}<a class="btn-whatsapp rounded-xl px-6 py-3 inline-block" target="_blank" rel="noopener" href="https://wa.me/${window.MENU_DATA.RESTAURANT_CONFIG.whatsappNumber}?text=${encodeURIComponent(`Hello, I would like to order ${item.name} ${item.portion} (${item.priceFormatted}).`)}">Order on WhatsApp</a></div>`;
   }
 
   function initFoodExplorer() {
@@ -801,7 +761,7 @@
     }
 
     // Show loading state first, then load from Google Sheet
-    loadMenu();
+    if (document.getElementById('food-menu-grid') || document.getElementById('mobile-food-list') || document.getElementById('menu-detail')) loadMenu();
   }
 
   function renderFoodMenu() {
@@ -812,7 +772,7 @@
     const lang = getLanguage();
     let filtered = currentMenuItems;
     if (activeCategory !== 'all') {
-      filtered = currentMenuItems.filter((item) => item.category === activeCategory);
+      filtered = currentMenuItems.filter((item) => item.category === ({breakfast:'breads-starters',feasts:'meals-rice',dosas:'non-veg-dosas'}[activeCategory] || activeCategory));
     }
 
     const itemsToShow = isMenuExpanded ? filtered : filtered.slice(0, 6);
@@ -822,17 +782,17 @@
     }
 
     container.innerHTML = itemsToShow.map((item) => {
-      const title = lang === 'ta' ? item.tamilName : (lang === 'si' ? item.sinhalaName : item.name);
-      const desc = item.description[lang] || item.description.en;
-      const catLabel = item.categoryLabel[lang] || item.categoryLabel.en;
+      const title = menuEscape((lang === 'ta' ? item.tamilName : (lang === 'si' ? item.sinhalaName : item.name)) || item.name);
+      const desc = menuEscape(item.description[lang] || item.description.en);
+      const catLabel = menuEscape(item.categoryLabel[lang] || item.categoryLabel.en);
 
       return `
         <div class="menu-card group relative bg-[#0D1F18] border border-neutral-800/80 rounded-2xl overflow-hidden hover:border-[#D4AF37]/50 transition-all duration-500 hover:-translate-y-1 shadow-lg hover:shadow-2xl flex flex-col justify-between">
           <div class="relative h-60 overflow-hidden">
             <img 
-              src="${item.image}" 
-              alt="${item.name}" 
-              loading="lazy"
+              src="${menuEscape(item.image)}" 
+              alt="${menuEscape(item.name)}" 
+              loading="lazy" onerror="this.onerror=null;this.src='images/menu-placeholder.svg'"
               class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
             />
             <div class="absolute inset-0 bg-gradient-to-t from-[#0D1F18] via-transparent to-transparent opacity-80"></div>
@@ -860,7 +820,7 @@
           <div class="p-6 flex-1 flex flex-col justify-between">
             <div>
               <h3 class="font-serif-luxury text-2xl text-white group-hover:text-[#DFC07D] transition-colors mb-2">
-                ${title}
+                ${title} ${menuEscape(item.portion)}
               </h3>
               <p class="text-neutral-400 text-sm leading-relaxed mb-4 font-light">
                 ${desc}
@@ -869,14 +829,14 @@
 
             <div class="pt-4 border-t border-neutral-800/80 flex items-center justify-between gap-2 flex-wrap">
               <a 
-                href="https://wa.me/94775124170?text=${encodeURIComponent(`Hello Sri Kandan Villas, I would like to order: ${item.name} (${item.priceFormatted}). Please confirm availability and delivery.`)}" 
+                href="https://wa.me/94775124170?text=${encodeURIComponent(`Hello Sri Kandan Villas, I would like to order: ${item.name} ${item.portion || ''} (${item.priceFormatted}). Please confirm availability and delivery.`)}" 
                 target="_blank" 
                 rel="noopener noreferrer" 
                 class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#E6C875] text-[#0A1612] font-bold text-xs uppercase tracking-wider shadow-md hover:scale-105 transition-all flex items-center gap-1.5 whitespace-nowrap">
                 <span>💬 Order on WhatsApp</span>
               </a>
               <a 
-                href="menu.html?item=${item.id}" 
+                href="menu.html?item=${menuEscape(item.id)}" 
                 class="inline-flex items-center gap-1.5 text-xs uppercase tracking-wider text-[#D4AF37] font-semibold hover:text-white transition-colors">
                 <span>Details</span>
                 <svg class="w-3.5 h-3.5 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -916,7 +876,7 @@
               <img 
                 src="${exp.image}" 
                 alt="${exp.title.en}" 
-                loading="lazy" 
+                loading="lazy" onerror="this.onerror=null;this.src='images/menu-placeholder.svg'" 
                 class="w-full h-80 md:h-[420px] object-cover transition-transform duration-700 group-hover:scale-105"
               />
               <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
@@ -1063,9 +1023,9 @@
         data-gallery-idx="${idx}"
         class="${item.spanClass || 'sm:col-span-1 lg:col-span-4 lg:row-span-1'} gallery-item group relative overflow-hidden rounded-2xl cursor-pointer bg-[#0D1F18] border border-neutral-800 shadow-xl transition-all duration-500 hover:border-[#D4AF37]/60 hover:shadow-2xl">
         <img 
-          src="${item.image}" 
+          src="${menuEscape(item.image)}" 
           alt="${item.title.en}" 
-          loading="lazy" 
+          loading="lazy" onerror="this.onerror=null;this.src='images/menu-placeholder.svg'" 
           class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
         />
         <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
@@ -1440,82 +1400,40 @@
       if (btnSpinner) btnSpinner.classList.remove('hidden');
       if (btnText) btnText.textContent = 'Enrolling in Club...';
 
-      // 1. Save locally to guarantee zero data loss
+      // Save loyalty signup to Google Sheet via SheetDB
+      const loyaltySheetName = RESTAURANT_INFO.sheetDbSheetName || 'loyalty';
+      const LOYALTY_SHEET_URL = `${RESTAURANT_INFO.sheetDbApiUrl || 'https://sheetdb.io/api/v1/bn6f6pggiikm5'}?sheet=${encodeURIComponent(loyaltySheetName)}`;
+      try {
+        await fetch(LOYALTY_SHEET_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({
+            data: [{
+              name: name,
+              phone: formattedPhone,
+              signup_date: signupDate
+            }]
+          })
+        });
+      } catch (err) {
+        console.warn('Could not save loyalty signup to Google Sheet:', err.message);
+      }
+
+      // Local storage backup
       try {
         const stored = JSON.parse(localStorage.getItem('sri_kandan_loyalty_members') || '[]');
-        stored.push({
-          name: name,
-          phone: formattedPhone,
-          signup_date: signupDate,
-          sheet: RESTAURANT_INFO.sheetDbSheetName || 'customers'
-        });
+        stored.push({ name, phone: formattedPhone, signup_date: signupDate });
         localStorage.setItem('sri_kandan_loyalty_members', JSON.stringify(stored));
-      } catch (err) {
-        console.warn('LocalStorage save error:', err);
-      }
+      } catch (_) {}
 
-      // 2. Submit to SheetDB (Google Sheets)
-      const sheetDbUrl = RESTAURANT_INFO.sheetDbApiUrl || 'https://sheetdb.io/api/v1/vg2tonpiqw1vf';
-      let sheetName = RESTAURANT_INFO.sheetDbSheetName || 'customers';
+      if (submitBtn) submitBtn.disabled = false;
+      if (btnSpinner) btnSpinner.classList.add('hidden');
+      if (btnText) btnText.textContent = 'Join Offers Club & Unlock Rewards';
+      form.reset();
+      closeLoyaltyFormModal();
+      openSuccessModal(name, formattedPhone);
 
-      // Auto-detect matching sheet tab if user created it under a related name
-      try {
-        const sheetsCheck = await fetch(`${sheetDbUrl}/sheets`, { cache: 'no-store' });
-        if (sheetsCheck.ok) {
-          const sheetsInfo = await sheetsCheck.json();
-          const sheetsList = sheetsInfo.sheets || [];
-          const match = sheetsList.find(s => ['customers', 'Customers', 'loyalty', 'Loyalty', 'SriKandanVillas_Customers'].includes(s));
-          if (match) sheetName = match;
-        }
-      } catch (e) {
-        // Continue with default sheetName
-      }
 
-      const fullEndpoint = `${sheetDbUrl}?sheet=${encodeURIComponent(sheetName)}`;
-      const displayDate = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
-
-      const postData = {
-        data: [
-          {
-            name: name,
-            phone: formattedPhone,
-            date: displayDate,
-            signup_date: signupDate
-          }
-        ]
-      };
-
-      try {
-        const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 6000);
-
-        const response = await fetch(fullEndpoint, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Accept': 'application/json'
-          },
-          body: JSON.stringify(postData),
-          signal: controller.signal
-        });
-        clearTimeout(timeoutId);
-
-        if (response.ok) {
-          console.log(`Successfully saved customer loyalty to Google Sheet tab: ${sheetName}`);
-        } else {
-          console.warn('SheetDB customer response code:', response.status);
-        }
-      } catch (networkErr) {
-        console.info('SheetDB notice (stored in local backup):', networkErr.message);
-      } finally {
-        if (submitBtn) submitBtn.disabled = false;
-        if (btnSpinner) btnSpinner.classList.add('hidden');
-        if (btnText) btnText.textContent = 'Join Offers Club & Unlock Rewards';
-
-        form.reset();
-        closeLoyaltyFormModal();
-        openSuccessModal(name, formattedPhone);
-      }
     });
   }
 
@@ -1549,7 +1467,8 @@
     };
 
     // SheetDB endpoint for reviews sheet
-    const REVIEWS_SHEET_URL = 'https://sheetdb.io/api/v1/vg2tonpiqw1vf?sheet=reviews';
+    const reviewsSheetName = RESTAURANT_INFO.sheetDbReviewsSheetName || 'reviews';
+    const REVIEWS_SHEET_URL = `${RESTAURANT_INFO.sheetDbApiUrl || 'https://sheetdb.io/api/v1/bn6f6pggiikm5'}?sheet=${encodeURIComponent(reviewsSheetName)}`;
 
     let currentRating = 5;
 
@@ -1769,7 +1688,7 @@
 
         // POST to Google Sheet via SheetDB
         try {
-          const res = await fetch('https://sheetdb.io/api/v1/vg2tonpiqw1vf?sheet=reviews', {
+          const res = await fetch(REVIEWS_SHEET_URL, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
             body: JSON.stringify({
@@ -1806,6 +1725,8 @@
 
         // Show success popup
         openModal(name, rating, comment);
+
+
       });
     }
 
@@ -1843,13 +1764,13 @@
     if (!foodListContainer) return;
 
     // Cart state: { [id]: { item, qty } }
-    let mobileCart = {};
+    let mobileCart = Object.create(null);
     let activeCategory = 'all';
     let searchQuery = '';
 
     const MOBILE_CATEGORIES = [
       { id: 'all', name: 'All Dishes' },
-      { id: 'cheese-kottu', name: 'Cheese Kottu' },
+      { id: 'koththu-noodles', name: 'Koththu, Noodles & Pasta' },
       { id: 'dosas', name: 'Dosas' },
       { id: 'meals-rice', name: 'Meals & Rice' },
       { id: 'curries', name: 'Curries' },
@@ -1858,238 +1779,7 @@
       { id: 'beverages', name: 'Drinks & Sweets' }
     ];
 
-    const MOBILE_DEFAULT_DISHES = [
-      // 1. CHEESE KOTHTHU (Featured prominently matching user screenshot)
-      {
-        id: "mob-ck-1",
-        name: "Chicken Cheese Kottu",
-        emoji: "🍗",
-        category: "cheese-kottu",
-        price: 1450,
-        priceFormatted: "LKR 1,450.00",
-        rating: "83% (311)",
-        description: "Cheese kottu cream wet gathiyata thiyena nisa obata labena rasawath ahara welak. Tender chicken pieces and gooey melted cheese.",
-        dietTag: "Chef's Special 🔥",
-        image: "images/gallery_koththu.jpg",
-        isVeg: false
-      },
-      {
-        id: "mob-ck-2",
-        name: "Mix cheese kottu",
-        emoji: "🦞🍗",
-        category: "cheese-kottu",
-        price: 1600,
-        priceFormatted: "LKR 1,600.00",
-        rating: "88% (9)",
-        description: "Deluxe combination of chicken, seafood, egg and rich melted cheese folded into sizzling kottu.",
-        dietTag: "No pork no beef 🚫",
-        image: "",
-        isVeg: false
-      },
-      {
-        id: "mob-ck-3",
-        name: "Egg Cheese Kottu",
-        emoji: "🍳",
-        category: "cheese-kottu",
-        price: 1250,
-        priceFormatted: "LKR 1,250.00",
-        rating: "75% (40)",
-        description: "Farm-fresh eggs tossed with flaky chopped paratta and rich melted cheese cream.",
-        dietTag: "Popular Choice ⭐",
-        image: "images/gallery_koththu.jpg",
-        isVeg: false
-      },
-      {
-        id: "mob-ck-4",
-        name: "Vegetable Cheese Kottu",
-        emoji: "🧀",
-        category: "cheese-kottu",
-        price: 1090,
-        priceFormatted: "LKR 1,090.00",
-        rating: "93% (31)",
-        description: "Garden fresh carrots, leeks, onions tossed with hot paratta and smothered in rich cheese.",
-        dietTag: "Pure Veg 🥬",
-        image: "images/gallery_koththu.jpg",
-        isVeg: true
-      },
-      // 2. DOSAS
-      {
-        id: "mob-dosa-1",
-        name: "Golden Ghee Roast Dosai",
-        emoji: "🌿",
-        category: "dosas",
-        price: 1300,
-        priceFormatted: "LKR 1,300.00",
-        rating: "96% (482)",
-        description: "Crispy red rice crepe roasted in pure cow ghee. Served with hot sambar and fresh coconut chutney.",
-        dietTag: "Pure Veg 🥬",
-        image: "images/ghee_dosa.jpg",
-        isVeg: true
-      },
-      {
-        id: "mob-dosa-2",
-        name: "Chicken Keema Dosai",
-        emoji: "🍗",
-        category: "dosas",
-        price: 1800,
-        priceFormatted: "LKR 1,800.00",
-        rating: "95% (354)",
-        description: "Crispy golden dosa stuffed with spicy roasted curry chicken keema and fresh coriander.",
-        dietTag: "Special Non-Veg 🌶️",
-        image: "images/chicken_keema_dosa.jpg",
-        isVeg: false
-      },
-      {
-        id: "mob-dosa-3",
-        name: "Mutton Keema Dosai",
-        emoji: "🥩",
-        category: "dosas",
-        price: 1950,
-        priceFormatted: "LKR 1,950.00",
-        rating: "97% (189)",
-        description: "Slow-braised minced tender mutton keema stuffed in a large crispy South Indian ghee roast dosa.",
-        dietTag: "Royal Special 👑",
-        image: "images/chicken_keema_dosa.jpg",
-        isVeg: false
-      },
-      {
-        id: "mob-dosa-4",
-        name: "Masala Dosa",
-        emoji: "🥔",
-        category: "dosas",
-        price: 750,
-        priceFormatted: "LKR 750.00",
-        rating: "91% (140)",
-        description: "Classic crisp dosa filled with savory tempered potato, mustard seeds, green chilies, and curry leaves.",
-        dietTag: "Pure Veg 🥬",
-        image: "images/ghee_dosa.jpg",
-        isVeg: true
-      },
-      // 3. MEALS & RICE
-      {
-        id: "mob-meal-1",
-        name: "The Royal Banana Leaf Grand Feast",
-        emoji: "🍛",
-        category: "meals-rice",
-        price: 1950,
-        priceFormatted: "LKR 1,950.00",
-        rating: "98% (523)",
-        description: "A grand South Indian spread served on a real banana leaf: Samba rice, 12 curries, dhal, ghee & crispy appalam.",
-        dietTag: "House Signature 🌟",
-        image: "images/story_feast.jpg",
-        isVeg: true
-      },
-      {
-        id: "mob-meal-2",
-        name: "Mutton Rice & Curry",
-        emoji: "🍖",
-        category: "meals-rice",
-        price: 1550,
-        priceFormatted: "LKR 1,550.00",
-        rating: "94% (210)",
-        description: "Slow-cooked succulent tender mutton pieces simmered in dark, aromatic curry with steaming rice and accompaniments.",
-        dietTag: "Non-Veg Favourite 🍲",
-        image: "images/story_feast.jpg",
-        isVeg: false
-      },
-      // 4. CURRIES & SPECIALS
-      {
-        id: "mob-curry-1",
-        name: "Mutton Masala Curry",
-        emoji: "🥩",
-        category: "curries",
-        price: 1150,
-        priceFormatted: "LKR 1,150.00",
-        rating: "93% (140)",
-        description: "Thick, deeply flavorful gravy with tender chunks of bone-in mutton slow-cooked with roasted spices.",
-        dietTag: "Rich Gravy 🍲",
-        image: "images/story_feast.jpg",
-        isVeg: false
-      },
-      {
-        id: "mob-curry-2",
-        name: "Fish Curry (South Indian Red Curry)",
-        emoji: "🐟",
-        category: "curries",
-        price: 950,
-        priceFormatted: "LKR 950.00",
-        rating: "90% (88)",
-        description: "Traditional sea fish steak simmered in tangy tamarind and spicy red gravy. Perfect with paratta or rice.",
-        dietTag: "Seafood Special 🌊",
-        image: "images/story_feast.jpg",
-        isVeg: false
-      },
-      // 5. FRIED RICE & NASI
-      {
-        id: "mob-fr-1",
-        name: "Chicken Fried Rice",
-        emoji: "🍚",
-        category: "fried-rice",
-        price: 1000,
-        priceFormatted: "LKR 1,000.00",
-        rating: "89% (230)",
-        description: "Steaming basmathi rice wok-tossed with marinated chicken breast bites, eggs, scallions, and chili paste.",
-        dietTag: "Popular Choice ⭐",
-        image: "images/story_feast.jpg",
-        isVeg: false
-      },
-      {
-        id: "mob-fr-2",
-        name: "Chicken Nasi Goreng",
-        emoji: "🍳",
-        category: "fried-rice",
-        price: 1100,
-        priceFormatted: "LKR 1,100.00",
-        rating: "92% (115)",
-        description: "Wok-tossed basmathi rice with chicken, sweet soy, chilli paste, topped with a fried bullseye egg & chicken skewer.",
-        dietTag: "Chef's Special 🥢",
-        image: "images/story_feast.jpg",
-        isVeg: false
-      },
-      // 6. BREADS & STARTERS
-      {
-        id: "mob-bs-1",
-        name: "Steamed Idli & Medu Vada Platter",
-        emoji: "🌿",
-        category: "breads-starters",
-        price: 1150,
-        priceFormatted: "LKR 1,150.00",
-        rating: "94% (210)",
-        description: "Soft steamed idlis paired with crispy golden medu vada and our trio of fresh coconut chutneys.",
-        dietTag: "Pure Veg 🥬",
-        image: "images/idli_vada.jpg",
-        isVeg: true
-      },
-      {
-        id: "mob-bs-2",
-        name: "Ulundu Vadai (2 Pcs)",
-        emoji: "🍩",
-        category: "breads-starters",
-        price: 280,
-        priceFormatted: "LKR 280.00",
-        rating: "96% (320)",
-        description: "Crispy golden urad dal fritters infused with curry leaves, black pepper and ginger, served with chutney.",
-        dietTag: "Pure Veg 🥬",
-        image: "images/idli_vada.jpg",
-        isVeg: true
-      },
-      // 7. DRINKS & DESSERTS
-      {
-        id: "mob-dr-1",
-        name: "South Indian Filter Coffee",
-        emoji: "☕",
-        category: "beverages",
-        price: 450,
-        priceFormatted: "LKR 450.00",
-        rating: "97% (410)",
-        description: "Authentic chicory-infused brew frothed with fresh hot milk in traditional brass dabarah.",
-        dietTag: "Traditional Morning Ritual ☀️",
-        image: "images/filter_coffee.jpg",
-        isVeg: true
-      }
-    ];
-
-    let allMobileDishes = [...MOBILE_DEFAULT_DISHES];
+    let allMobileDishes = [];
 
     function escapeHtml(str) {
       return (str || '')
@@ -2175,12 +1865,12 @@
         const itemQty = mobileCart[item.id] ? mobileCart[item.id].qty : 0;
 
         return `
-          <div class="mobile-food-row flex items-start justify-between gap-3 px-4 py-4 bg-white hover:bg-gray-50/50 transition-colors border-b border-gray-100" data-dish-id="${item.id}">
+          <div class="mobile-food-row flex items-start justify-between gap-3 px-4 py-4 bg-white hover:bg-gray-50/50 transition-colors border-b border-gray-100" data-dish-id="${menuEscape(item.id)}">
             
             <!-- Left Info Column -->
             <div class="flex-1 min-w-0 pr-1">
               <h3 class="font-sans font-bold text-[15px] sm:text-base text-gray-950 leading-snug flex items-center gap-1.5 flex-wrap">
-                <span>${escapeHtml(item.name)}</span>
+                <span>${escapeHtml(item.name)}</span>${item.tamilName ? `<span class="text-xs">${escapeHtml(item.tamilName)}</span>` : ''}${item.portion ? `<span class="text-xs">${escapeHtml(item.portion)}</span>` : ''}
                 ${item.emoji ? `<span>${item.emoji}</span>` : ''}
               </h3>
               
@@ -2226,7 +1916,7 @@
                 <img 
                   src="${escapeHtml(item.image)}" 
                   alt="${escapeHtml(item.name)}" 
-                  loading="lazy"
+                  loading="lazy" onerror="this.onerror=null;this.src='images/menu-placeholder.svg'"
                   class="w-24 h-24 rounded-2xl object-cover bg-gray-100 border border-gray-100 shadow-xs"
                 />
               ` : ''}
@@ -2234,7 +1924,7 @@
               <!-- Floating Circular + Add Button -->
               <button 
                 type="button" 
-                data-add-id="${item.id}"
+                data-add-id="${menuEscape(item.id)}"
                 class="mobile-add-btn ${hasImage ? 'absolute -bottom-1 -right-1' : ''} w-9 h-9 rounded-full bg-white text-gray-950 border border-gray-200 shadow-md flex items-center justify-center font-bold text-xl hover:scale-110 active:scale-95 transition-all cursor-pointer"
                 aria-label="Add ${escapeHtml(item.name)} to cart">
                 +
@@ -2317,15 +2007,15 @@
             return `
               <div class="flex items-center justify-between gap-3 py-3">
                 <div class="flex-1 min-w-0 pr-2">
-                  <h4 class="font-bold text-sm text-gray-900 leading-tight">${escapeHtml(item.name)}</h4>
+                  <h4 class="font-bold text-sm text-gray-900 leading-tight">${escapeHtml(item.name)} ${escapeHtml(item.portion)}</h4>
                   <span class="text-xs text-gray-500 font-mono">LKR ${item.price.toLocaleString()} each</span>
                 </div>
                 
                 <div class="flex items-center gap-2.5 shrink-0">
                   <div class="flex items-center bg-gray-100 rounded-full border border-gray-200">
-                    <button type="button" class="w-7 h-7 flex items-center justify-center font-bold text-gray-600 hover:text-black rounded-l-full active:bg-gray-200 cursor-pointer" data-cart-action="dec" data-id="${item.id}">−</button>
+                    <button type="button" class="w-7 h-7 flex items-center justify-center font-bold text-gray-600 hover:text-black rounded-l-full active:bg-gray-200 cursor-pointer" data-cart-action="dec" data-id="${menuEscape(item.id)}">−</button>
                     <span class="w-6 text-center text-xs font-bold font-mono text-gray-900">${entry.qty}</span>
-                    <button type="button" class="w-7 h-7 flex items-center justify-center font-bold text-gray-600 hover:text-black rounded-r-full active:bg-gray-200 cursor-pointer" data-cart-action="inc" data-id="${item.id}">+</button>
+                    <button type="button" class="w-7 h-7 flex items-center justify-center font-bold text-gray-600 hover:text-black rounded-r-full active:bg-gray-200 cursor-pointer" data-cart-action="inc" data-id="${menuEscape(item.id)}">+</button>
                   </div>
                   <span class="font-bold font-mono text-xs text-gray-900 w-16 text-right">LKR ${lineTotal.toLocaleString()}</span>
                 </div>
@@ -2345,9 +2035,9 @@
       }
 
       if (cartWhatsAppBtn) {
-        const orderSummaryLines = items.map(entry => `• ${entry.item.name} (x${entry.qty}) - LKR ${(entry.item.price * entry.qty).toLocaleString()}`);
+        const orderSummaryLines = items.map(entry => `• ${entry.item.name} ${entry.item.portion || ''} (x${entry.qty}) - LKR ${(entry.item.price * entry.qty).toLocaleString()}`);
         const waText = `Hello Sri Kandan Villas (Moratuwa),\n\nI would like to place an order:\n\n${orderSummaryLines.join('\n')}\n\n*Total: LKR ${totalPrice.toLocaleString()}.00*\n\nPlease confirm availability and delivery time to my address. Thank you!`;
-        cartWhatsAppBtn.href = `https://wa.me/94775124170?text=${encodeURIComponent(waText)}`;
+        cartWhatsAppBtn.href = `https://wa.me/${window.MENU_DATA.RESTAURANT_CONFIG.whatsappNumber}?text=${encodeURIComponent(waText)}`;
       }
     }
 
@@ -2371,7 +2061,7 @@
     if (cartCloseBtn) cartCloseBtn.addEventListener('click', closeCartModal);
     if (cartClearBtn) {
       cartClearBtn.addEventListener('click', () => {
-        mobileCart = {};
+        mobileCart = Object.create(null);
         updateCartUI();
         renderDishes();
       });
@@ -2422,31 +2112,13 @@
     }
 
     window.updateMobileMenuWithSheet = function (sheetItems) {
-      if (!Array.isArray(sheetItems) || sheetItems.length === 0) return;
-      const converted = sheetItems.map((si, idx) => {
-        const rawPrice = String(si.priceFormatted || si.price || '950').replace(/[^0-9]/g, '');
-        const numPrice = parseInt(rawPrice, 10) || 950;
-        return {
-          id: si.id || `sheet-${idx}`,
-          name: si.name,
-          emoji: si.isVeg ? '🌿' : '🍗',
-          category: si.category || 'dosas',
-          price: numPrice,
-          priceFormatted: si.priceFormatted || `LKR ${numPrice.toLocaleString()}.00`,
-          rating: '95% (120)',
-          description: si.description?.en || si.description || '',
-          dietTag: si.isVeg ? 'Pure Veg 🥬' : 'Non-Veg 🍗',
-          image: si.image || 'images/ghee_dosa.jpg',
-          isVeg: si.isVeg
-        };
-      });
-
-      const existingNames = new Set(allMobileDishes.map(d => d.name.toLowerCase()));
-      converted.forEach(item => {
-        if (!existingNames.has(item.name.toLowerCase())) {
-          allMobileDishes.push(item);
-        }
-      });
+      allMobileDishes = sheetItems.map(si => ({...si, description: si.description.en}));
+      for (const id of Object.keys(mobileCart)) {
+        const fresh = allMobileDishes.find(item => item.id === id);
+        if (fresh) mobileCart[id].item = fresh;
+        else delete mobileCart[id];
+      }
+      updateCartUI();
       renderDishes();
     };
 

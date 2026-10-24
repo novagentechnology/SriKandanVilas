@@ -4,7 +4,7 @@
  * Provides offline navigation, asset caching, stale-while-revalidate, and network resilience.
  */
 
-const CACHE_NAME = 'kandan-villas-cache-v3';
+const CACHE_NAME = 'kandan-villas-cache-v4';
 const STATIC_ASSETS = [
   './',
   './index.html',
@@ -13,6 +13,9 @@ const STATIC_ASSETS = [
   './manifest.json',
   './css/styles.css',
   './js/app.js',
+  './menu.js',
+  './js/menu-source.js',
+  './images/menu-placeholder.svg',
   './js/booking.js',
   './js/data.js',
   './js/pwa.js',
@@ -73,6 +76,9 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET' || !request.url.startsWith('http')) {
     return;
   }
+
+  // Menu reads must always reach the network, including after a sheet edit.
+  if (new URL(request.url).hostname === 'sheetdb.io') return;
 
   // Handle HTML navigation requests
   if (request.mode === 'navigate') {

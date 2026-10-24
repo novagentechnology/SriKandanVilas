@@ -52,42 +52,8 @@
 
   // Load Menu Data with optional SheetDB fetch
   async function loadMenuData() {
-    const config = window.MENU_DATA?.RESTAURANT_CONFIG || {};
-
-    // Check if SheetDB is configured
-    if (config.sheetDbApiUrl && config.sheetDbApiUrl.trim() !== '') {
-      try {
-        if (resultsCountEl) resultsCountEl.textContent = 'Loading fresh menu...';
-        const res = await fetch(config.sheetDbApiUrl);
-        if (res.ok) {
-          const remoteData = await res.json();
-          if (Array.isArray(remoteData) && remoteData.length > 0) {
-            menuItems = remoteData.map((item, idx) => ({
-              id: item.id || `item-${idx}`,
-              name: item.name,
-              tamilName: item.tamilName || '',
-              category: item.category || 'breads-starters',
-              price: Number(item.price) || 0,
-              description: item.description || '',
-              isVeg: String(item.isVeg).toLowerCase() === 'true' || item.isVeg === true,
-              isPopular: String(item.isPopular).toLowerCase() === 'true',
-              isSignature: String(item.isSignature).toLowerCase() === 'true',
-              spiceLevel: Number(item.spiceLevel) || 0,
-              image: item.image || 'images/hero.jpg',
-              portion: item.portion || ''
-            }));
-            renderCategories();
-            renderMenuItems();
-            return;
-          }
-        }
-      } catch (err) {
-        console.warn('SheetDB fetch failed, falling back to local menu.js data:', err);
-      }
-    }
-
-    // Default: use local menu.js items
-    menuItems = window.MENU_DATA?.MENU_ITEMS || [];
+    const result = await window.MenuSource.load();
+    menuItems = result.items.map(item => ({...item, description:item.description.en}));
     renderCategories();
     renderMenuItems();
   }
