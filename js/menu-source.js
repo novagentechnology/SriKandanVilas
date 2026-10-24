@@ -46,7 +46,7 @@
       const description = String(row.description || '');
       return [{id,name,portion,price,category,tamilName:String(row.tamilName || row.tamil_name || ''),sinhalaName:String(row.sinhala_name || ''),
         isVeg:bool(row.isVeg ?? row.is_veg),isPopular:bool(row.isPopular),isSignature:bool(row.isSignature),
-        spiceLevel:Math.min(3,Math.max(0,Number(row.spiceLevel)||0)),image:image(row.image || row.image_url || ({'Ghee Dosa':'images/ghee_dosa.jpg','Ghee Masala Dosa':'images/ghee_dosa.jpg','Chicken Keema Dosa':'images/chicken_keema_dosa.jpg','Pittu':'images/story_puttu.jpg','Idly':'images/story_idli.jpg','Milk coffee':'images/filter_coffee.jpg'}[name])),
+        spiceLevel:Math.min(3,Math.max(0,Number(row.spiceLevel)||0)),image:image(row.image || row.image_url),
         priceFormatted:'LKR '+price.toLocaleString('en-LK',{minimumFractionDigits:2,maximumFractionDigits:2}),
         categoryLabel:{en:label,ta:label,si:label},description:{en:description,ta:String(row.description_ta || description),si:String(row.description_si || description)}}];
     });
