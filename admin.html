@@ -58,6 +58,44 @@
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-brand-gold selection:text-black">
 
+  <!-- SECURITY PIN SCREEN OVERLAY -->
+  <div id="pin-screen" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0E0C0A] transition-all">
+    <div class="w-full max-w-sm p-8 rounded-3xl bg-brand-card border border-brand-border text-center space-y-6 shadow-2xl relative">
+      <div class="w-16 h-16 rounded-full bg-brand-gold/10 border border-brand-gold/40 flex items-center justify-center mx-auto text-2xl shadow-inner">
+        🔐
+      </div>
+      <div>
+        <h2 class="font-cinzel text-xl font-bold text-brand-gold">Sri Kandan Villas</h2>
+        <p class="text-xs text-gray-400 mt-1 uppercase tracking-wider font-semibold">Staff &amp; Owner Portal</p>
+        <p class="text-xs text-gray-400 mt-2 font-light">Please enter your 4-digit security PIN to unlock menu management.</p>
+      </div>
+
+      <form id="pin-form" class="space-y-4">
+        <div class="relative">
+          <input 
+            type="password" 
+            id="pin-input" 
+            maxlength="8" 
+            placeholder="••••" 
+            autocomplete="off"
+            class="w-full text-center tracking-[0.5em] text-2xl font-mono py-3.5 rounded-2xl bg-[#14110E] border border-brand-border text-brand-gold focus:outline-none focus:border-brand-gold transition-colors"
+          />
+        </div>
+        <p id="pin-error" class="hidden text-xs text-red-400 font-medium">Incorrect PIN. Please try again.</p>
+
+        <button 
+          type="submit" 
+          class="w-full py-3.5 rounded-xl bg-brand-gold hover:bg-brand-goldHover text-black font-bold text-xs uppercase tracking-widest shadow-lg shadow-brand-gold/20 active:scale-95 transition-all cursor-pointer">
+          Unlock Admin Portal
+        </button>
+      </form>
+
+      <div class="pt-2 border-t border-brand-border/60 text-[11px] text-gray-500">
+        Default PIN: <strong class="text-brand-gold">2026</strong>
+      </div>
+    </div>
+  </div>
+
   <!-- Top Navigation Header -->
   <header class="sticky top-0 z-40 bg-[#14110E]/95 backdrop-blur-md border-b border-brand-border">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
@@ -70,7 +108,7 @@
             <h1 class="font-cinzel text-lg sm:text-xl font-bold tracking-wide text-brand-gold leading-none">SRI KANDAN VILLAS</h1>
             <p class="text-xs text-gray-400 font-sans tracking-wider uppercase mt-1 flex items-center gap-1.5">
               <span class="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-              Menu & Sheet Manager GUI
+              Menu &amp; Sheet Manager GUI
             </p>
           </div>
         </a>
@@ -89,6 +127,9 @@
         <button id="btn-add-dish" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 text-xs sm:text-sm font-bold text-black bg-brand-gold hover:bg-brand-goldHover rounded-xl shadow-lg shadow-brand-gold/20 hover:scale-[1.02] active:scale-95 transition-all cursor-pointer">
           <svg class="w-4 h-4 stroke-[2.5]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
           + Add New Dish
+        </button>
+        <button id="btn-logout" type="button" class="inline-flex items-center gap-1 px-3 py-2 text-xs font-semibold text-red-400 bg-red-950/30 border border-red-900/40 rounded-xl hover:bg-red-900/40 transition-colors cursor-pointer" title="Lock &amp; Logout">
+          🔒 Logout
         </button>
       </div>
 
@@ -759,6 +800,50 @@
         });
       });
 
+      // Security PIN System
+      const CORRECT_PIN = '2026';
+      const pinScreen = document.getElementById('pin-screen');
+      const pinForm = document.getElementById('pin-form');
+      const pinInput = document.getElementById('pin-input');
+      const pinError = document.getElementById('pin-error');
+      const btnLogout = document.getElementById('btn-logout');
+
+      function checkAuth() {
+        if (sessionStorage.getItem('kandan_admin_authenticated') === 'true') {
+          pinScreen.classList.add('hidden');
+          fetchDishes();
+        } else {
+          pinScreen.classList.remove('hidden');
+          setTimeout(() => pinInput.focus(), 150);
+        }
+      }
+
+      pinForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const entered = pinInput.value.trim();
+        if (entered === CORRECT_PIN) {
+          sessionStorage.setItem('kandan_admin_authenticated', 'true');
+          pinScreen.classList.add('hidden');
+          pinError.classList.add('hidden');
+          pinInput.value = '';
+          showToast('Welcome! Admin Portal Unlocked', 'success');
+          fetchDishes();
+        } else {
+          pinError.classList.remove('hidden');
+          pinInput.classList.add('border-red-500');
+          pinInput.value = '';
+          setTimeout(() => pinInput.classList.remove('border-red-500'), 1500);
+        }
+      });
+
+      btnLogout.addEventListener('click', () => {
+        sessionStorage.removeItem('kandan_admin_authenticated');
+        pinScreen.classList.remove('hidden');
+        pinInput.value = '';
+        showToast('Logged out and locked', 'success');
+        setTimeout(() => pinInput.focus(), 100);
+      });
+
       btnAddDish.addEventListener('click', openAddModal);
       btnCloseModal.addEventListener('click', closeModal);
       btnCancelModal.addEventListener('click', closeModal);
@@ -767,7 +852,7 @@
 
       // Initial Startup
       renderPresets();
-      fetchDishes();
+      checkAuth();
 
     })();
   </script>
