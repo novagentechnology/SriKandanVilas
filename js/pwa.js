@@ -63,8 +63,19 @@
       return;
     }
 
-    renderInstallBanner();
+    // Show subtle header button immediately, but defer bottom banner so it never blocks the hero
     renderInstallHeaderButton();
+    const showDeferredBanner = () => {
+      renderInstallBanner();
+      window.removeEventListener('scroll', onFirstScroll);
+    };
+    const onFirstScroll = () => {
+      if (window.scrollY > 350) showDeferredBanner();
+    };
+    window.addEventListener('scroll', onFirstScroll, { passive: true });
+    setTimeout(() => {
+      if (window.scrollY > 200) showDeferredBanner();
+    }, 8000);
   });
 
   window.addEventListener('appinstalled', () => {

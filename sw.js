@@ -4,7 +4,7 @@
  * Provides offline navigation, asset caching, stale-while-revalidate, and network resilience.
  */
 
-const CACHE_NAME = 'kandan-villas-cache-v5';
+const CACHE_NAME = 'kandan-villas-cache-v7';
 const STATIC_ASSETS = [
   './',
   './index.html',
@@ -22,20 +22,10 @@ const STATIC_ASSETS = [
   './js/pwa.js',
   './favicon.ico',
   './images/logo.png',
-  './images/logo_emblem.png',
-  './images/brand_logo.png',
   './images/icon-192.png',
   './images/icon-512.png',
   './images/icon-maskable-512.png',
-  './images/apple-touch-icon.png',
-  './images/hero.jpg',
-  './images/hero_idli.jpg',
-  './images/ghee_dosa.jpg',
-  './images/chicken_keema_dosa.jpg',
-  './images/idli_vada.jpg',
-  './images/gallery_dosa.jpg',
-  './images/gallery_koththu.jpg',
-  './images/filter_coffee.jpg'
+  './images/apple-touch-icon.png'
 ];
 
 // 1. INSTALL: Pre-cache core shell & assets
@@ -51,7 +41,7 @@ self.addEventListener('install', (event) => {
   );
 });
 
-// 2. ACTIVATE: Purge older cache versions
+// 2. ACTIVATE: Purge older cache versions immediately
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then((keys) => {
@@ -68,8 +58,8 @@ self.addEventListener('activate', (event) => {
 });
 
 // 3. FETCH: Strategy
-// - HTML Documents: Network-first, fallback to cache, fallback to index.html
-// - Static Assets (images, css, js, fonts): Cache-first with stale-while-revalidate
+// Network-First for HTML documents, scripts, and stylesheets so live updates reflect immediately.
+// Falls back to offline cache if network is unavailable.
 self.addEventListener('fetch', (event) => {
   const request = event.request;
 
@@ -81,43 +71,24 @@ self.addEventListener('fetch', (event) => {
   // Menu reads must always reach the network, including after a sheet edit.
   if (new URL(request.url).hostname === 'sheetdb.io') return;
 
-  // Handle HTML navigation requests
-  if (request.mode === 'navigate') {
-    event.respondWith(
-      fetch(request)
-        .then((networkResponse) => {
-          if (networkResponse && networkResponse.status === 200) {
-            const clone = networkResponse.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(request, clone));
-          }
-          return networkResponse;
-        })
-        .catch(() => {
-          return caches.match(request).then((cachedResponse) => {
-            return cachedResponse || caches.match('./index.html');
-          });
-        })
-    );
-    return;
-  }
-
-  // Handle Static Assets & Images (Stale-While-Revalidate)
+  // Network-First strategy: fetch live from server first, fallback to cache
   event.respondWith(
-    caches.match(request).then((cachedResponse) => {
-      const fetchPromise = fetch(request)
-        .then((networkResponse) => {
-          if (networkResponse && networkResponse.status === 200) {
-            const clone = networkResponse.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(request, clone));
+    fetch(request)
+      .then((networkResponse) => {
+        if (networkResponse && networkResponse.status === 200) {
+          const clone = networkResponse.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(request, clone));
+        }
+        return networkResponse;
+      })
+      .catch(() => {
+        return caches.match(request).then((cachedResponse) => {
+          if (cachedResponse) return cachedResponse;
+          if (request.mode === 'navigate') {
+            return caches.match('./index.html');
           }
-          return networkResponse;
-        })
-        .catch(() => {
-          // Silent fallback for asset fetch error
           return null;
         });
-
-      return cachedResponse || fetchPromise;
-    })
+      })
   );
 });
