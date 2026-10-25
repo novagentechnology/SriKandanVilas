@@ -2135,7 +2135,7 @@
 
       if (cartWhatsAppBtn) {
         const orderSummaryLines = items.map(entry => `• ${entry.item.name} ${entry.item.portion || ''} (x${entry.qty}) - LKR ${(entry.item.price * entry.qty).toLocaleString()}`);
-        const waText = `Hello Sri Kandan Villas (Moratuwa),\n\nI would like to place an order:\n\n${orderSummaryLines.join('\n')}\n\n*Total: LKR ${totalPrice.toLocaleString()}.00*\n\nPlease confirm availability and delivery time to my address. Thank you!`;
+        const waText = `Hello Sri Kandan Villas (Moratuwa),\n\nI would like to place an order:\n\n${orderSummaryLines.join('\n')}\n\n*Total: LKR ${totalPrice.toLocaleString()}.00*\n\nPlease confirm availability. I will pick up my order. Thank you!`;
         cartWhatsAppBtn.href = `https://wa.me/${window.MENU_DATA.RESTAURANT_CONFIG.whatsappNumber}?text=${encodeURIComponent(waText)}`;
       }
     }
