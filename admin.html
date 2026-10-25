@@ -54,6 +54,42 @@
     .custom-scrollbar::-webkit-scrollbar-track {
       background: #14110E;
     }
+    /* Thermal Print Specific Styles */
+    @media print {
+      body {
+        background: #fff !important;
+        color: #000 !important;
+      }
+      body * {
+        visibility: hidden !important;
+      }
+      #thermal-receipt-print-area, #thermal-receipt-print-area * {
+        visibility: visible !important;
+      }
+      #thermal-receipt-print-area {
+        position: fixed !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 80mm !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 6mm 4mm !important;
+        background: #fff !important;
+        color: #000 !important;
+        font-family: 'Courier New', Courier, monospace !important;
+        font-size: 11px !important;
+        line-height: 1.35 !important;
+        box-shadow: none !important;
+        border: none !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      @page {
+        margin: 0;
+        size: auto;
+      }
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-brand-gold selection:text-black">
@@ -122,15 +158,23 @@
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
           View Live Site
         </a>
-        <button id="btn-add-dish" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 text-xs sm:text-sm font-bold text-black bg-brand-gold hover:bg-brand-goldHover rounded-xl shadow-lg shadow-brand-gold/20 hover:scale-[1.02] active:scale-95 transition-all cursor-pointer">
+        <button id="btn-header-billing" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs sm:text-sm font-bold text-black bg-brand-gold hover:bg-brand-goldHover rounded-xl shadow-lg shadow-brand-gold/20 hover:scale-[1.02] active:scale-95 transition-all cursor-pointer">
+          <svg class="w-4 h-4 stroke-[2.5]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+          + New Order / Bill
+        </button>
+        <button id="btn-add-dish" type="button" class="hidden inline-flex items-center gap-1.5 px-4 py-2 text-xs sm:text-sm font-bold text-black bg-brand-gold hover:bg-brand-goldHover rounded-xl shadow-lg shadow-brand-gold/20 hover:scale-[1.02] active:scale-95 transition-all cursor-pointer">
           <svg class="w-4 h-4 stroke-[2.5]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
           + Add New Dish
+        </button>
+        <button id="btn-header-add-offer" type="button" class="hidden inline-flex items-center gap-1.5 px-4 py-2 text-xs sm:text-sm font-bold text-black bg-brand-gold hover:bg-brand-goldHover rounded-xl shadow-lg shadow-brand-gold/20 hover:scale-[1.02] active:scale-95 transition-all cursor-pointer">
+          <svg class="w-4 h-4 stroke-[2.5]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+          + Create New Offer
         </button>
         <button id="btn-header-register" type="button" class="hidden inline-flex items-center gap-1.5 px-4 py-2 text-xs sm:text-sm font-bold text-black bg-brand-gold hover:bg-brand-goldHover rounded-xl shadow-lg shadow-brand-gold/20 hover:scale-[1.02] active:scale-95 transition-all cursor-pointer">
           <svg class="w-4 h-4 stroke-[2.5]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/></svg>
           + Register Customer (OTP)
         </button>
-        <button id="btn-logout" type="button" class="inline-flex items-center gap-1 px-3 py-2 text-xs font-semibold text-red-400 bg-red-950/30 border border-red-900/40 rounded-xl hover:bg-red-900/40 transition-colors cursor-pointer" title="Lock &amp; Logout">
+        <button id="btn-logout" type="button" class="inline-flex items-center gap-1 px-3 py-2 text-xs font-semibold text-red-400 bg-red-950/30 border border-red-900/40 rounded-xl hover:bg-red-900/40 transition-colors cursor-pointer" title="Lock & Logout">
           🔒 Logout
         </button>
       </div>
@@ -142,10 +186,22 @@
   <nav class="bg-[#100D0A] border-b border-brand-border/80 px-4 sm:px-6 lg:px-8">
     <div class="max-w-7xl mx-auto flex items-center justify-between gap-3 overflow-x-auto custom-scrollbar">
       <div class="flex items-center gap-2 py-3">
-        <button id="tab-btn-menu" type="button" class="admin-tab-btn active inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer bg-brand-gold text-black shadow-lg shadow-brand-gold/15">
+        <button id="tab-btn-billing" type="button" class="admin-tab-btn active inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer bg-brand-gold text-black shadow-lg shadow-brand-gold/15">
+          <span>🧾</span>
+          <span>POS Billing Counter</span>
+          <span class="text-[11px] font-normal opacity-80 font-tamil">(பில்லிங் கவுண்ட்டர்)</span>
+          <span id="billing-items-count-badge" class="hidden ml-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-black text-brand-gold">0</span>
+        </button>
+        <button id="tab-btn-menu" type="button" class="admin-tab-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer bg-[#14110E] border border-brand-border text-gray-300 hover:text-white">
           <span>🍽️</span>
           <span>Menu Manager</span>
           <span class="text-[11px] font-normal opacity-80 font-tamil">(உணவு பட்டியல்)</span>
+        </button>
+        <button id="tab-btn-offers" type="button" class="admin-tab-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer bg-[#14110E] border border-brand-border text-gray-300 hover:text-white">
+          <span>🎉</span>
+          <span>Special Offers &amp; Promos</span>
+          <span class="text-[11px] font-normal opacity-80 font-tamil">(சலுகைகள் &amp; தள்ளுபடி)</span>
+          <span id="offers-tab-badge" class="ml-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-400 border border-amber-500/30">0</span>
         </button>
         <button id="tab-btn-loyalty" type="button" class="admin-tab-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer bg-[#14110E] border border-brand-border text-gray-300 hover:text-white">
           <span>🎁</span>
@@ -168,9 +224,337 @@
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
 
     <!-- ============================================== -->
-    <!-- SECTION 1: MENU MANAGER VIEW                   -->
+    <!-- SECTION 1: POS BILLING COUNTER VIEW             -->
     <!-- ============================================== -->
-    <div id="section-menu" class="space-y-6">
+    <div id="section-billing" class="space-y-6">
+
+      <!-- Top Terminal KPI & Order Status Bar -->
+      <div class="p-4 sm:p-5 rounded-2xl bg-brand-card border border-brand-border flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 shadow-xl">
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 rounded-xl bg-brand-gold/10 border border-brand-gold/30 flex items-center justify-center text-2xl shrink-0">
+            🧾
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-brand-gold font-mono" id="billing-display-order-id">#SKV-20261025-001</span>
+              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                Counter Terminal Active
+              </span>
+            </div>
+            <h2 class="font-cinzel text-lg sm:text-xl font-bold text-white">
+              Restaurant Billing &amp; POS Counter <span class="font-tamil text-brand-gold font-normal text-sm sm:text-base">(பில்லிங் கவுண்ட்டர்)</span>
+            </h2>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <!-- Order Type Selector -->
+          <div class="inline-flex rounded-xl bg-[#14110E] p-1 border border-brand-border text-xs font-semibold">
+            <button type="button" id="btn-type-dinein" class="billing-type-btn active px-3 py-1.5 rounded-lg bg-brand-gold text-black font-bold transition-all">🍽️ Dine-In</button>
+            <button type="button" id="btn-type-takeaway" class="billing-type-btn px-3 py-1.5 rounded-lg text-gray-300 hover:text-white transition-all">🥡 Takeaway (Parcel)</button>
+            <button type="button" id="btn-type-delivery" class="billing-type-btn px-3 py-1.5 rounded-lg text-gray-300 hover:text-white transition-all">🛵 Delivery</button>
+          </div>
+
+          <!-- Quick Table / Token selector -->
+          <select id="billing-table-select" class="px-3 py-2 rounded-xl bg-[#14110E] border border-brand-border text-xs font-medium text-white focus:outline-none focus:border-brand-gold transition-colors">
+            <option value="Table 1">Table 1 (மேஜை 1)</option>
+            <option value="Table 2">Table 2 (மேஜை 2)</option>
+            <option value="Table 3">Table 3 (மேஜை 3)</option>
+            <option value="Table 4">Table 4 (மேஜை 4)</option>
+            <option value="Table 5">Table 5 (மேஜை 5)</option>
+            <option value="Table 6">Table 6 (மேஜை 6)</option>
+            <option value="Table 7">Table 7 (மேஜை 7)</option>
+            <option value="Table 8">Table 8 (மேஜை 8)</option>
+            <option value="Parcel Counter" selected>Parcel / Walk-In Counter</option>
+            <option value="VIP Cabin">VIP Heritage Cabin</option>
+          </select>
+
+          <!-- New / Clear Order Button -->
+          <button type="button" id="btn-billing-reset" class="px-3.5 py-2 text-xs font-semibold text-gray-400 hover:text-white bg-[#14110E] border border-brand-border hover:border-red-500/50 rounded-xl transition-all flex items-center gap-1.5 cursor-pointer">
+            🔄 New Bill
+          </button>
+        </div>
+      </div>
+
+      <!-- Main Split: Menu Catalog (Left) + Live Cart (Right) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        
+        <!-- LEFT: Interactive Food Selection Catalog (Col 7 on LG, Col 8 on XL) -->
+        <div class="lg:col-span-7 xl:col-span-8 space-y-4">
+          
+          <!-- Catalog Toolbar: Search + Veg Toggle + Categories -->
+          <div class="p-4 rounded-2xl bg-brand-card border border-brand-border space-y-3">
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
+              <!-- Search Input -->
+              <div class="relative w-full sm:flex-1">
+                <input 
+                  type="text" 
+                  id="billing-search-input" 
+                  placeholder="Click food or search by name in English or தமிழ் (e.g. Dosa, தோசை, Biryani, Coffee)..." 
+                  class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#14110E] border border-brand-border text-sm text-white placeholder-gray-500 focus:outline-none focus:border-brand-gold transition-colors"
+                />
+                <svg class="w-4 h-4 absolute left-3.5 top-3.5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                <button type="button" id="billing-clear-search" class="hidden absolute right-3 top-2.5 text-gray-400 hover:text-white text-sm font-bold">&times;</button>
+              </div>
+
+              <!-- Veg / Non-Veg filter toggle -->
+              <div class="flex items-center gap-1.5 shrink-0 text-xs">
+                <button type="button" data-diet="all" class="billing-diet-pill active px-3 py-2 rounded-xl bg-brand-gold text-black font-bold transition-all cursor-pointer">All Items</button>
+                <button type="button" data-diet="veg" class="billing-diet-pill px-3 py-2 rounded-xl bg-[#14110E] border border-brand-border text-emerald-400 hover:border-emerald-500 transition-all cursor-pointer">🟢 Veg</button>
+                <button type="button" data-diet="nonveg" class="billing-diet-pill px-3 py-2 rounded-xl bg-[#14110E] border border-brand-border text-amber-400 hover:border-amber-500 transition-all cursor-pointer">🔴 Non-Veg</button>
+              </div>
+            </div>
+
+            <!-- Category Pills Bar -->
+            <div id="billing-category-pills" class="flex items-center gap-1.5 overflow-x-auto pb-1 custom-scrollbar text-xs">
+              <!-- Rendered dynamically -->
+            </div>
+          </div>
+
+          <!-- Food Grid: Visual Touch Cards -->
+          <div>
+            <div class="flex items-center justify-between text-xs text-gray-400 px-1 mb-2">
+              <span class="flex items-center gap-1.5">
+                <span>👆 Tap or click any dish below to instantly add to bill</span>
+                <span class="text-gray-500 font-tamil">(உணவை அழுத்தினால் பில்லில் சேரும்)</span>
+              </span>
+              <span id="billing-menu-count-badge" class="font-mono text-brand-gold">Showing dishes...</span>
+            </div>
+
+            <div id="billing-menu-grid" class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4 max-h-[660px] overflow-y-auto p-1 custom-scrollbar">
+              <!-- Rendered via JS -->
+            </div>
+
+            <!-- Empty search result state -->
+            <div id="billing-menu-empty" class="hidden py-16 text-center text-gray-400 bg-brand-card border border-brand-border rounded-2xl">
+              <span class="text-3xl">🔍</span>
+              <p class="text-sm font-semibold text-white mt-2">No dishes match your search or filter</p>
+              <p class="text-xs text-gray-500 mt-1">Try another keyword or click "All Items".</p>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- RIGHT: Live Customer Bill / Cart & Payment Terminal (Col 5 on LG, Col 4 on XL) -->
+        <div class="lg:col-span-5 xl:col-span-4 sticky top-24 space-y-4">
+          
+          <div class="rounded-3xl bg-brand-card border-2 border-brand-gold/40 shadow-2xl overflow-hidden flex flex-col">
+            
+            <!-- Cart Header -->
+            <div class="p-4 bg-[#14110E] border-b border-brand-border/80 flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="text-lg">🧾</span>
+                <div>
+                  <h3 class="font-cinzel text-base font-bold text-white leading-tight">Customer Bill</h3>
+                  <p class="text-[11px] text-gray-400 font-tamil">ரசீது மற்றும் கட்டண விவரம்</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-2">
+                <span id="billing-cart-total-badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-brand-gold text-black font-mono">0 items</span>
+                <button type="button" id="btn-cart-clear" class="text-xs text-red-400 hover:text-red-300 font-semibold px-2 py-1 rounded-lg hover:bg-red-950/40 transition-colors cursor-pointer" title="Clear all items">
+                  Clear
+                </button>
+              </div>
+            </div>
+
+            <!-- Customer Phone & Loyalty Match Input -->
+            <div class="px-4 py-3 bg-[#110E0C] border-b border-brand-border/60 space-y-2">
+              <div class="flex items-center justify-between">
+                <label class="text-[11px] font-semibold uppercase tracking-wider text-gray-300">
+                  Customer Mobile / Loyalty Member
+                </label>
+                <span id="billing-loyalty-status" class="hidden text-[10px] font-bold text-emerald-400 flex items-center gap-1">
+                  ⭐ Verified Member
+                </span>
+              </div>
+              <div class="relative">
+                <input 
+                  type="text" 
+                  id="billing-customer-phone" 
+                  placeholder="Enter phone (e.g. 077 123 4567) or name..." 
+                  class="w-full pl-8 pr-4 py-2 text-xs rounded-xl bg-[#14110E] border border-brand-border text-white placeholder-gray-500 focus:outline-none focus:border-brand-gold transition-colors font-mono"
+                />
+                <span class="absolute left-2.5 top-2.5 text-xs text-gray-400">📱</span>
+              </div>
+              <div id="billing-loyalty-info-card" class="hidden p-2 rounded-xl bg-brand-gold/10 border border-brand-gold/30 text-xs text-gray-200 flex items-center justify-between">
+                <div>
+                  <span class="font-bold text-brand-gold" id="billing-loyalty-member-name">--</span>
+                  <span class="text-[10px] text-gray-400 block font-mono" id="billing-loyalty-member-phone">--</span>
+                </div>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">100 Loyalty Pts</span>
+              </div>
+            </div>
+
+            <!-- Selected Items Scrollable List -->
+            <div id="billing-cart-items-container" class="p-4 max-h-[290px] overflow-y-auto space-y-2.5 custom-scrollbar min-h-[140px]">
+              <!-- Empty State -->
+              <div id="billing-cart-empty" class="py-10 text-center text-gray-400">
+                <span class="text-3xl opacity-50">🍽️</span>
+                <p class="text-xs font-semibold text-gray-300 mt-2">Bill is empty</p>
+                <p class="text-[11px] text-gray-500 mt-0.5">Click any food card on the left to add items automatically.</p>
+              </div>
+              <!-- Cart Items Rendered via JS -->
+            </div>
+
+            <!-- Special Offer / Discount Selector -->
+            <div class="px-4 py-3 bg-[#110E0C] border-t border-brand-border/60 space-y-2">
+              <div class="flex items-center justify-between">
+                <label for="billing-offer-select" class="text-[11px] font-semibold uppercase tracking-wider text-brand-gold flex items-center gap-1">
+                  <span>🎉 Apply Special Offer / Discount</span>
+                </label>
+                <span id="billing-offer-badge" class="hidden text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
+                  Applied
+                </span>
+              </div>
+              <select id="billing-offer-select" class="w-full px-3 py-2 rounded-xl bg-[#14110E] border border-brand-border text-xs font-medium text-white focus:outline-none focus:border-brand-gold transition-colors">
+                <option value="">No Offer Selected (0% Discount)</option>
+                <!-- Populated dynamically with active offers -->
+              </select>
+            </div>
+
+            <!-- Price Breakdown Summary -->
+            <div class="p-4 bg-[#14110E] border-t border-brand-border space-y-2 text-xs">
+              <div class="flex items-center justify-between text-gray-400">
+                <span>Items Subtotal</span>
+                <span id="billing-calc-subtotal" class="font-mono font-semibold text-gray-200">LKR 0.00</span>
+              </div>
+              
+              <div id="billing-discount-row" class="hidden flex items-center justify-between text-emerald-400">
+                <span class="flex items-center gap-1">
+                  <span>Discount / Offer (<span id="billing-discount-label">Special</span>)</span>
+                </span>
+                <span id="billing-calc-discount" class="font-mono font-bold">- LKR 0.00</span>
+              </div>
+
+              <!-- Grand Total -->
+              <div class="pt-2 border-t border-brand-border/80 flex items-center justify-between">
+                <div>
+                  <span class="font-cinzel text-sm sm:text-base font-bold text-white">Grand Total</span>
+                  <span class="text-[10px] text-gray-400 block font-tamil">மொத்த கட்டணம்</span>
+                </div>
+                <div class="text-right">
+                  <span id="billing-calc-total" class="font-cinzel text-xl sm:text-2xl font-bold text-brand-gold font-mono tracking-wide">
+                    LKR 0.00
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Payment Method & Cash Tender Calculator -->
+            <div class="px-4 py-3 bg-[#110E0C] border-t border-brand-border/80 space-y-2.5">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-semibold text-gray-300 text-[11px] uppercase tracking-wider">Payment Method:</span>
+                <div class="inline-flex rounded-lg bg-[#14110E] p-0.5 border border-brand-border text-[11px]">
+                  <button type="button" data-pay="cash" class="billing-pay-btn active px-2.5 py-1 rounded bg-brand-gold text-black font-bold cursor-pointer">Cash 💵</button>
+                  <button type="button" data-pay="card" class="billing-pay-btn px-2.5 py-1 rounded text-gray-300 hover:text-white cursor-pointer">Card 💳</button>
+                  <button type="button" data-pay="qr" class="billing-pay-btn px-2.5 py-1 rounded text-gray-300 hover:text-white cursor-pointer">QR 📱</button>
+                </div>
+              </div>
+
+              <!-- Cash Tender Input (when cash is selected) -->
+              <div id="billing-cash-tender-box" class="grid grid-cols-2 gap-2 text-xs">
+                <div>
+                  <label class="block text-[10px] text-gray-400 mb-1">Cash Received (LKR)</label>
+                  <input 
+                    type="number" 
+                    id="billing-cash-tendered" 
+                    placeholder="e.g. 2000" 
+                    class="w-full px-2.5 py-1.5 rounded-lg bg-[#14110E] border border-brand-border text-white text-xs font-mono focus:outline-none focus:border-brand-gold"
+                  />
+                </div>
+                <div>
+                  <label class="block text-[10px] text-gray-400 mb-1">Change to Return</label>
+                  <div id="billing-change-due" class="w-full px-2.5 py-1.5 rounded-lg bg-[#16120E] border border-brand-border text-emerald-400 text-xs font-mono font-bold">
+                    LKR 0.00
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Big Action Buttons: PRINT BILL & COMPLETE -->
+            <div class="p-4 bg-[#14110E] border-t border-brand-border space-y-2">
+              <button 
+                type="button" 
+                id="btn-print-bill" 
+                class="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-brand-gold via-[#E2C364] to-brand-goldHover text-black font-bold text-xs sm:text-sm uppercase tracking-wider shadow-lg shadow-brand-gold/25 hover:scale-[1.01] active:scale-95 transition-all flex items-center justify-center gap-2 cursor-pointer">
+                <svg class="w-5 h-5 stroke-[2.5]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+                <span>🖨️ Print Bill Receipt (பில் அச்சிடு)</span>
+              </button>
+
+              <div class="flex items-center gap-2">
+                <button 
+                  type="button" 
+                  id="btn-save-order-only" 
+                  class="flex-1 py-2 px-3 rounded-xl bg-[#1C1712] border border-brand-border hover:border-brand-gold/50 text-gray-300 hover:text-white text-xs font-semibold transition-all cursor-pointer">
+                  💾 Save Order Only
+                </button>
+                <button 
+                  type="button" 
+                  id="btn-new-order-clear" 
+                  class="flex-1 py-2 px-3 rounded-xl bg-[#1C1712] border border-brand-border hover:border-red-500/50 text-gray-300 hover:text-white text-xs font-semibold transition-all cursor-pointer">
+                  🔄 Clear &amp; New
+                </button>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Today's Sales Summary & Recent Orders Table -->
+      <div class="p-5 rounded-2xl bg-brand-card border border-brand-border space-y-4">
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-3 border-b border-brand-border/60 pb-3">
+          <div>
+            <h3 class="font-cinzel text-base font-bold text-white flex items-center gap-2">
+              <span>📊 Today's Bills &amp; Sales Register</span>
+              <span class="font-tamil text-xs font-normal text-brand-gold">(இன்றைய விற்பனை பதிவு)</span>
+            </h3>
+            <p class="text-xs text-gray-400">All customer receipts printed from this terminal are logged here. You can reprint past bills anytime.</p>
+          </div>
+          
+          <div class="flex items-center gap-3">
+            <div class="text-right">
+              <span class="text-[11px] text-gray-400 block">Today's Revenue</span>
+              <span id="stat-sales-today-revenue" class="text-base font-bold font-mono text-emerald-400">LKR 0.00</span>
+            </div>
+            <div class="text-right border-l border-brand-border pl-3">
+              <span class="text-[11px] text-gray-400 block">Total Bills</span>
+              <span id="stat-sales-today-count" class="text-base font-bold font-mono text-brand-gold">0</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Bills Table -->
+        <div class="overflow-x-auto custom-scrollbar">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-[#14110E] border-b border-brand-border text-[11px] uppercase tracking-wider text-gray-400 font-semibold font-cinzel">
+                <th class="py-2.5 px-3">Bill No.</th>
+                <th class="py-2.5 px-3">Time &amp; Date</th>
+                <th class="py-2.5 px-3">Table / Type</th>
+                <th class="py-2.5 px-3">Customer</th>
+                <th class="py-2.5 px-3">Items Count</th>
+                <th class="py-2.5 px-3">Payment</th>
+                <th class="py-2.5 px-3 text-right">Total Amount</th>
+                <th class="py-2.5 px-3 text-center">Action</th>
+              </tr>
+            </thead>
+            <tbody id="billing-recent-sales-tbody" class="divide-y divide-brand-border/40 font-mono">
+              <!-- Rendered via JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ============================================== -->
+    <!-- SECTION 2: MENU MANAGER VIEW                   -->
+    <!-- ============================================== -->
+    <div id="section-menu" class="space-y-6 hidden">
 
       <!-- Top KPI Bar -->
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
@@ -270,7 +654,99 @@
     </div>
 
     <!-- ============================================== -->
-    <!-- SECTION 2: CUSTOMER LOYALTY & COUNTER OTP VIEW -->
+    <!-- SECTION 3: SPECIAL OFFERS & PROMOS VIEW        -->
+    <!-- ============================================== -->
+    <div id="section-offers" class="space-y-6 hidden">
+
+      <!-- Offers Top Hero Card -->
+      <div class="p-6 sm:p-8 rounded-3xl bg-brand-card border-2 border-brand-gold/40 shadow-2xl relative overflow-hidden">
+        <div class="absolute -right-16 -top-16 w-56 h-56 rounded-full bg-brand-gold/10 blur-3xl pointer-events-none"></div>
+
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-brand-border/80">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-brand-gold/15 text-brand-gold border border-brand-gold/30">
+                🎉 Restaurant Promotions &amp; Discounts Manager
+              </span>
+              <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-medium bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                Connected to POS Billing
+              </span>
+            </div>
+            <h2 class="font-cinzel text-xl sm:text-2xl font-bold text-white mt-2">
+              Manage Special Offers &amp; Promo Codes <span class="font-tamil text-brand-gold font-normal text-base">(சிறப்பு சலுகைகள் &amp; தள்ளுபடி)</span>
+            </h2>
+            <p class="text-xs sm:text-sm text-gray-400 mt-1 max-w-2xl">
+              Create seasonal discounts, festive combos, and percentage offers. Any active offer here can be selected with 1-click in the POS Billing Counter to instantly discount customer bills!
+            </p>
+          </div>
+
+          <div class="shrink-0">
+            <button type="button" id="btn-add-offer" class="px-5 py-3 rounded-xl bg-gradient-to-r from-brand-gold to-brand-goldHover text-black font-bold text-xs uppercase tracking-wider shadow-lg shadow-brand-gold/20 hover:scale-[1.02] active:scale-95 transition-all flex items-center gap-2 cursor-pointer">
+              <svg class="w-4 h-4 stroke-[2.5]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+              + Create New Offer (புதிய சலுகை)
+            </button>
+          </div>
+        </div>
+
+        <!-- Offers KPI Stats -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6">
+          <div class="p-4 rounded-2xl bg-[#14110E] border border-brand-border">
+            <p class="text-xs text-gray-400 font-medium">Total Offers Created</p>
+            <p id="stat-offers-total" class="text-2xl sm:text-3xl font-bold font-cinzel text-brand-gold mt-1">0</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-[#14110E] border border-brand-border">
+            <p class="text-xs text-gray-400 font-medium">Active In Billing</p>
+            <p id="stat-offers-active" class="text-2xl sm:text-3xl font-bold text-emerald-400 mt-1">0</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-[#14110E] border border-brand-border">
+            <p class="text-xs text-gray-400 font-medium">Combo Deals</p>
+            <p id="stat-offers-combos" class="text-2xl sm:text-3xl font-bold text-amber-400 mt-1">0</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-[#14110E] border border-brand-border">
+            <p class="text-xs text-gray-400 font-medium">Times Redeemed</p>
+            <p id="stat-offers-redeemed" class="text-2xl sm:text-3xl font-bold text-purple-400 mt-1">0</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Offers Filter Bar -->
+      <div class="p-4 rounded-2xl bg-brand-card border border-brand-border flex flex-col sm:flex-row items-center justify-between gap-4">
+        <!-- Search Input -->
+        <div class="relative w-full sm:w-80">
+          <input 
+            type="text" 
+            id="offers-search-input" 
+            placeholder="Search offers by title, code or tag..." 
+            class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#14110E] border border-brand-border text-sm text-white placeholder-gray-500 focus:outline-none focus:border-brand-gold transition-colors"
+          />
+          <svg class="w-4 h-4 absolute left-3.5 top-3.5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        </div>
+
+        <!-- Filter Buttons -->
+        <div class="flex items-center gap-1.5 text-xs">
+          <button data-offer-filter="all" class="offer-filter-btn active px-3 py-1.5 rounded-lg bg-brand-gold text-black font-semibold transition-colors cursor-pointer">All Offers</button>
+          <button data-offer-filter="active" class="offer-filter-btn px-3 py-1.5 rounded-lg bg-[#14110E] border border-brand-border text-gray-300 hover:text-white transition-colors cursor-pointer">Active 🟢</button>
+          <button data-offer-filter="inactive" class="offer-filter-btn px-3 py-1.5 rounded-lg bg-[#14110E] border border-brand-border text-gray-300 hover:text-white transition-colors cursor-pointer">Inactive ⚪</button>
+        </div>
+      </div>
+
+      <!-- Offers Grid -->
+      <div id="offers-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Rendered dynamically -->
+      </div>
+
+      <!-- Empty State -->
+      <div id="offers-empty-state" class="hidden py-16 text-center text-gray-400 bg-brand-card border border-brand-border rounded-2xl">
+        <span class="text-4xl">🎁</span>
+        <p class="text-base font-semibold text-white mt-2">No offers found</p>
+        <p class="text-xs text-gray-500 mt-1">Click the "+ Create New Offer" button above to add special deals &amp; discounts.</p>
+      </div>
+
+    </div>
+
+    <!-- ============================================== -->
+    <!-- SECTION 4: CUSTOMER LOYALTY & COUNTER OTP VIEW -->
     <!-- ============================================== -->
     <div id="section-loyalty" class="space-y-6 hidden">
 
@@ -455,6 +931,231 @@
     </div>
 
   </main>
+
+  <!-- ============================================== -->
+  <!-- MODAL: THERMAL RECEIPT PREVIEW & PRINT         -->
+  <!-- ============================================== -->
+  <div id="receipt-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/85 backdrop-blur-md overflow-y-auto">
+    <div class="relative w-full max-w-md bg-[#181410] border border-brand-border text-white rounded-3xl shadow-2xl overflow-hidden my-8">
+      
+      <!-- Top Action Bar inside Modal (Non-printable) -->
+      <div class="p-4 bg-[#14110E] text-white border-b border-brand-border flex items-center justify-between no-print">
+        <div class="flex items-center gap-2">
+          <span class="text-xl">🧾</span>
+          <div>
+            <h3 class="font-cinzel text-sm font-bold text-brand-gold">Customer Thermal Bill Receipt</h3>
+            <p class="text-[10px] text-gray-400 font-tamil">வாடிக்கையாளர் ரசீது அச்சிடல்</p>
+          </div>
+        </div>
+        <button id="btn-close-receipt-modal" type="button" class="text-gray-400 hover:text-white text-2xl font-bold p-1 rounded-lg hover:bg-white/5 transition-colors cursor-pointer">&times;</button>
+      </div>
+
+      <!-- Actual Thermal Receipt Preview / Print Target -->
+      <div class="p-5 bg-[#0C0A08] overflow-y-auto max-h-[72vh] custom-scrollbar">
+        <div id="thermal-receipt-print-area" class="w-full max-w-[310px] mx-auto bg-white text-black p-4 shadow-lg border border-dashed border-gray-300 rounded font-mono text-xs">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+
+      <!-- Bottom Modal Buttons (Non-printable) -->
+      <div class="p-4 bg-[#14110E] border-t border-brand-border flex items-center justify-between gap-3 no-print">
+        <button type="button" id="btn-modal-close-only" class="px-4 py-2 text-xs font-semibold text-gray-300 hover:text-white bg-[#221B14] rounded-xl transition-colors cursor-pointer">
+          Close (மூடு)
+        </button>
+        <button type="button" id="btn-modal-print-trigger" class="flex-1 py-2.5 px-4 rounded-xl bg-brand-gold hover:bg-brand-goldHover text-black font-bold text-xs uppercase tracking-wider shadow-lg shadow-brand-gold/20 flex items-center justify-center gap-2 transition-all cursor-pointer">
+          <svg class="w-4 h-4 stroke-[2.5]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+          Print Receipt Now (அச்சிடு)
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ============================================== -->
+  <!-- MODAL: ADD / EDIT SPECIAL OFFER               -->
+  <!-- ============================================== -->
+  <div id="offer-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm overflow-y-auto">
+    <div class="relative w-full max-w-lg bg-brand-card border border-brand-border rounded-2xl shadow-2xl overflow-hidden my-8">
+      
+      <!-- Modal Header -->
+      <div class="px-6 py-4 bg-[#14110E] border-b border-brand-border flex items-center justify-between">
+        <div>
+          <h3 id="offer-modal-title" class="font-cinzel text-lg font-bold text-brand-gold">Create New Special Offer</h3>
+          <p class="text-xs text-gray-400 font-sans">Appears instantly in POS Billing and applies discounts</p>
+        </div>
+        <button id="btn-close-offer-modal" type="button" class="text-gray-400 hover:text-white text-2xl font-bold p-1 rounded-lg hover:bg-white/5 transition-colors cursor-pointer">&times;</button>
+      </div>
+
+      <!-- Offer Form -->
+      <form id="offer-form" class="p-6 space-y-4 max-h-[75vh] overflow-y-auto custom-scrollbar">
+        <input type="hidden" id="offer-form-mode" value="add">
+        <input type="hidden" id="offer-id" value="">
+
+        <!-- Title in English & Tamil -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-gray-300 mb-1">
+              Offer Title * (English)
+            </label>
+            <input 
+              type="text" 
+              id="offer-title" 
+              required 
+              placeholder="e.g. Weekend Biryani Combo" 
+              class="w-full px-3 py-2.5 rounded-xl bg-[#14110E] border border-brand-border text-sm text-white focus:outline-none focus:border-brand-gold"
+            />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-gray-300 mb-1">
+              Offer Title (தமிழ் பெயர்)
+            </label>
+            <input 
+              type="text" 
+              id="offer-tamil-title" 
+              placeholder="e.g. வார இறுதி பிரியாணி காம்போ" 
+              class="w-full px-3 py-2.5 rounded-xl bg-[#14110E] border border-brand-border text-sm text-white font-tamil focus:outline-none focus:border-brand-gold"
+            />
+          </div>
+        </div>
+
+        <!-- Promo Code & Tag -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-gray-300 mb-1">
+              Promo Code (குறியீடு)
+            </label>
+            <input 
+              type="text" 
+              id="offer-code" 
+              placeholder="e.g. WEEKEND15 or PONGAL" 
+              class="w-full px-3 py-2.5 rounded-xl bg-[#14110E] border border-brand-border text-sm text-brand-gold font-mono uppercase focus:outline-none focus:border-brand-gold"
+            />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-gray-300 mb-1">
+              Badge Tag
+            </label>
+            <select id="offer-tag" class="w-full px-3 py-2.5 rounded-xl bg-[#14110E] border border-brand-border text-sm text-white focus:outline-none focus:border-brand-gold">
+              <option value="HOT DEAL">🔥 HOT DEAL</option>
+              <option value="COMBO SPECIAL">⭐ COMBO SPECIAL</option>
+              <option value="FESTIVAL OFFER">🎉 FESTIVAL OFFER</option>
+              <option value="WEEKEND SPECIAL">📅 WEEKEND SPECIAL</option>
+              <option value="FAMILY FEAST">👨‍👩‍👧‍👦 FAMILY FEAST</option>
+              <option value="HAPPY HOURS">🕒 HAPPY HOURS</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Discount Type & Value -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-gray-300 mb-1">
+              Discount Type *
+            </label>
+            <select id="offer-discount-type" class="w-full px-3 py-2.5 rounded-xl bg-[#14110E] border border-brand-border text-sm text-white focus:outline-none focus:border-brand-gold">
+              <option value="percent">Percentage (%) Off</option>
+              <option value="flat">Flat Amount (LKR) Off</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-gray-300 mb-1">
+              Discount Value *
+            </label>
+            <input 
+              type="number" 
+              id="offer-discount-value" 
+              required 
+              min="1" 
+              placeholder="e.g. 15 for 15% or 300 for LKR 300" 
+              class="w-full px-3 py-2.5 rounded-xl bg-[#14110E] border border-brand-border text-sm text-white font-mono focus:outline-none focus:border-brand-gold"
+            />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-gray-300 mb-1">
+              Min Order (LKR)
+            </label>
+            <input 
+              type="number" 
+              id="offer-min-order" 
+              min="0" 
+              placeholder="e.g. 1500 (0 for none)" 
+              class="w-full px-3 py-2.5 rounded-xl bg-[#14110E] border border-brand-border text-sm text-white font-mono focus:outline-none focus:border-brand-gold"
+            />
+          </div>
+        </div>
+
+        <!-- Validity & Status -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-gray-300 mb-1">
+              Validity / Expiry
+            </label>
+            <input 
+              type="text" 
+              id="offer-expiry" 
+              placeholder="e.g. 2026-12-31 or Ongoing" 
+              class="w-full px-3 py-2.5 rounded-xl bg-[#14110E] border border-brand-border text-sm text-white focus:outline-none focus:border-brand-gold"
+            />
+          </div>
+          <div class="flex items-center pt-6">
+            <label class="relative flex items-center gap-2 cursor-pointer select-none">
+              <input type="checkbox" id="offer-isactive" checked class="w-4 h-4 rounded text-brand-gold bg-[#14110E] border-brand-border focus:ring-0">
+              <span class="text-xs font-semibold text-gray-300">Set as Active (🟢 Enabled in POS Billing)</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Details / Description -->
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-gray-300 mb-1">
+            Offer Description &amp; Terms (விபரம்)
+          </label>
+          <textarea 
+            id="offer-description" 
+            rows="2" 
+            placeholder="e.g. Applicable on all Dine-In and Takeaway orders above LKR 1,500. Valid Friday to Sunday." 
+            class="w-full px-3 py-2 rounded-xl bg-[#14110E] border border-brand-border text-xs text-white placeholder-gray-500 focus:outline-none focus:border-brand-gold resize-none"
+          ></textarea>
+        </div>
+
+        <!-- Modal Actions -->
+        <div class="pt-3 border-t border-brand-border flex items-center justify-end gap-3">
+          <button type="button" id="btn-cancel-offer" class="px-4 py-2.5 rounded-xl text-xs font-medium text-gray-400 hover:text-white bg-[#14110E] border border-brand-border transition-colors cursor-pointer">
+            Cancel
+          </button>
+          <button type="submit" id="btn-save-offer" class="px-6 py-2.5 rounded-xl bg-brand-gold hover:bg-brand-goldHover text-black font-bold text-xs uppercase tracking-wider shadow-lg shadow-brand-gold/20 transition-all cursor-pointer">
+            <span id="offer-save-btn-text">Save Offer (சேமி)</span>
+          </button>
+        </div>
+      </form>
+
+    </div>
+  </div>
+
+  <!-- ============================================== -->
+  <!-- MODAL: DELETE SPECIAL OFFER CONFIRMATION       -->
+  <!-- ============================================== -->
+  <div id="delete-offer-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="w-full max-w-sm p-6 rounded-2xl bg-brand-card border border-brand-border text-center space-y-4 shadow-2xl">
+      <div class="w-12 h-12 rounded-full bg-red-950/40 border border-red-800/50 flex items-center justify-center mx-auto text-xl text-red-400">
+        🗑️
+      </div>
+      <div>
+        <h3 class="font-cinzel text-base font-bold text-white">Delete Special Offer?</h3>
+        <p class="text-xs text-gray-400 mt-1">
+          Are you sure you want to remove <span id="delete-offer-title" class="font-semibold text-white"></span>? This offer will no longer be available in POS billing.
+        </p>
+      </div>
+      <div class="flex items-center gap-2 pt-2">
+        <button type="button" id="btn-cancel-offer-delete" class="flex-1 py-2 rounded-xl text-xs font-medium text-gray-400 hover:text-white bg-[#14110E] border border-brand-border transition-colors cursor-pointer">
+          Cancel
+        </button>
+        <button type="button" id="btn-confirm-offer-delete" class="flex-1 py-2 rounded-xl text-xs font-bold text-white bg-red-600 hover:bg-red-700 transition-colors cursor-pointer">
+          Delete Offer
+        </button>
+      </div>
+    </div>
+  </div>
 
   <!-- Add / Edit Modal -->
   <div id="dish-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm overflow-y-auto">
@@ -1196,46 +1897,851 @@
       });
 
       // ==============================================
-      // TAB NAVIGATION (Menu vs Customer Loyalty)
+      // TAB NAVIGATION (Billing / Menu / Offers / Loyalty)
       // ==============================================
-      const tabBtnMenu = document.getElementById('tab-btn-menu');
-      const tabBtnLoyalty = document.getElementById('tab-btn-loyalty');
-      const sectionMenu = document.getElementById('section-menu');
+      const tabBtnBilling  = document.getElementById('tab-btn-billing');
+      const tabBtnMenu     = document.getElementById('tab-btn-menu');
+      const tabBtnOffers   = document.getElementById('tab-btn-offers');
+      const tabBtnLoyalty  = document.getElementById('tab-btn-loyalty');
+
+      const sectionBilling = document.getElementById('section-billing');
+      const sectionMenu    = document.getElementById('section-menu');
+      const sectionOffers  = document.getElementById('section-offers');
       const sectionLoyalty = document.getElementById('section-loyalty');
-      const btnHeaderRegister = document.getElementById('btn-header-register');
-      const loyaltyTabBadge = document.getElementById('loyalty-tab-badge');
+
+      const btnHeaderBilling   = document.getElementById('btn-header-billing');
+      const btnHeaderAddOffer  = document.getElementById('btn-header-add-offer');
+      const btnHeaderRegister  = document.getElementById('btn-header-register');
+      const loyaltyTabBadge    = document.getElementById('loyalty-tab-badge');
+      const offersTabBadge     = document.getElementById('offers-tab-badge');
+
+      const ACTIVE_TAB_CLS   = 'admin-tab-btn active inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer bg-brand-gold text-black shadow-lg shadow-brand-gold/15';
+      const INACTIVE_TAB_CLS = 'admin-tab-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer bg-[#14110E] border border-brand-border text-gray-300 hover:text-white';
 
       function switchTab(tab) {
-        if (tab === 'menu') {
-          tabBtnMenu.className = 'admin-tab-btn active inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer bg-brand-gold text-black shadow-lg shadow-brand-gold/15';
-          tabBtnLoyalty.className = 'admin-tab-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer bg-[#14110E] border border-brand-border text-gray-300 hover:text-white';
+        // Reset all tabs
+        [tabBtnBilling, tabBtnMenu, tabBtnOffers, tabBtnLoyalty].forEach(b => b.className = INACTIVE_TAB_CLS);
+        [sectionBilling, sectionMenu, sectionOffers, sectionLoyalty].forEach(s => s.classList.add('hidden'));
+        // Reset header buttons
+        btnAddDish.classList.add('hidden');
+        btnHeaderBilling.classList.add('hidden');
+        btnHeaderAddOffer.classList.add('hidden');
+        btnHeaderRegister.classList.add('hidden');
+
+        if (tab === 'billing') {
+          tabBtnBilling.className = ACTIVE_TAB_CLS;
+          sectionBilling.classList.remove('hidden');
+          btnHeaderBilling.classList.remove('hidden');
+        } else if (tab === 'menu') {
+          tabBtnMenu.className = ACTIVE_TAB_CLS;
           sectionMenu.classList.remove('hidden');
-          sectionLoyalty.classList.add('hidden');
           btnAddDish.classList.remove('hidden');
-          btnHeaderRegister.classList.add('hidden');
-        } else {
-          tabBtnLoyalty.className = 'admin-tab-btn active inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer bg-brand-gold text-black shadow-lg shadow-brand-gold/15';
-          tabBtnMenu.className = 'admin-tab-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer bg-[#14110E] border border-brand-border text-gray-300 hover:text-white';
+        } else if (tab === 'offers') {
+          tabBtnOffers.className = ACTIVE_TAB_CLS;
+          sectionOffers.classList.remove('hidden');
+          btnHeaderAddOffer.classList.remove('hidden');
+          renderOffersGrid();
+        } else if (tab === 'loyalty') {
+          tabBtnLoyalty.className = ACTIVE_TAB_CLS;
           sectionLoyalty.classList.remove('hidden');
-          sectionMenu.classList.add('hidden');
-          btnAddDish.classList.add('hidden');
           btnHeaderRegister.classList.remove('hidden');
-          if (allLoyaltyMembers.length === 0) {
-            fetchLoyaltyMembers();
-          }
+          if (allLoyaltyMembers.length === 0) fetchLoyaltyMembers();
         }
       }
 
-      tabBtnMenu.addEventListener('click', () => switchTab('menu'));
-      tabBtnLoyalty.addEventListener('click', () => switchTab('loyalty'));
+      tabBtnBilling.addEventListener('click',  () => switchTab('billing'));
+      tabBtnMenu.addEventListener('click',     () => switchTab('menu'));
+      tabBtnOffers.addEventListener('click',   () => switchTab('offers'));
+      tabBtnLoyalty.addEventListener('click',  () => switchTab('loyalty'));
+
+      btnHeaderBilling.addEventListener('click',  () => switchTab('billing'));
+      btnHeaderAddOffer.addEventListener('click', () => { switchTab('offers'); openOfferModal(); });
       btnHeaderRegister.addEventListener('click', () => {
         switchTab('loyalty');
         const nameInput = document.getElementById('loyalty-input-name');
-        if (nameInput) {
-          nameInput.focus();
-          nameInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        if (nameInput) { nameInput.focus(); nameInput.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+      });
+
+      // ==============================================
+      // POS BILLING COUNTER ENGINE
+      // ==============================================
+      let billingCart = [];         // [{dish, qty}]
+      let billingCurrentOrderType = 'Dine-In';
+      let billingCurrentPayMethod = 'cash';
+      let billingOrderCounter = 1;
+      let billingRecentSales = JSON.parse(localStorage.getItem('skv_billing_sales') || '[]');
+      let billingCurrentDietFilter = 'all';
+      let billingCurrentCatFilter  = 'all';
+      let billingSearchQuery       = '';
+      let billingAppliedOffer      = null;
+
+      // Billing DOM refs
+      const billingMenuGrid        = document.getElementById('billing-menu-grid');
+      const billingMenuEmpty       = document.getElementById('billing-menu-empty');
+      const billingMenuCountBadge  = document.getElementById('billing-menu-count-badge');
+      const billingCatPills        = document.getElementById('billing-category-pills');
+      const billingSearchInput     = document.getElementById('billing-search-input');
+      const billingClearSearch     = document.getElementById('billing-clear-search');
+      const billingCartContainer   = document.getElementById('billing-cart-items-container');
+      const billingCartEmpty       = document.getElementById('billing-cart-empty');
+      const billingCartTotalBadge  = document.getElementById('billing-cart-total-badge');
+      const billingCalcSubtotal    = document.getElementById('billing-calc-subtotal');
+      const billingCalcDiscount    = document.getElementById('billing-calc-discount');
+      const billingCalcTotal       = document.getElementById('billing-calc-total');
+      const billingDiscountRow     = document.getElementById('billing-discount-row');
+      const billingDiscountLabel   = document.getElementById('billing-discount-label');
+      const billingOfferSelect     = document.getElementById('billing-offer-select');
+      const billingOfferBadge      = document.getElementById('billing-offer-badge');
+      const billingCashTendered    = document.getElementById('billing-cash-tendered');
+      const billingChangeDue       = document.getElementById('billing-change-due');
+      const billingCashTenderBox   = document.getElementById('billing-cash-tender-box');
+      const billingDisplayOrderId  = document.getElementById('billing-display-order-id');
+      const billingRecentSalesTbody= document.getElementById('billing-recent-sales-tbody');
+      const statSalesTodayRevenue  = document.getElementById('stat-sales-today-revenue');
+      const statSalesTodayCount    = document.getElementById('stat-sales-today-count');
+      const billingLoyaltyStatus   = document.getElementById('billing-loyalty-status');
+      const billingLoyaltyInfoCard = document.getElementById('billing-loyalty-info-card');
+      const billingLoyaltyMemberName=document.getElementById('billing-loyalty-member-name');
+      const billingLoyaltyMemberPhone=document.getElementById('billing-loyalty-member-phone');
+      const billingCustomerPhone   = document.getElementById('billing-customer-phone');
+      const billingItemsCountBadge = document.getElementById('billing-items-count-badge');
+
+      function getBillingOrderId() {
+        const d = new Date();
+        const ds = `${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}`;
+        return `#SKV-${ds}-${String(billingOrderCounter).padStart(3,'0')}`;
+      }
+
+      function getBillingTable() {
+        return document.getElementById('billing-table-select')?.value || 'Counter';
+      }
+
+      function buildBillingCategoryPills() {
+        const categories = [{id:'all', label:'All Items'}, ...(window.MENU_DATA?.MENU_CATEGORIES?.filter(c=>c.id!=='all')||[
+          {id:'breads-starters',label:'Breads & Starters'},
+          {id:'meals-rice',label:'Meals & Rice'},
+          {id:'non-veg-dosas',label:'Non-Veg Dosas'},
+          {id:'curries',label:'Curry Portions'},
+          {id:'fried-rice',label:'Fried Rice'},
+          {id:'koththu-noodles',label:'Koththu & Noodles'},
+          {id:'beverages',label:'Beverages'}
+        ])];
+
+        billingCatPills.innerHTML = categories.map(cat => `
+          <button type="button" data-billing-cat="${cat.id}" class="billing-cat-pill ${cat.id==='all'?'bg-brand-gold text-black font-bold':'bg-[#14110E] border border-brand-border text-gray-300 hover:text-white'} px-3 py-1.5 rounded-lg whitespace-nowrap transition-all cursor-pointer">
+            ${cat.label}
+          </button>
+        `).join('');
+
+        billingCatPills.querySelectorAll('.billing-cat-pill').forEach(btn => {
+          btn.addEventListener('click', () => {
+            billingCurrentCatFilter = btn.dataset.billingCat;
+            billingCatPills.querySelectorAll('.billing-cat-pill').forEach(b => {
+              b.className = b.className.replace('bg-brand-gold text-black font-bold','bg-[#14110E] border border-brand-border text-gray-300 hover:text-white');
+            });
+            btn.classList.remove('bg-[#14110E]','border','border-brand-border','text-gray-300','hover:text-white');
+            btn.classList.add('bg-brand-gold','text-black','font-bold');
+            renderBillingMenu();
+          });
+        });
+      }
+
+      function getBillingFilteredDishes() {
+        const q = billingSearchQuery.toLowerCase().trim();
+        return allDishes.filter(d => {
+          const dietOk = billingCurrentDietFilter === 'all' ||
+            (billingCurrentDietFilter === 'veg'    && String(d.isVeg).toLowerCase()==='true') ||
+            (billingCurrentDietFilter === 'nonveg' && String(d.isVeg).toLowerCase()!=='true');
+          const catOk  = billingCurrentCatFilter === 'all' || (d.category||'').toLowerCase() === billingCurrentCatFilter;
+          if (!q) return dietOk && catOk;
+          return dietOk && catOk && (
+            (d.name||'').toLowerCase().includes(q) ||
+            (d.tamilName||'').toLowerCase().includes(q) ||
+            (d.category||'').toLowerCase().includes(q)
+          );
+        });
+      }
+
+      function renderBillingMenu() {
+        const dishes = getBillingFilteredDishes();
+        billingMenuCountBadge.textContent = dishes.length + ' dishes';
+
+        if (!dishes.length) {
+          billingMenuGrid.innerHTML = '';
+          billingMenuEmpty.classList.remove('hidden');
+          return;
+        }
+        billingMenuEmpty.classList.add('hidden');
+
+        billingMenuGrid.innerHTML = dishes.map(d => {
+          const isVeg = String(d.isVeg).toLowerCase() === 'true';
+          const inCart = billingCart.find(i => i.dish.id === d.id);
+          const cartQty = inCart ? inCart.qty : 0;
+          const imgSrc  = formatDriveUrl(d.image);
+          const price   = Number(d.price) || 0;
+          return `
+            <button type="button" class="billing-dish-card group relative flex flex-col items-center text-center rounded-2xl bg-brand-card border ${cartQty>0?'border-brand-gold/70 ring-1 ring-brand-gold/50':'border-brand-border hover:border-brand-gold/40'} overflow-hidden transition-all active:scale-95 cursor-pointer shadow-md hover:shadow-xl" data-dish-id="${d.id}">
+              <div class="relative w-full h-28 bg-[#14110E] overflow-hidden shrink-0">
+                <img src="${imgSrc}" alt="${d.name}" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" onerror="this.onerror=null;this.src='images/menu-placeholder.svg'">
+                <div class="absolute top-1.5 left-1.5">
+                  <span class="inline-block w-3 h-3 rounded-full border-2 border-white ${isVeg?'bg-emerald-500':'bg-red-500'}"></span>
+                </div>
+                ${cartQty>0 ? `<div class="absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-brand-gold text-black font-bold text-xs flex items-center justify-center shadow-lg">${cartQty}</div>` : ''}
+              </div>
+              <div class="p-2.5 flex-1 flex flex-col justify-between w-full">
+                <p class="text-xs font-bold text-white leading-tight line-clamp-2">${d.name}</p>
+                ${d.tamilName ? `<p class="text-[10px] text-brand-gold/80 font-tamil mt-0.5">${d.tamilName}</p>` : ''}
+                <div class="mt-2 flex items-center justify-between">
+                  <span class="text-xs font-bold text-brand-gold font-mono">LKR ${price.toLocaleString()}</span>
+                  <span class="text-[10px] text-gray-400 bg-[#14110E] px-1.5 py-0.5 rounded">${d.category||'item'}</span>
+                </div>
+              </div>
+            </button>
+          `;
+        }).join('');
+
+        billingMenuGrid.querySelectorAll('.billing-dish-card').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const dish = allDishes.find(d => d.id === btn.dataset.dishId);
+            if (dish) addToBillingCart(dish);
+          });
+        });
+      }
+
+      function addToBillingCart(dish) {
+        const existing = billingCart.find(i => i.dish.id === dish.id);
+        if (existing) {
+          existing.qty++;
+        } else {
+          billingCart.push({ dish, qty: 1 });
+        }
+        renderBillingCart();
+        renderBillingMenu(); // refresh qty indicators
+        recalcBillingTotals();
+        showToast(`${dish.name} added to bill`, 'success');
+      }
+
+      function removeFromBillingCart(dishId) {
+        const idx = billingCart.findIndex(i => i.dish.id === dishId);
+        if (idx === -1) return;
+        if (billingCart[idx].qty > 1) {
+          billingCart[idx].qty--;
+        } else {
+          billingCart.splice(idx, 1);
+        }
+        renderBillingCart();
+        renderBillingMenu();
+        recalcBillingTotals();
+      }
+
+      function renderBillingCart() {
+        const total = billingCart.reduce((s,i) => s+i.qty, 0);
+        billingCartTotalBadge.textContent = total + (total===1?' item':' items');
+
+        // Update header badge
+        if (total > 0) {
+          billingItemsCountBadge.textContent = total;
+          billingItemsCountBadge.classList.remove('hidden');
+        } else {
+          billingItemsCountBadge.classList.add('hidden');
+        }
+
+        if (!billingCart.length) {
+          billingCartEmpty.classList.remove('hidden');
+          // Clear all item rows
+          Array.from(billingCartContainer.children).forEach(el => {
+            if (!el.id || el.id !== 'billing-cart-empty') el.remove();
+          });
+          return;
+        }
+        billingCartEmpty.classList.add('hidden');
+
+        // Clear old rows
+        Array.from(billingCartContainer.children).forEach(el => {
+          if (el.dataset.cartRow) el.remove();
+        });
+
+        billingCart.forEach((item, idx) => {
+          const price = Number(item.dish.price) || 0;
+          const row = document.createElement('div');
+          row.dataset.cartRow = item.dish.id;
+          row.className = 'flex items-center gap-2 py-2 border-b border-brand-border/50 last:border-0';
+          row.innerHTML = `
+            <div class="flex-1 min-w-0">
+              <p class="text-xs font-semibold text-white truncate">${item.dish.name}</p>
+              <p class="text-[10px] text-gray-400 font-mono">LKR ${price.toLocaleString()} each</p>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" class="billing-cart-minus w-6 h-6 rounded-lg bg-[#14110E] border border-brand-border text-gray-300 hover:text-white hover:bg-red-900/40 text-xs font-bold transition-colors cursor-pointer flex items-center justify-center" data-dish-id="${item.dish.id}">−</button>
+              <span class="text-sm font-bold text-white font-mono w-5 text-center">${item.qty}</span>
+              <button type="button" class="billing-cart-plus w-6 h-6 rounded-lg bg-[#14110E] border border-brand-border text-gray-300 hover:text-brand-gold hover:border-brand-gold transition-colors cursor-pointer flex items-center justify-center text-xs font-bold" data-dish-id="${item.dish.id}">+</button>
+            </div>
+            <span class="text-xs font-bold text-brand-gold font-mono w-20 text-right">LKR ${(price*item.qty).toLocaleString()}</span>
+          `;
+          billingCartContainer.appendChild(row);
+        });
+
+        // Attach qty buttons
+        billingCartContainer.querySelectorAll('.billing-cart-minus').forEach(btn => {
+          btn.addEventListener('click', () => removeFromBillingCart(btn.dataset.dishId));
+        });
+        billingCartContainer.querySelectorAll('.billing-cart-plus').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const dish = allDishes.find(d => d.id === btn.dataset.dishId);
+            if (dish) addToBillingCart(dish);
+          });
+        });
+      }
+
+      function recalcBillingTotals() {
+        const subtotal = billingCart.reduce((s,i) => s + (Number(i.dish.price)||0)*i.qty, 0);
+        let discount = 0;
+
+        if (billingAppliedOffer) {
+          const o = billingAppliedOffer;
+          if (subtotal >= (Number(o.minOrder)||0)) {
+            if (o.discountType === 'percent') {
+              discount = Math.round(subtotal * Number(o.discountValue) / 100);
+            } else {
+              discount = Math.min(Number(o.discountValue), subtotal);
+            }
+          }
+        }
+
+        const total = subtotal - discount;
+
+        billingCalcSubtotal.textContent = 'LKR ' + subtotal.toLocaleString('en', {minimumFractionDigits:2, maximumFractionDigits:2});
+        billingCalcTotal.textContent    = 'LKR ' + total.toLocaleString('en', {minimumFractionDigits:2, maximumFractionDigits:2});
+
+        if (discount > 0 && billingAppliedOffer) {
+          billingDiscountRow.classList.remove('hidden');
+          billingDiscountLabel.textContent = billingAppliedOffer.title || 'Offer';
+          billingCalcDiscount.textContent  = '- LKR ' + discount.toLocaleString('en', {minimumFractionDigits:2, maximumFractionDigits:2});
+          billingOfferBadge.classList.remove('hidden');
+        } else {
+          billingDiscountRow.classList.add('hidden');
+          billingOfferBadge.classList.add('hidden');
+        }
+
+        // Cash change calculation
+        const tendered = parseFloat(billingCashTendered.value) || 0;
+        if (tendered >= total && total > 0) {
+          billingChangeDue.textContent = 'LKR ' + (tendered - total).toLocaleString('en', {minimumFractionDigits:2, maximumFractionDigits:2});
+          billingChangeDue.className = billingChangeDue.className.replace('text-red-400','text-emerald-400');
+        } else if (tendered > 0 && tendered < total) {
+          billingChangeDue.textContent = '- LKR ' + (total - tendered).toLocaleString('en', {minimumFractionDigits:2, maximumFractionDigits:2}) + ' short';
+          billingChangeDue.className = billingChangeDue.className.replace('text-emerald-400','text-red-400');
+        } else {
+          billingChangeDue.textContent = 'LKR 0.00';
+        }
+
+        return { subtotal, discount, total };
+      }
+
+      // Order type buttons
+      document.querySelectorAll('.billing-type-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.billing-type-btn').forEach(b => {
+            b.className = b.className.replace('bg-brand-gold text-black font-bold','text-gray-300 hover:text-white');
+          });
+          btn.classList.remove('text-gray-300','hover:text-white');
+          btn.classList.add('bg-brand-gold','text-black','font-bold');
+          billingCurrentOrderType = btn.textContent.trim().replace(/[^a-zA-Z ]/g,'').trim();
+        });
+      });
+
+      // Pay method buttons
+      document.querySelectorAll('.billing-pay-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.billing-pay-btn').forEach(b => {
+            b.classList.remove('bg-brand-gold','text-black','font-bold');
+            b.classList.add('text-gray-300');
+          });
+          btn.classList.remove('text-gray-300');
+          btn.classList.add('bg-brand-gold','text-black','font-bold');
+          billingCurrentPayMethod = btn.dataset.pay;
+          billingCashTenderBox.style.display = (btn.dataset.pay === 'cash') ? 'grid' : 'none';
+        });
+      });
+
+      // Diet filter pills
+      document.querySelectorAll('.billing-diet-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.billing-diet-pill').forEach(b => {
+            b.classList.remove('bg-brand-gold','text-black','font-bold');
+            b.classList.add('bg-[#14110E]','border','border-brand-border');
+          });
+          btn.classList.remove('bg-[#14110E]','border','border-brand-border');
+          btn.classList.add('bg-brand-gold','text-black','font-bold');
+          billingCurrentDietFilter = btn.dataset.diet;
+          renderBillingMenu();
+        });
+      });
+
+      // Search
+      billingSearchInput.addEventListener('input', e => {
+        billingSearchQuery = e.target.value;
+        billingClearSearch.classList.toggle('hidden', !billingSearchQuery);
+        renderBillingMenu();
+      });
+      billingClearSearch.addEventListener('click', () => {
+        billingSearchInput.value = '';
+        billingSearchQuery = '';
+        billingClearSearch.classList.add('hidden');
+        renderBillingMenu();
+      });
+
+      // Cash tendered
+      billingCashTendered.addEventListener('input', recalcBillingTotals);
+
+      // Offer select
+      billingOfferSelect.addEventListener('change', () => {
+        const offerId = billingOfferSelect.value;
+        const offers  = getStoredOffers();
+        billingAppliedOffer = offerId ? offers.find(o => o.id === offerId) || null : null;
+        recalcBillingTotals();
+      });
+
+      // Cart clear
+      document.getElementById('btn-cart-clear').addEventListener('click', () => {
+        billingCart = [];
+        renderBillingCart();
+        renderBillingMenu();
+        recalcBillingTotals();
+      });
+
+      // New Bill / Reset buttons
+      function resetBillingOrder() {
+        billingCart = [];
+        billingAppliedOffer = null;
+        billingOrderCounter++;
+        billingCashTendered.value = '';
+        billingOfferSelect.value  = '';
+        billingCustomerPhone.value = '';
+        billingLoyaltyStatus.classList.add('hidden');
+        billingLoyaltyInfoCard.classList.add('hidden');
+        billingDisplayOrderId.textContent = getBillingOrderId();
+        renderBillingCart();
+        renderBillingMenu();
+        recalcBillingTotals();
+      }
+
+      document.getElementById('btn-billing-reset').addEventListener('click', resetBillingOrder);
+      document.getElementById('btn-new-order-clear').addEventListener('click', resetBillingOrder);
+      document.getElementById('btn-save-order-only').addEventListener('click', () => showToast('Order saved locally (local register only)', 'success'));
+
+      // Loyalty phone lookup in billing
+      billingCustomerPhone.addEventListener('input', () => {
+        const q = billingCustomerPhone.value.trim().replace(/\D/g,'');
+        if (!q || q.length < 7) {
+          billingLoyaltyStatus.classList.add('hidden');
+          billingLoyaltyInfoCard.classList.add('hidden');
+          return;
+        }
+        const match = allLoyaltyMembers.find(m => {
+          const mPhone = String(m.phone||'').replace(/\D/g,'');
+          return mPhone.endsWith(q) || q.endsWith(mPhone.slice(-7));
+        });
+        if (match) {
+          billingLoyaltyStatus.classList.remove('hidden');
+          billingLoyaltyInfoCard.classList.remove('hidden');
+          billingLoyaltyMemberName.textContent  = match.name || 'Customer';
+          billingLoyaltyMemberPhone.textContent = match.phone || q;
+        } else {
+          billingLoyaltyStatus.classList.add('hidden');
+          billingLoyaltyInfoCard.classList.add('hidden');
         }
       });
+
+      // ---- THERMAL RECEIPT GENERATION ----
+      function buildThermalReceiptHTML(totals) {
+        const now      = new Date();
+        const dateStr  = now.toLocaleDateString('en-LK', {day:'2-digit',month:'short',year:'numeric'});
+        const timeStr  = now.toLocaleTimeString('en-LK', {hour:'2-digit',minute:'2-digit'});
+        const orderId  = billingDisplayOrderId.textContent;
+        const table    = getBillingTable();
+        const payMethod= billingCurrentPayMethod.toUpperCase();
+        const customer = billingCustomerPhone.value.trim() || '—';
+        const orderType= billingCurrentOrderType;
+
+        const itemRows = billingCart.map(item => {
+          const price = Number(item.dish.price) || 0;
+          const lineTotal = price * item.qty;
+          return `
+            <tr>
+              <td style="padding:2px 0;max-width:140px;">${item.dish.name}</td>
+              <td style="text-align:center;padding:2px 4px;">${item.qty}</td>
+              <td style="text-align:right;padding:2px 0;">LKR ${price.toLocaleString()}</td>
+              <td style="text-align:right;padding:2px 0;">LKR ${lineTotal.toLocaleString()}</td>
+            </tr>`;
+        }).join('');
+
+        return `
+          <div style="text-align:center;margin-bottom:6px;">
+            <p style="font-size:15px;font-weight:bold;letter-spacing:1px;">SRI KANDAN VILLAS</p>
+            <p style="font-size:10px;margin:1px 0;">ஸ்ரீ கந்தன் விலாஸ்</p>
+            <p style="font-size:9px;margin:1px 0;">532 Galle Rd, Katubedda, Moratuwa</p>
+            <p style="font-size:9px;margin:1px 0;">Tel: 077 512 4170 | 011 255 8920</p>
+            <p style="font-size:9px;margin:1px 0;">${dateStr} &nbsp; ${timeStr}</p>
+          </div>
+          <div style="border-top:1px dashed #666;border-bottom:1px dashed #666;padding:4px 0;margin-bottom:6px;font-size:9px;">
+            <div style="display:flex;justify-content:space-between;"><span>Bill No:</span><strong>${orderId}</strong></div>
+            <div style="display:flex;justify-content:space-between;"><span>Type:</span><span>${orderType}</span></div>
+            <div style="display:flex;justify-content:space-between;"><span>Table/Counter:</span><span>${table}</span></div>
+            <div style="display:flex;justify-content:space-between;"><span>Customer:</span><span>${customer}</span></div>
+            <div style="display:flex;justify-content:space-between;"><span>Payment:</span><span>${payMethod}</span></div>
+          </div>
+          <table style="width:100%;font-size:9px;border-collapse:collapse;margin-bottom:4px;">
+            <thead><tr style="border-bottom:1px solid #aaa;">
+              <th style="text-align:left;padding:2px 0;">Item</th>
+              <th style="text-align:center;padding:2px 4px;">Qty</th>
+              <th style="text-align:right;padding:2px 0;">Unit</th>
+              <th style="text-align:right;padding:2px 0;">Total</th>
+            </tr></thead>
+            <tbody>${itemRows}</tbody>
+          </table>
+          <div style="border-top:1px dashed #666;padding-top:4px;font-size:9px;">
+            <div style="display:flex;justify-content:space-between;"><span>Subtotal:</span><span>LKR ${totals.subtotal.toLocaleString('en',{minimumFractionDigits:2})}</span></div>
+            ${totals.discount>0 ? `<div style="display:flex;justify-content:space-between;color:#1a7a1a;"><span>Discount (${billingAppliedOffer?.title||'Offer'}):</span><span>- LKR ${totals.discount.toLocaleString('en',{minimumFractionDigits:2})}</span></div>` : ''}
+            <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:bold;border-top:1px solid #333;margin-top:3px;padding-top:3px;"><span>GRAND TOTAL:</span><span>LKR ${totals.total.toLocaleString('en',{minimumFractionDigits:2})}</span></div>
+            ${billingCurrentPayMethod==='cash'&&parseFloat(billingCashTendered.value)>0 ? `
+              <div style="display:flex;justify-content:space-between;margin-top:2px;"><span>Cash Received:</span><span>LKR ${parseFloat(billingCashTendered.value).toLocaleString('en',{minimumFractionDigits:2})}</span></div>
+              <div style="display:flex;justify-content:space-between;"><span>Change:</span><span>LKR ${Math.max(0,parseFloat(billingCashTendered.value)-totals.total).toLocaleString('en',{minimumFractionDigits:2})}</span></div>
+            ` : ''}
+          </div>
+          <div style="text-align:center;margin-top:8px;font-size:8px;border-top:1px dashed #666;padding-top:6px;">
+            <p>Thank you for dining with us!</p>
+            <p>நன்றி! மீண்டும் வருக!</p>
+            <p style="margin-top:3px;">www.srikandanvillas.com</p>
+          </div>`;
+      }
+
+      function saveBillToRegister(totals) {
+        const bill = {
+          id: billingDisplayOrderId.textContent,
+          time: new Date().toLocaleTimeString('en-LK',{hour:'2-digit',minute:'2-digit'}),
+          date: new Date().toLocaleDateString('en-LK',{day:'2-digit',month:'short',year:'numeric'}),
+          table: getBillingTable(),
+          orderType: billingCurrentOrderType,
+          customer: billingCustomerPhone.value.trim() || '—',
+          itemCount: billingCart.reduce((s,i)=>s+i.qty,0),
+          payMethod: billingCurrentPayMethod,
+          total: totals.total,
+          items: billingCart.map(i=>({name:i.dish.name, qty:i.qty, price:Number(i.dish.price)||0}))
+        };
+        billingRecentSales.unshift(bill);
+        if (billingRecentSales.length > 50) billingRecentSales = billingRecentSales.slice(0,50);
+        try { localStorage.setItem('skv_billing_sales', JSON.stringify(billingRecentSales)); } catch(_){}
+        renderBillingSalesTable();
+        updateBillingSalesStats();
+      }
+
+      function renderBillingSalesTable() {
+        if (!billingRecentSales.length) {
+          billingRecentSalesTbody.innerHTML = '<tr><td colspan="8" class="py-8 text-center text-xs text-gray-400">No bills recorded yet today. Print your first bill to see it here.</td></tr>';
+          return;
+        }
+        billingRecentSalesTbody.innerHTML = billingRecentSales.map(b => `
+          <tr class="hover:bg-white/[0.02]">
+            <td class="py-2.5 px-3 font-bold text-brand-gold">${b.id}</td>
+            <td class="py-2.5 px-3 text-gray-300">${b.time} &nbsp;<span class="text-gray-500">${b.date}</span></td>
+            <td class="py-2.5 px-3">${b.table}</td>
+            <td class="py-2.5 px-3 text-gray-300">${b.customer}</td>
+            <td class="py-2.5 px-3 text-center">${b.itemCount}</td>
+            <td class="py-2.5 px-3 capitalize">${b.payMethod}</td>
+            <td class="py-2.5 px-3 text-right font-bold text-emerald-400">LKR ${b.total.toLocaleString('en',{minimumFractionDigits:2})}</td>
+            <td class="py-2.5 px-3 text-center">
+              <button type="button" class="btn-reprint-bill text-xs text-brand-gold hover:underline cursor-pointer" data-bill-id="${b.id}">🖨️ Reprint</button>
+            </td>
+          </tr>`).join('');
+
+        billingRecentSalesTbody.querySelectorAll('.btn-reprint-bill').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const bill = billingRecentSales.find(b => b.id === btn.dataset.billId);
+            if (!bill) return;
+            const receiptArea = document.getElementById('thermal-receipt-print-area');
+            receiptArea.innerHTML = `
+              <div style="font-family:'Courier New',monospace;font-size:11px;text-align:center;"><p style="font-size:14px;font-weight:bold;">SRI KANDAN VILLAS</p><p>532 Galle Rd, Moratuwa</p><p>${bill.time} ${bill.date}</p><p>Bill: ${bill.id} | ${bill.table}</p></div>
+              <hr style="border-top:1px dashed #666;margin:4px 0;">
+              <table style="width:100%;font-size:10px;"><tbody>${bill.items.map(i=>`<tr><td>${i.name} x${i.qty}</td><td style="text-align:right;">LKR ${(i.price*i.qty).toLocaleString()}</td></tr>`).join('')}</tbody></table>
+              <hr style="border-top:1px dashed #666;margin:4px 0;">
+              <div style="text-align:right;font-size:12px;font-weight:bold;">TOTAL: LKR ${bill.total.toLocaleString('en',{minimumFractionDigits:2})}</div>
+              <p style="text-align:center;font-size:9px;margin-top:6px;">Thank you! நன்றி!</p>`;
+            document.getElementById('receipt-modal').classList.remove('hidden');
+          });
+        });
+      }
+
+      function updateBillingSalesStats() {
+        const todayStr = new Date().toLocaleDateString('en-LK',{day:'2-digit',month:'short',year:'numeric'});
+        const todaySales = billingRecentSales.filter(b => b.date === todayStr);
+        const rev = todaySales.reduce((s,b) => s+b.total, 0);
+        statSalesTodayRevenue.textContent = 'LKR ' + rev.toLocaleString('en',{minimumFractionDigits:2});
+        statSalesTodayCount.textContent   = todaySales.length;
+      }
+
+      // Print Bill button
+      document.getElementById('btn-print-bill').addEventListener('click', () => {
+        if (!billingCart.length) { showToast('Add items to the bill first!', 'error'); return; }
+        const totals = recalcBillingTotals();
+        const receiptArea = document.getElementById('thermal-receipt-print-area');
+        receiptArea.innerHTML = buildThermalReceiptHTML(totals);
+        document.getElementById('receipt-modal').classList.remove('hidden');
+        saveBillToRegister(totals);
+      });
+
+      // Receipt modal actions
+      document.getElementById('btn-close-receipt-modal').addEventListener('click', () => document.getElementById('receipt-modal').classList.add('hidden'));
+      document.getElementById('btn-modal-close-only').addEventListener('click', () => document.getElementById('receipt-modal').classList.add('hidden'));
+      document.getElementById('btn-modal-print-trigger').addEventListener('click', () => window.print());
+
+      // ==============================================
+      // SPECIAL OFFERS MANAGER
+      // ==============================================
+      const OFFERS_KEY = 'skv_special_offers';
+      let allOffers = [];
+      let offersSearchQuery = '';
+      let offersCurrentFilter = 'all';
+      let pendingDeleteOfferId = null;
+
+      function getStoredOffers() {
+        try { return JSON.parse(localStorage.getItem(OFFERS_KEY) || '[]'); } catch(_){ return []; }
+      }
+      function saveStoredOffers(list) {
+        try { localStorage.setItem(OFFERS_KEY, JSON.stringify(list)); } catch(_){}
+      }
+
+      function loadOffers() {
+        allOffers = getStoredOffers();
+        offersTabBadge.textContent = allOffers.length;
+        updateOffersKPIs();
+        renderOffersGrid();
+        populateBillingOfferDropdown();
+      }
+
+      function updateOffersKPIs() {
+        document.getElementById('stat-offers-total').textContent   = allOffers.length;
+        document.getElementById('stat-offers-active').textContent  = allOffers.filter(o=>o.isActive).length;
+        document.getElementById('stat-offers-combos').textContent  = allOffers.filter(o=>(o.tag||'').includes('COMBO')).length;
+        document.getElementById('stat-offers-redeemed').textContent= allOffers.reduce((s,o)=>s+(Number(o.redeemCount)||0),0);
+      }
+
+      function populateBillingOfferDropdown() {
+        const currentVal = billingOfferSelect.value;
+        billingOfferSelect.innerHTML = '<option value="">No Offer Selected (0% Discount)</option>';
+        const active = allOffers.filter(o => o.isActive);
+        active.forEach(o => {
+          const opt = document.createElement('option');
+          opt.value = o.id;
+          opt.textContent = `${o.tag ? o.tag+' – ' : ''}${o.title} (${o.discountType==='percent'?o.discountValue+'% OFF':'LKR '+o.discountValue+' OFF'})`;
+          billingOfferSelect.appendChild(opt);
+        });
+        if (currentVal) billingOfferSelect.value = currentVal;
+      }
+
+      function renderOffersGrid() {
+        const q = offersSearchQuery.toLowerCase();
+        let filtered = allOffers.filter(o => {
+          if (offersCurrentFilter === 'active'   && !o.isActive) return false;
+          if (offersCurrentFilter === 'inactive' &&  o.isActive) return false;
+          if (!q) return true;
+          return (o.title||'').toLowerCase().includes(q) || (o.code||'').toLowerCase().includes(q) || (o.tag||'').toLowerCase().includes(q);
+        });
+
+        const grid  = document.getElementById('offers-cards-grid');
+        const empty = document.getElementById('offers-empty-state');
+
+        if (!filtered.length) {
+          grid.innerHTML = '';
+          empty.classList.remove('hidden');
+          return;
+        }
+        empty.classList.add('hidden');
+
+        grid.innerHTML = filtered.map(o => {
+          const tagColors = {
+            'HOT DEAL':'bg-red-900/40 text-red-400 border-red-700/40',
+            'COMBO SPECIAL':'bg-amber-900/40 text-amber-400 border-amber-700/40',
+            'FESTIVAL OFFER':'bg-purple-900/40 text-purple-400 border-purple-700/40',
+            'WEEKEND SPECIAL':'bg-blue-900/40 text-blue-400 border-blue-700/40',
+            'FAMILY FEAST':'bg-teal-900/40 text-teal-400 border-teal-700/40',
+            'HAPPY HOURS':'bg-orange-900/40 text-orange-400 border-orange-700/40'
+          };
+          const tagCls = tagColors[o.tag] || 'bg-gray-800/40 text-gray-400 border-gray-700/40';
+          const discLabel = o.discountType==='percent' ? `${o.discountValue}% OFF` : `LKR ${o.discountValue} OFF`;
+
+          return `
+            <div class="p-5 rounded-3xl bg-brand-card border ${o.isActive?'border-brand-gold/30':'border-brand-border'} shadow-lg flex flex-col gap-3 relative overflow-hidden">
+              <div class="absolute top-0 right-0 w-28 h-28 rounded-full opacity-10 blur-2xl ${o.isActive?'bg-brand-gold':'bg-gray-500'} pointer-events-none"></div>
+
+              <div class="flex items-start justify-between gap-3">
+                <div class="flex-1 min-w-0">
+                  <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                    ${o.tag ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${tagCls}">${o.tag}</span>` : ''}
+                    ${o.isActive ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">🟢 ACTIVE</span>' : '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-gray-800/40 text-gray-500 border border-gray-700/40">⚪ INACTIVE</span>'}
+                  </div>
+                  <h4 class="font-cinzel text-sm font-bold text-white">${o.title}</h4>
+                  ${o.tamilTitle ? `<p class="text-[11px] text-brand-gold/80 font-tamil mt-0.5">${o.tamilTitle}</p>` : ''}
+                </div>
+                <div class="text-right shrink-0">
+                  <span class="font-cinzel text-xl font-bold text-brand-gold">${discLabel}</span>
+                </div>
+              </div>
+
+              ${o.code ? `<div class="flex items-center gap-2"><span class="text-[10px] text-gray-400">Code:</span><span class="px-2 py-0.5 rounded bg-[#14110E] border border-brand-border text-xs font-mono font-bold text-brand-gold tracking-wider">${o.code}</span></div>` : ''}
+
+              <div class="grid grid-cols-2 gap-2 text-xs">
+                ${o.minOrder>0 ? `<div class="p-2 rounded-xl bg-[#14110E] border border-brand-border"><span class="text-gray-400 block text-[10px]">Min Order</span><span class="font-bold text-gray-200">LKR ${Number(o.minOrder).toLocaleString()}</span></div>` : ''}
+                ${o.expiry ? `<div class="p-2 rounded-xl bg-[#14110E] border border-brand-border"><span class="text-gray-400 block text-[10px]">Valid Until</span><span class="font-bold text-gray-200">${o.expiry}</span></div>` : ''}
+                <div class="p-2 rounded-xl bg-[#14110E] border border-brand-border"><span class="text-gray-400 block text-[10px]">Redeemed</span><span class="font-bold text-purple-400">${o.redeemCount||0} times</span></div>
+              </div>
+
+              ${o.description ? `<p class="text-[11px] text-gray-400 leading-relaxed">${o.description}</p>` : ''}
+
+              <div class="flex items-center gap-2 pt-2 border-t border-brand-border/60">
+                <button type="button" class="btn-edit-offer flex-1 py-1.5 text-xs font-semibold text-gray-300 hover:text-white bg-[#14110E] border border-brand-border hover:border-brand-gold/50 rounded-xl transition-all cursor-pointer" data-offer-id="${o.id}">
+                  ✏️ Edit
+                </button>
+                <button type="button" class="btn-toggle-offer py-1.5 px-3 text-xs font-semibold rounded-xl transition-all cursor-pointer ${o.isActive?'bg-red-950/30 text-red-400 hover:bg-red-900/40 border border-red-900/40':'bg-emerald-950/30 text-emerald-400 hover:bg-emerald-900/40 border border-emerald-900/40'}" data-offer-id="${o.id}">
+                  ${o.isActive ? '⏸ Pause' : '▶ Activate'}
+                </button>
+                <button type="button" class="btn-delete-offer p-1.5 text-red-400 hover:text-white hover:bg-red-900/40 border border-red-900/40 rounded-xl text-xs transition-colors cursor-pointer" data-offer-id="${o.id}" data-offer-title="${o.title}">
+                  🗑️
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        // Attach actions
+        grid.querySelectorAll('.btn-edit-offer').forEach(btn => {
+          btn.addEventListener('click', () => openOfferModal(btn.dataset.offerId));
+        });
+        grid.querySelectorAll('.btn-toggle-offer').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const o = allOffers.find(x => x.id === btn.dataset.offerId);
+            if (!o) return;
+            o.isActive = !o.isActive;
+            saveStoredOffers(allOffers);
+            loadOffers();
+            showToast(`Offer "${o.title}" ${o.isActive?'activated':'paused'}`, 'success');
+          });
+        });
+        grid.querySelectorAll('.btn-delete-offer').forEach(btn => {
+          btn.addEventListener('click', () => openDeleteOfferModal(btn.dataset.offerId, btn.dataset.offerTitle));
+        });
+      }
+
+      function openOfferModal(editId) {
+        const offerModal = document.getElementById('offer-modal');
+        const offerForm  = document.getElementById('offer-form');
+        offerForm.reset();
+        document.getElementById('offer-isactive').checked = true;
+
+        if (editId) {
+          const o = allOffers.find(x => x.id === editId);
+          if (!o) return;
+          document.getElementById('offer-form-mode').value     = 'edit';
+          document.getElementById('offer-modal-title').textContent = `Edit Offer: ${o.title}`;
+          document.getElementById('offer-id').value            = o.id;
+          document.getElementById('offer-title').value         = o.title || '';
+          document.getElementById('offer-tamil-title').value   = o.tamilTitle || '';
+          document.getElementById('offer-code').value          = o.code || '';
+          document.getElementById('offer-tag').value           = o.tag || 'HOT DEAL';
+          document.getElementById('offer-discount-type').value = o.discountType || 'percent';
+          document.getElementById('offer-discount-value').value= o.discountValue || '';
+          document.getElementById('offer-min-order').value     = o.minOrder || '';
+          document.getElementById('offer-expiry').value        = o.expiry || '';
+          document.getElementById('offer-isactive').checked    = !!o.isActive;
+          document.getElementById('offer-description').value   = o.description || '';
+        } else {
+          document.getElementById('offer-form-mode').value     = 'add';
+          document.getElementById('offer-modal-title').textContent = 'Create New Special Offer';
+          document.getElementById('offer-id').value            = '';
+        }
+        offerModal.classList.remove('hidden');
+      }
+
+      function closeOfferModal() {
+        document.getElementById('offer-modal').classList.add('hidden');
+      }
+
+      function openDeleteOfferModal(id, title) {
+        pendingDeleteOfferId = id;
+        document.getElementById('delete-offer-title').textContent = title || id;
+        document.getElementById('delete-offer-modal').classList.remove('hidden');
+      }
+
+      // Offer form submit
+      document.getElementById('offer-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const mode  = document.getElementById('offer-form-mode').value;
+        const id    = document.getElementById('offer-id').value || ('offer-' + Date.now());
+        const offer = {
+          id,
+          title:         document.getElementById('offer-title').value.trim(),
+          tamilTitle:    document.getElementById('offer-tamil-title').value.trim(),
+          code:          document.getElementById('offer-code').value.trim().toUpperCase(),
+          tag:           document.getElementById('offer-tag').value,
+          discountType:  document.getElementById('offer-discount-type').value,
+          discountValue: parseFloat(document.getElementById('offer-discount-value').value)||0,
+          minOrder:      parseFloat(document.getElementById('offer-min-order').value)||0,
+          expiry:        document.getElementById('offer-expiry').value.trim(),
+          isActive:      document.getElementById('offer-isactive').checked,
+          description:   document.getElementById('offer-description').value.trim(),
+          redeemCount:   mode==='edit' ? (allOffers.find(o=>o.id===id)?.redeemCount||0) : 0
+        };
+        if (mode === 'add') {
+          allOffers.unshift(offer);
+        } else {
+          const idx = allOffers.findIndex(o => o.id === id);
+          if (idx >= 0) allOffers[idx] = offer;
+        }
+        saveStoredOffers(allOffers);
+        closeOfferModal();
+        loadOffers();
+        showToast(`Offer "${offer.title}" ${mode==='add'?'created':'updated'} successfully!`, 'success');
+      });
+
+      // Offer modal close buttons
+      document.getElementById('btn-close-offer-modal').addEventListener('click', closeOfferModal);
+      document.getElementById('btn-cancel-offer').addEventListener('click', closeOfferModal);
+
+      // Delete offer
+      document.getElementById('btn-confirm-offer-delete').addEventListener('click', () => {
+        if (!pendingDeleteOfferId) return;
+        allOffers = allOffers.filter(o => o.id !== pendingDeleteOfferId);
+        saveStoredOffers(allOffers);
+        pendingDeleteOfferId = null;
+        document.getElementById('delete-offer-modal').classList.add('hidden');
+        loadOffers();
+        showToast('Offer deleted', 'success');
+      });
+      document.getElementById('btn-cancel-offer-delete').addEventListener('click', () => {
+        pendingDeleteOfferId = null;
+        document.getElementById('delete-offer-modal').classList.add('hidden');
+      });
+
+      // Offers search & filter
+      document.getElementById('offers-search-input').addEventListener('input', e => {
+        offersSearchQuery = e.target.value;
+        renderOffersGrid();
+      });
+      document.querySelectorAll('.offer-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.offer-filter-btn').forEach(b => {
+            b.classList.remove('bg-brand-gold','text-black');
+            b.classList.add('bg-[#14110E]','border','border-brand-border','text-gray-300');
+          });
+          btn.classList.remove('bg-[#14110E]','border','border-brand-border','text-gray-300');
+          btn.classList.add('bg-brand-gold','text-black');
+          offersCurrentFilter = btn.dataset.offerFilter;
+          renderOffersGrid();
+        });
+      });
+
+      // btn-add-offer in section itself (separate from header btn)
+      document.getElementById('btn-add-offer')?.addEventListener('click', () => openOfferModal());
 
       // ==============================================
       // CUSTOMER LOYALTY CLUB & COUNTER OTP SYSTEM
@@ -1917,11 +3423,25 @@
       const pinError = document.getElementById('pin-error');
       const btnLogout = document.getElementById('btn-logout');
 
+      function initBillingUI() {
+        buildBillingCategoryPills();
+        billingDisplayOrderId.textContent = getBillingOrderId();
+        renderBillingCart();
+        renderBillingMenu();
+        recalcBillingTotals();
+        loadOffers();
+        renderBillingSalesTable();
+        updateBillingSalesStats();
+      }
+
       function checkAuth() {
         if (sessionStorage.getItem('kandan_admin_authenticated') === 'true') {
           pinScreen.classList.add('hidden');
-          fetchDishes();
+          // Start on billing tab by default
+          switchTab('billing');
+          fetchDishes().then(() => { renderBillingMenu(); });
           fetchLoyaltyMembers();
+          initBillingUI();
         } else {
           pinScreen.classList.remove('hidden');
           setTimeout(() => pinInput.focus(), 150);
@@ -1936,9 +3456,11 @@
           pinScreen.classList.add('hidden');
           pinError.classList.add('hidden');
           pinInput.value = '';
-          showToast('Welcome! Admin Portal Unlocked', 'success');
-          fetchDishes();
+          showToast('Welcome! Admin Portal Unlocked 🎉', 'success');
+          switchTab('billing');
+          fetchDishes().then(() => { renderBillingMenu(); });
           fetchLoyaltyMembers();
+          initBillingUI();
         } else {
           pinError.classList.remove('hidden');
           pinInput.classList.add('border-red-500');
