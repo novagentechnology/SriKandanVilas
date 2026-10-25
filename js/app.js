@@ -1140,7 +1140,7 @@
       });
     }
 
-    const sectionIds = ['sanctuary', 'culinary-menu', 'loyalty-club', 'reviews', 'heritage', 'location-delivery', 'contact'];
+    const sectionIds = ['sanctuary', 'culinary-menu', 'reviews', 'heritage', 'location-delivery', 'contact'];
     const sectionElements = sectionIds
       .map((id) => document.getElementById(id))
       .filter(Boolean);
@@ -1372,7 +1372,50 @@
       }
     });
 
-    form.addEventListener('submit', async (e) => {
+    // Step 2 OTP Elements
+    const stepDetails = document.getElementById('loyalty-step-details');
+    const stepOtp = document.getElementById('loyalty-step-otp');
+    const otpTargetPhone = document.getElementById('loyalty-otp-target-phone');
+    const otpDemoCode = document.getElementById('loyalty-otp-demo-code');
+    const otpInput = document.getElementById('loyalty-otp-input');
+    const otpError = document.getElementById('loyalty-otp-error');
+    const verifyBtn = document.getElementById('loyalty-verify-btn');
+    const verifySpinner = document.getElementById('loyalty-verify-spinner');
+    const resendOtpBtn = document.getElementById('loyalty-resend-otp-btn');
+    const changePhoneBtn = document.getElementById('loyalty-change-phone-btn');
+
+    let pendingPublicSignup = null;
+
+    function resetPublicLoyaltyForm() {
+      if (stepDetails) stepDetails.classList.remove('hidden');
+      if (stepOtp) stepOtp.classList.add('hidden');
+      if (otpError) otpError.classList.add('hidden');
+      if (otpInput) otpInput.value = '';
+      pendingPublicSignup = null;
+    }
+
+    if (changePhoneBtn) {
+      changePhoneBtn.addEventListener('click', () => {
+        resetPublicLoyaltyForm();
+        if (phoneInput) phoneInput.focus();
+      });
+    }
+
+    if (resendOtpBtn) {
+      resendOtpBtn.addEventListener('click', () => {
+        if (!pendingPublicSignup) return;
+        const newCode = String(Math.floor(1000 + Math.random() * 9000));
+        pendingPublicSignup.otp = newCode;
+        if (otpDemoCode) otpDemoCode.textContent = newCode;
+        if (otpInput) {
+          otpInput.value = '';
+          otpInput.focus();
+        }
+        if (otpError) otpError.classList.add('hidden');
+      });
+    }
+
+    form.addEventListener('submit', (e) => {
       e.preventDefault();
 
       const name = nameInput?.value?.trim() || '';
@@ -1393,48 +1436,104 @@
         formattedPhone = rawPhone.startsWith('+') ? rawPhone : `+94 ${rawPhone}`;
       }
 
-      const signupDate = new Date().toISOString().replace('T', ' ').substring(0, 19);
+      // Generate 4-digit OTP for verification
+      const generatedOtp = String(Math.floor(1000 + Math.random() * 9000));
+      pendingPublicSignup = {
+        name,
+        phone: formattedPhone,
+        cleanDigits: digitsOnly,
+        otp: generatedOtp
+      };
 
-      // Loading state
-      if (submitBtn) submitBtn.disabled = true;
-      if (btnSpinner) btnSpinner.classList.remove('hidden');
-      if (btnText) btnText.textContent = 'Enrolling in Club...';
+      if (otpTargetPhone) otpTargetPhone.textContent = formattedPhone;
+      if (otpDemoCode) otpDemoCode.textContent = generatedOtp;
+      if (otpError) otpError.classList.add('hidden');
+      if (otpInput) otpInput.value = '';
 
-      // Save loyalty signup to Google Sheet via SheetDB
-      const loyaltySheetName = RESTAURANT_INFO.sheetDbSheetName || 'loyalty';
-      const LOYALTY_SHEET_URL = `${RESTAURANT_INFO.sheetDbApiUrl || 'https://sheetdb.io/api/v1/bn6f6pggiikm5'}?sheet=${encodeURIComponent(loyaltySheetName)}`;
-      try {
-        await fetch(LOYALTY_SHEET_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify({
-            data: [{
-              name: name,
-              phone: formattedPhone,
-              signup_date: signupDate
-            }]
-          })
-        });
-      } catch (err) {
-        console.warn('Could not save loyalty signup to Google Sheet:', err.message);
-      }
-
-      // Local storage backup
-      try {
-        const stored = JSON.parse(localStorage.getItem('sri_kandan_loyalty_members') || '[]');
-        stored.push({ name, phone: formattedPhone, signup_date: signupDate });
-        localStorage.setItem('sri_kandan_loyalty_members', JSON.stringify(stored));
-      } catch (_) {}
-
-      if (submitBtn) submitBtn.disabled = false;
-      if (btnSpinner) btnSpinner.classList.add('hidden');
-      if (btnText) btnText.textContent = 'Join Offers Club & Unlock Rewards';
-      form.reset();
-      closeLoyaltyFormModal();
-      openSuccessModal(name, formattedPhone);
-
-
+      if (stepDetails) stepDetails.classList.add('hidden');
+      if (stepOtp) stepOtp.classList.remove('hidden');
+      if (otpInput) setTimeout(() => otpInput.focus(), 150);
     });
+
+    if (verifyBtn) {
+      verifyBtn.addEventListener('click', async () => {
+        if (!pendingPublicSignup) return;
+
+        const enteredCode = otpInput?.value?.trim() || '';
+        if (enteredCode !== pendingPublicSignup.otp) {
+          if (otpError) {
+            otpError.textContent = '❌ Invalid code. Please enter the 4-digit OTP.';
+            otpError.classList.remove('hidden');
+          }
+          if (otpInput) {
+            otpInput.classList.add('border-red-500');
+            setTimeout(() => otpInput.classList.remove('border-red-500'), 1500);
+          }
+          return;
+        }
+
+        // Verified!
+        if (verifyBtn) verifyBtn.disabled = true;
+        if (verifySpinner) verifySpinner.classList.remove('hidden');
+
+        const { name, phone } = pendingPublicSignup;
+        const memberId = 'LOY-' + Date.now().toString().slice(-6);
+        const signupDate = new Date().toISOString().replace('T', ' ').substring(0, 19);
+        const taggedDate = `${signupDate} [Verified Online 🟢]`;
+
+        // Save loyalty signup to Google Sheet via SheetDB (prefix phone with ' to avoid Google Sheets #ERROR!)
+        const loyaltySheetName = RESTAURANT_INFO.sheetDbSheetName || 'loyalty';
+        const LOYALTY_SHEET_URL = `${RESTAURANT_INFO.sheetDbApiUrl || 'https://sheetdb.io/api/v1/bn6f6pggiikm5'}?sheet=${encodeURIComponent(loyaltySheetName)}`;
+        try {
+          await fetch(LOYALTY_SHEET_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify({
+              data: [{
+                id: memberId,
+                name: name,
+                phone: "'" + phone,
+                signup_date: taggedDate
+              }]
+            })
+          });
+        } catch (err) {
+          console.warn('Could not save loyalty signup to Google Sheet:', err.message);
+        }
+
+        // Local storage backup
+        try {
+          const stored = JSON.parse(localStorage.getItem('sri_kandan_loyalty_members') || '[]');
+          stored.push({
+            id: memberId,
+            name,
+            phone,
+            signup_date: signupDate,
+            verified: true,
+            points: 100,
+            source: 'Website Online'
+          });
+          localStorage.setItem('sri_kandan_loyalty_members', JSON.stringify(stored));
+        } catch (_) {}
+
+        if (verifyBtn) verifyBtn.disabled = false;
+        if (verifySpinner) verifySpinner.classList.add('hidden');
+
+        form.reset();
+        resetPublicLoyaltyForm();
+        closeLoyaltyFormModal();
+        openSuccessModal(name, phone);
+      });
+    }
+
+    if (otpInput) {
+      otpInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          if (verifyBtn) verifyBtn.click();
+        }
+      });
+    }
   }
 
   // 9. GOOGLE REVIEWS - Fetch from Sheet & Submit to Sheet

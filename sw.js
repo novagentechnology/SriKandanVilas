@@ -4,7 +4,7 @@
  * Provides offline navigation, asset caching, stale-while-revalidate, and network resilience.
  */
 
-const CACHE_NAME = 'kandan-villas-cache-v7';
+const CACHE_NAME = 'kandan-villas-cache-v9';
 const STATIC_ASSETS = [
   './',
   './index.html',
