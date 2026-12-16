@@ -35,17 +35,17 @@
     const map = {
       COMPLETED: { label: 'Completed', cls: 'sms-status-completed' },
       DELIVERED: { label: 'Delivered', cls: 'sms-status-completed' },
-      OPTED_IN: { label: 'Opted In', cls: 'sms-status-completed' },
-      PARTIALLY_FAILED: { label: 'Partially Failed', cls: 'sms-status-partial' },
+      OPTED_IN: { label: 'Subscribed', cls: 'sms-status-completed' },
+      PARTIALLY_FAILED: { label: 'Partially Sent', cls: 'sms-status-partial' },
       NOT_PROVIDED: { label: 'No Consent', cls: 'sms-status-partial' },
       FAILED: { label: 'Failed', cls: 'sms-status-failed' },
-      OPTED_OUT: { label: 'Opted Out', cls: 'sms-status-failed' },
+      OPTED_OUT: { label: 'Unsubscribed', cls: 'sms-status-failed' },
       PENDING: { label: 'Pending', cls: 'sms-status-pending' },
       QUEUED: { label: 'Queued', cls: 'sms-status-pending' },
       SUBMITTED: { label: 'Submitted', cls: 'sms-status-pending' },
       DRAFT: { label: 'Draft', cls: 'sms-status-neutral' },
       CANCELLED: { label: 'Cancelled', cls: 'sms-status-neutral' },
-      SKIPPED_OPT_OUT: { label: 'Skipped (Opt-Out)', cls: 'sms-status-neutral' },
+      SKIPPED_OPT_OUT: { label: 'Skipped (Unsubscribed)', cls: 'sms-status-neutral' },
       UNKNOWN: { label: 'Unknown', cls: 'sms-status-neutral' }
     };
     const info = map[status] || { label: status || 'Unknown', cls: 'sms-status-neutral' };
@@ -60,12 +60,8 @@
     const tabs = [
       { id: 'overview', label: 'Overview' },
       { id: 'customers', label: 'Customers' },
-      { id: 'compose', label: 'Create Campaign' },
-      { id: 'campaigns', label: 'Campaign History' },
-      { id: 'reports', label: 'Delivery Reports' },
-      { id: 'unsubscribed', label: 'Unsubscribed' },
-      { id: 'usage', label: 'Usage & Balance' },
-      { id: 'settings', label: 'SMS Settings' }
+      { id: 'compose', label: 'Send SMS' },
+      { id: 'campaigns', label: 'History' }
     ];
     const dbBadge = dbOk
       ? `<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">SheetDB Connected</span>`
