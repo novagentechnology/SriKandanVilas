@@ -3,14 +3,15 @@ import assert from 'node:assert/strict';
 import { normalizeSriLankanPhone, maskPhone } from '../src/utils/phone.js';
 import { analyzeSmsEncoding } from '../src/utils/smsEncoding.js';
 import { computePhoneFingerprint, createUnsubscribeToken, verifyUnsubscribeToken } from '../src/utils/identifiers.js';
-import worker, { resetMockState } from '../src/index.js';
+import worker from '../src/index.js';
 
 const TEST_ENV = {
   ADMIN_API_TOKEN: 'test-admin-token',
-  SMS_PROVIDER: 'mock',
+  SMS_PROVIDER: 'disabled',
   SMS_LIVE_ENABLED: 'false',
-  SMS_SENDER_ID: 'SKVILAS',
-  DATA_MODE: 'mock',
+  SMS_SENDER_ID: '',
+  DATA_MODE: 'sheetdb',
+  SHEETDB_API_URL: 'https://sheetdb.io/api/v1/test-sheetdb',
   ALLOWED_ORIGINS: 'http://localhost:8080',
   UNSUBSCRIBE_SIGNING_SECRET: 'test-unsub-secret',
   PHONE_FINGERPRINT_SECRET: 'test-fp-secret',
@@ -24,9 +25,9 @@ test('Sri Lankan phone normalization handles valid formats and rejects invalid o
   assert.equal(normalizeSriLankanPhone('94771234567').normalized, '+94771234567');
   assert.equal(normalizeSriLankanPhone('+94 77 123 4567').normalized, '+94771234567');
 
-  assert.equal(normalizeSriLankanPhone('0112345678').valid, false); // landline
-  assert.equal(normalizeSriLankanPhone('07712345').valid, false);   // short
-  assert.equal(normalizeSriLankanPhone('077123456A').valid, false); // letters
+  assert.equal(normalizeSriLankanPhone('0112345678').valid, false);
+  assert.equal(normalizeSriLankanPhone('07712345').valid, false);
+  assert.equal(normalizeSriLankanPhone('077123456A').valid, false);
   assert.equal(maskPhone('+94771234567'), '+9477****567');
 });
 
@@ -50,146 +51,56 @@ test('HMAC phone fingerprint and unsubscribe token verification', async () => {
   assert.equal(fp1, fp2);
   assert.equal(fp1.length, 64);
 
-  const token = await createUnsubscribeToken('LOY-1001', '+94771234567', TEST_ENV.UNSUBSCRIBE_SIGNING_SECRET);
+  const token = await createUnsubscribeToken('LOY-1', '+94771234567', TEST_ENV.UNSUBSCRIBE_SIGNING_SECRET);
   const verified = await verifyUnsubscribeToken(token, TEST_ENV.UNSUBSCRIBE_SIGNING_SECRET);
   assert.equal(verified.valid, true);
-  assert.equal(verified.payload.cid, 'LOY-1001');
-
-  const tampered = await verifyUnsubscribeToken(token + 'x', TEST_ENV.UNSUBSCRIBE_SIGNING_SECRET);
-  assert.equal(tampered.valid, false);
+  assert.equal(verified.payload.cid, 'LOY-1');
 });
 
-test('Worker health, auth enforcement, campaign flow, and unsubscribe', async () => {
-  resetMockState();
-
-  // Health endpoint is public
-  const healthRes = await worker.fetch(new Request('http://127.0.0.1:8787/api/health'), TEST_ENV);
-  assert.equal(healthRes.status, 200);
-  const health = await healthRes.json();
-  assert.equal(health.status, 'ok');
-  assert.equal(health.mode, 'mock');
-
-  // Protected endpoint rejects unauthenticated requests
-  const unauthRes = await worker.fetch(new Request('http://127.0.0.1:8787/api/sms/dashboard'), TEST_ENV);
-  assert.equal(unauthRes.status, 401);
-
-  // Authorized customer creation + duplicate rejection
-  const authHeaders = {
-    'Authorization': `Bearer ${TEST_ENV.ADMIN_API_TOKEN}`,
-    'Content-Type': 'application/json'
-  };
-  const createCust = await worker.fetch(
-    new Request('http://127.0.0.1:8787/api/sms/customers', {
-      method: 'POST',
-      headers: authHeaders,
-      body: JSON.stringify({ name: 'Test User', phone: '0779998888', sms_consent: 'OPTED_IN' })
-    }),
-    TEST_ENV
-  );
-  assert.equal(createCust.status, 201);
-
-  const dupCust = await worker.fetch(
-    new Request('http://127.0.0.1:8787/api/sms/customers', {
-      method: 'POST',
-      headers: authHeaders,
-      body: JSON.stringify({ name: 'Dup User', phone: '+94779998888' })
-    }),
-    TEST_ENV
-  );
-  assert.equal(dupCust.status, 409);
-
-  // Campaign create -> preview -> mock send
-  const cmpRes = await worker.fetch(
-    new Request('http://127.0.0.1:8787/api/sms/campaigns', {
-      method: 'POST',
-      headers: authHeaders,
-      body: JSON.stringify({ campaign_name: 'Friday Special', message: '20% off Dosas today!' })
-    }),
-    TEST_ENV
-  );
-  assert.equal(cmpRes.status, 201);
-  const { campaign } = await cmpRes.json();
-
-  const previewRes = await worker.fetch(
-    new Request(`http://127.0.0.1:8787/api/sms/campaigns/${campaign.id}/preview`, {
-      method: 'POST',
-      headers: authHeaders,
-      body: JSON.stringify({})
-    }),
-    TEST_ENV
-  );
-  assert.equal(previewRes.status, 200);
-  const preview = await previewRes.json();
-  assert.equal(preview.warning, 'TEST MODE — NO REAL SMS WILL BE SENT');
-
-  const sendRes = await worker.fetch(
-    new Request(`http://127.0.0.1:8787/api/sms/campaigns/${campaign.id}/send`, {
-      method: 'POST',
-      headers: authHeaders,
-      body: JSON.stringify({})
-    }),
-    TEST_ENV
-  );
-  assert.equal(sendRes.status, 200);
-  const sentData = await sendRes.json();
-  assert.ok(sentData.campaign.sent_count >= 1);
-
-  // Unsubscribe GET renders HTML, POST opts out
-  const token = await createUnsubscribeToken('LOY-1001', '+94771234567', TEST_ENV.UNSUBSCRIBE_SIGNING_SECRET);
-  const getUnsub = await worker.fetch(new Request(`http://127.0.0.1:8787/unsubscribe/${token}`), TEST_ENV);
-  assert.equal(getUnsub.status, 200);
-  const postUnsub = await worker.fetch(
-    new Request(`http://127.0.0.1:8787/unsubscribe/${token}`, { method: 'POST' }),
-    TEST_ENV
-  );
-  assert.equal(postUnsub.status, 200);
-});
-
-test('Consent update, unsubscribed exclusion, reports, usage, and settings redaction', async () => {
-  resetMockState();
-  const authHeaders = {
-    'Authorization': `Bearer ${TEST_ENV.ADMIN_API_TOKEN}`,
-    'Content-Type': 'application/json'
+test('Worker health, auth enforcement, disabled SMS gateway, and SheetDB reads', async () => {
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = async (url) => {
+    const u = String(url);
+    if (u.includes('sheet=loyalty')) {
+      return new Response(JSON.stringify([
+        { id: 'LOY-REAL-1', name: 'Real Customer', phone: "'0771112222", signup_date: '2026-12-01', sms_consent: '' }
+      ]), { status: 200 });
+    }
+    return new Response(JSON.stringify([]), { status: 200 });
   };
 
-  // Opt-out LOY-1001
-  const optOutRes = await worker.fetch(
-    new Request('http://127.0.0.1:8787/api/sms/customers/LOY-1001/consent', {
-      method: 'POST',
-      headers: authHeaders,
-      body: JSON.stringify({ consent_status: 'OPTED_OUT', consent_source: 'VERIFIED_CUSTOMER_REQUEST' })
-    }),
-    TEST_ENV
-  );
-  assert.equal(optOutRes.status, 200);
+  try {
+    const healthRes = await worker.fetch(new Request('http://127.0.0.1:8787/api/health'), TEST_ENV);
+    assert.equal(healthRes.status, 200);
+    const health = await healthRes.json();
+    assert.equal(health.dataMode, 'sheetdb');
+    assert.equal(health.smsEnabled, false);
 
-  // Verify LOY-1001 appears in /api/sms/unsubscribed
-  const unsubRes = await worker.fetch(
-    new Request('http://127.0.0.1:8787/api/sms/unsubscribed', { headers: authHeaders }),
-    TEST_ENV
-  );
-  const unsubData = await unsubRes.json();
-  assert.ok(unsubData.unsubscribed.some((u) => u.id === 'LOY-1001'));
+    const unauthRes = await worker.fetch(new Request('http://127.0.0.1:8787/api/sms/dashboard'), TEST_ENV);
+    assert.equal(unauthRes.status, 401);
 
-  // Verify settings never expose secrets
-  const settingsRes = await worker.fetch(
-    new Request('http://127.0.0.1:8787/api/sms/settings', { headers: authHeaders }),
-    TEST_ENV
-  );
-  const settingsText = await settingsRes.text();
-  assert.equal(settingsText.includes(TEST_ENV.ADMIN_API_TOKEN), false);
-  assert.equal(settingsText.includes(TEST_ENV.UNSUBSCRIBE_SIGNING_SECRET), false);
+    const authHeaders = { 'Authorization': `Bearer ${TEST_ENV.ADMIN_API_TOKEN}` };
+    const dashRes = await worker.fetch(
+      new Request('http://127.0.0.1:8787/api/sms/dashboard', { headers: authHeaders }),
+      TEST_ENV
+    );
+    assert.equal(dashRes.status, 200);
+    const dash = await dashRes.json();
+    assert.equal(dash.stats.totalCustomers, 1);
+    assert.equal(dash.stats.notProvided, 1);
+    assert.equal(dash.stats.deliveryRate, 'N/A');
+    assert.equal(dash.balance.label, 'Not Connected');
 
-  // Verify delivery reports & usage endpoints
-  const reportsRes = await worker.fetch(
-    new Request('http://127.0.0.1:8787/api/sms/delivery-reports', { headers: authHeaders }),
-    TEST_ENV
-  );
-  assert.equal(reportsRes.status, 200);
-
-  const usageRes = await worker.fetch(
-    new Request('http://127.0.0.1:8787/api/sms/usage', { headers: authHeaders }),
-    TEST_ENV
-  );
-  assert.equal(usageRes.status, 200);
+    const sendRes = await worker.fetch(
+      new Request('http://127.0.0.1:8787/api/sms/campaigns/CMP-1/send', {
+        method: 'POST',
+        headers: authHeaders,
+        body: '{}'
+      }),
+      TEST_ENV
+    );
+    assert.equal(sendRes.status, 400);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
 });

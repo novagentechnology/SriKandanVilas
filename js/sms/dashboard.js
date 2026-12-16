@@ -56,7 +56,7 @@
     return 'LKR ' + Number(amount || 0).toLocaleString('en-LK', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   }
 
-  function renderSubnav() {
+  function renderSubnav(dbOk = true, smsEnabled = false) {
     const tabs = [
       { id: 'overview', label: 'Overview' },
       { id: 'customers', label: 'Customers' },
@@ -67,14 +67,23 @@
       { id: 'usage', label: 'Usage & Balance' },
       { id: 'settings', label: 'SMS Settings' }
     ];
+    const dbBadge = dbOk
+      ? `<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">SheetDB Connected</span>`
+      : `<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-rose-500/15 text-rose-400 border border-rose-500/30">Database Connection Failed</span>`;
+    const smsBadge = smsEnabled
+      ? `<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">SMS Gateway Active</span>`
+      : `<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30">SMS Sending Disabled</span>`;
+
     return `
       <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
         <div>
           <h2 class="text-xl font-bold text-[#F8F7F2]">SMS Marketing</h2>
           <p class="text-xs text-[#9D9B91]">Manage promotional campaigns and customer engagement</p>
         </div>
-        <div class="flex items-center gap-2.5">
-          <span class="sms-badge-mock">MOCK MODE — NO REAL SMS SENT</span>
+        <div class="flex flex-wrap items-center gap-2">
+          ${dbBadge}
+          ${smsBadge}
+          <button type="button" id="sms-refresh-btn" class="px-3 py-1.5 rounded-lg border border-[#38352B] text-xs text-[#B9B7AE] hover:text-[#F8F7F2]">Refresh Data</button>
           <button type="button" data-sms-tab="compose" class="px-3.5 py-2 rounded-lg bg-[#D8B442] text-[#0E0D0B] text-xs font-bold hover:bg-[#F2D579] transition-colors">+ Create Campaign</button>
         </div>
       </div>
@@ -130,23 +139,27 @@
             <div class="sms-stat-card"><div class="sms-stat-label">Unsubscribed</div><div class="sms-stat-value text-rose-400">${s.optedOut}</div></div>
             <div class="sms-stat-card"><div class="sms-stat-label">Total Campaigns</div><div class="sms-stat-value">${s.totalCampaigns}</div></div>
             <div class="sms-stat-card"><div class="sms-stat-label">Submitted Messages</div><div class="sms-stat-value">${s.totalSent}</div></div>
-            <div class="sms-stat-card"><div class="sms-stat-label">Delivery Rate</div><div class="sms-stat-value">${s.deliveryRate}%</div></div>
-            <div class="sms-stat-card"><div class="sms-stat-label">Simulated Balance</div><div class="sms-stat-value text-[#F2D579]">${formatLkr(data.balance?.balance)}</div></div>
+            <div class="sms-stat-card"><div class="sms-stat-label">Delivery Rate</div><div class="sms-stat-value">${esc(s.deliveryRate)}</div></div>
+            <div class="sms-stat-card"><div class="sms-stat-label">Available Balance</div><div class="sms-stat-value text-[#9D9B91] text-lg">${esc(data.balance?.label || 'Not Connected')}</div></div>
           </div>
           <div class="sms-panel-card">
             <div class="flex items-center justify-between mb-3">
               <h3 class="font-bold text-[#F8F7F2]">Recent Campaigns</h3>
             </div>
-            <table class="sms-table">
-              <thead><tr><th>Name</th><th>Status</th><th>Recipients</th><th>Delivered</th><th>Failed</th></tr></thead>
-              <tbody>
-                ${data.recentCampaigns
-                  .map(
-                    (c) => `<tr><td class="font-medium">${esc(c.campaign_name)}</td><td>${formatStatus(c.status)}</td><td>${c.total_recipients}</td><td>${c.delivered_count}</td><td>${c.failed_count}</td></tr>`
-                  )
-                  .join('')}
-              </tbody>
-            </table>
+            ${
+              data.recentCampaigns.length === 0
+                ? `<p class="text-xs text-[#9D9B91]">No campaigns created yet.</p>`
+                : `<table class="sms-table">
+                    <thead><tr><th>Name</th><th>Status</th><th>Recipients</th><th>Delivered</th><th>Failed</th></tr></thead>
+                    <tbody>
+                      ${data.recentCampaigns
+                        .map(
+                          (c) => `<tr><td class="font-medium">${esc(c.campaign_name)}</td><td>${formatStatus(c.status)}</td><td>${c.total_recipients}</td><td>${c.delivered_count}</td><td>${c.failed_count}</td></tr>`
+                        )
+                        .join('')}
+                    </tbody>
+                  </table>`
+            }
           </div>`;
       } else if (activeView === 'customers') {
         const data = await window.SmsApi.getCustomers();
@@ -285,8 +298,13 @@
       }
     } catch (err) {
       root.innerHTML =
-        renderSubnav() +
-        `<div class="sms-panel-card text-sm text-rose-700">Could not reach SMS Worker (${esc(window.SmsApi.getApiBase())}): ${esc(err.message)}. Start Wrangler locally with <code>npx wrangler dev</code> inside <code>worker/</code>.</div>`;
+        renderSubnav(false, false) +
+        `<div class="sms-panel-card text-sm text-rose-400 space-y-3">
+          <div>Database Connection Failed: ${esc(err.message)}</div>
+          <button type="button" id="sms-retry-btn" class="px-3.5 py-2 rounded-lg bg-[#D8B442] text-[#0E0D0B] text-xs font-bold">Retry Connection</button>
+        </div>`;
+      const retryBtn = document.getElementById('sms-retry-btn');
+      if (retryBtn) retryBtn.addEventListener('click', render);
     }
 
     bindSubnav();
@@ -299,6 +317,8 @@
         render();
       });
     });
+    const refreshBtn = document.getElementById('sms-refresh-btn');
+    if (refreshBtn) refreshBtn.addEventListener('click', render);
   }
 
   function bindCustomerActions() {
