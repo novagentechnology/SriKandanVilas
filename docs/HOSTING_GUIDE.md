@@ -45,11 +45,13 @@ Even though `client/` is hosted on Vercel (`.com` domain) and `admin/` runs loca
 
 ---
 
-## 3. Install Admin POS on the Shop PC (No Domain Needed)
+## 3. Cross-Platform Web-Based POS (`admin/` — Windows, macOS, Linux, iPad & Android)
+The `admin/` folder is a **Cross-Platform Web-Based POS PWA** (`admin/manifest.json` + `admin/sw.js`) with offline menu fallback, keyboard shortcuts (`/` search, `F8` print preview), and daily CSV sales export:
+
 1. (Optional) Update the `View Live Site` link in both `client/menu.js` and `admin/menu.js` to your `.com` domain:
    ```powershell
    node scripts/sync-shared.js --site-url=https://yourdomain.com
    ```
-2. Copy the `admin/` folder to the Shop PC (e.g., `C:\SriKandanVilasPOS\`).
-3. Double-click **`INSTALL-DESKTOP-SHORTCUT.bat`** once to create a **Sri Kandan Villas POS** icon on the Windows Desktop.
-4. Double-click the Desktop icon (or **`START-ADMIN.bat`**) anytime to start the local server (`http://127.0.0.1:8080/admin.html`) and open the POS in a standalone app window.
+2. **Windows Shop PC:** Copy `admin/` to the PC (e.g., `C:\SriKandanVilasPOS\`), double-click **`INSTALL-DESKTOP-SHORTCUT.bat`** once, then use the **Sri Kandan Villas POS** Desktop icon (or **`START-ADMIN.bat`**).
+3. **macOS / Linux:** Run `chmod +x start-pos.sh && ./start-pos.sh` (or `node pos-server.mjs --lan`).
+4. **iPad / Android Counter Tablets:** Start the shop PC server with `--lan` (`node pos-server.mjs --lan`), open `http://<shop-pc-ip>:8080/admin.html` on the tablet over the same Wi-Fi, and tap **Install POS App / Add to Home Screen** (or host `admin/` privately with `admin/vercel.json` / Cloudflare Access).

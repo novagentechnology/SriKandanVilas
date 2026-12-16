@@ -29,6 +29,8 @@ jobs:
           node -e "JSON.parse(require('fs').readFileSync('vercel.json'))"
           node -e "JSON.parse(require('fs').readFileSync('client/vercel.json'))"
           node -e "JSON.parse(require('fs').readFileSync('client/manifest.json'))"
+          node -e "JSON.parse(require('fs').readFileSync('admin/vercel.json'))"
+          node -e "JSON.parse(require('fs').readFileSync('admin/manifest.json'))"
           echo "All JSON files are valid! ✅"
 
       - name: 2. Validate JavaScript Syntax & Client/Admin Sync
@@ -44,6 +46,8 @@ jobs:
           node -c client/js/language.js
           node -c client/js/main.js
           node -c client/js/menu-source.js
+          node -c admin/sw.js
+          node -c admin/pos-server.mjs
           node -c admin/js/sms/api.js
           node -c admin/js/sms/dashboard.js
           node scripts/sync-shared.js --check

@@ -29,7 +29,7 @@ console.log('=============================================\n');
 
 // 1. Validate JSON Files
 console.log('--- 1. Validating JSON Files ---');
-['vercel.json', 'client/vercel.json', 'client/manifest.json'].forEach((rel) => {
+['vercel.json', 'client/vercel.json', 'client/manifest.json', 'admin/vercel.json', 'admin/manifest.json'].forEach((rel) => {
   const full = path.join(ROOT, rel);
   try {
     JSON.parse(fs.readFileSync(full, 'utf8'));
@@ -55,6 +55,8 @@ const jsFiles = [
   'client/js/language.js',
   'client/js/main.js',
   'admin/menu.js',
+  'admin/sw.js',
+  'admin/pos-server.mjs',
   'admin/js/menu-source.js',
   'admin/js/sms/api.js',
   'admin/js/sms/dashboard.js',
@@ -118,7 +120,11 @@ console.log('\n--- 4. Validating PWA Assets & Icons ---');
   'client/css/styles.css',
   'admin/START-ADMIN.bat',
   'admin/INSTALL-DESKTOP-SHORTCUT.bat',
-  'admin/server.ps1'
+  'admin/server.ps1',
+  'admin/pos-server.mjs',
+  'admin/start-pos.sh',
+  'admin/manifest.json',
+  'admin/sw.js'
 ].forEach((rel) => {
   if (fs.existsSync(path.join(ROOT, rel))) {
     logPass(`Asset found: ${rel}`);
