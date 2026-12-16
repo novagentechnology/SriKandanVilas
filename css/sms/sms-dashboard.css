@@ -35,6 +35,7 @@
 }
 
 .sms-subnav-btn {
+  min-height: 40px;
   padding: 8px 14px;
   border-radius: 10px;
   font-size: 0.8rem;
@@ -44,6 +45,7 @@
   color: var(--sms-text-secondary);
   cursor: pointer;
   transition: all 0.15s ease;
+  white-space: nowrap;
 }
 
 .sms-subnav-btn:hover {
@@ -93,10 +95,11 @@
 }
 
 .sms-stat-value {
-  font-size: 1.45rem;
+  font-size: clamp(1.15rem, 2.2vw, 1.45rem);
   font-weight: 700;
   color: var(--sms-text);
   margin-top: 6px;
+  word-break: break-word;
 }
 
 .sms-panel-card {
@@ -105,11 +108,13 @@
   border-radius: 14px;
   padding: 20px;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   color: var(--sms-text);
 }
 
 .sms-table {
   width: 100%;
+  min-width: 560px;
   border-collapse: collapse;
   text-align: left;
   font-size: 0.8rem;
@@ -166,5 +171,21 @@
 @media (max-width: 640px) {
   .sms-panel-card {
     padding: 14px;
+  }
+  .sms-subnav {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    -webkit-overflow-scrolling: touch;
+  }
+  #sms-add-customer-form {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  #sms-add-customer-form .sms-input,
+  #sms-add-customer-form button {
+    width: 100%;
+    min-height: 42px;
   }
 }
