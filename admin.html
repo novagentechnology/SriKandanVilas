@@ -155,13 +155,13 @@
           <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 14H6v-2h6v2zm4-4H6v-2h10v2zm0-4H6V7h10v2z"/></svg>
           Open Google Sheet
         </a>
-        <a href="index.html" target="_blank" class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-gray-300 bg-brand-card border border-brand-border rounded-xl hover:text-white hover:border-brand-gold/50 transition-all">
+        <a href="index.html" target="_blank" class="hidden lg:inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-gray-300 bg-brand-card border border-brand-border rounded-xl hover:text-white hover:border-brand-gold/50 transition-all">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
           View Live Site
         </a>
-        <button id="btn-header-billing" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs sm:text-sm font-bold text-black bg-brand-gold hover:bg-brand-goldHover rounded-xl shadow-lg shadow-brand-gold/20 hover:scale-[1.02] active:scale-95 transition-all cursor-pointer">
+        <button id="btn-header-billing" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-bold text-black bg-brand-gold hover:bg-brand-goldHover rounded-xl shadow-lg shadow-brand-gold/20 hover:scale-[1.02] active:scale-95 transition-all cursor-pointer whitespace-nowrap">
           <svg class="w-4 h-4 stroke-[2.5]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
-          + New Bill
+          New Bill
         </button>
         <button id="btn-add-dish" type="button" class="hidden inline-flex items-center gap-1.5 px-4 py-2 text-xs sm:text-sm font-bold text-black bg-brand-gold hover:bg-brand-goldHover rounded-xl shadow-lg shadow-brand-gold/20 hover:scale-[1.02] active:scale-95 transition-all cursor-pointer">
           <svg class="w-4 h-4 stroke-[2.5]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
@@ -175,16 +175,19 @@
           <svg class="w-4 h-4 stroke-[2.5]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/></svg>
           + Register Customer (OTP)
         </button>
-        <button id="btn-logout" type="button" class="inline-flex items-center gap-1 px-3 py-2 text-xs font-semibold text-red-400 bg-red-950/30 border border-red-900/40 rounded-xl hover:bg-red-900/40 transition-colors cursor-pointer" title="Lock & Logout">
-          🔒 Logout
+        <button id="btn-logout" type="button" class="hidden lg:inline-flex items-center gap-1 px-3 py-2 text-xs font-semibold text-red-400 bg-red-950/30 border border-red-900/40 rounded-xl hover:bg-red-900/40 transition-colors cursor-pointer" title="Lock & Logout">
+          Logout
+        </button>
+        <button id="btn-mobile-drawer-open" type="button" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-xl bg-brand-card border border-brand-border text-gray-200 hover:text-brand-gold" aria-label="Open Navigation">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
         </button>
       </div>
 
     </div>
   </header>
 
-  <!-- Navigation Tab Bar -->
-  <nav class="bg-[#100D0A] border-b border-brand-border/80 px-4 sm:px-6 lg:px-8">
+  <!-- Navigation Tab Bar (Desktop) -->
+  <nav class="hidden lg:block bg-[#100D0A] border-b border-brand-border/80 px-4 sm:px-6 lg:px-8">
     <div class="max-w-7xl mx-auto flex items-center justify-between gap-3 overflow-x-auto custom-scrollbar">
       <div class="flex items-center gap-2 py-3">
         <button id="tab-btn-billing" type="button" class="admin-tab-btn active inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer bg-brand-gold text-black shadow-lg shadow-brand-gold/15">
@@ -1486,6 +1489,30 @@
     <div id="sms-marketing-root"></div>
   </section>
 
+  <!-- Mobile Slide-Out Navigation Drawer -->
+  <div id="mobile-admin-drawer" class="fixed inset-0 z-50 hidden lg:hidden" role="dialog" aria-modal="true">
+    <div id="mobile-admin-backdrop" class="fixed inset-0 bg-black/75 backdrop-blur-sm"></div>
+    <aside class="fixed top-0 left-0 bottom-0 w-72 max-w-[85vw] bg-[#151713] border-r border-brand-border p-5 flex flex-col justify-between overflow-y-auto">
+      <div class="space-y-5">
+        <div class="flex items-center justify-between border-b border-brand-border pb-4">
+          <span class="font-bold text-brand-gold tracking-wide">Sri Kandan Villas</span>
+          <button id="btn-mobile-drawer-close" type="button" class="w-9 h-9 rounded-lg border border-brand-border text-gray-300 flex items-center justify-center" aria-label="Close Navigation">&times;</button>
+        </div>
+        <div class="space-y-1.5">
+          <button type="button" data-mobile-tab="billing" class="mobile-drawer-tab w-full text-left px-3.5 py-3 rounded-xl text-sm font-semibold text-gray-200 hover:bg-brand-card">POS Billing</button>
+          <button type="button" data-mobile-tab="menu" class="mobile-drawer-tab w-full text-left px-3.5 py-3 rounded-xl text-sm font-semibold text-gray-200 hover:bg-brand-card">Menu Manager</button>
+          <button type="button" data-mobile-tab="offers" class="mobile-drawer-tab w-full text-left px-3.5 py-3 rounded-xl text-sm font-semibold text-gray-200 hover:bg-brand-card">Special Offers</button>
+          <button type="button" data-mobile-tab="loyalty" class="mobile-drawer-tab w-full text-left px-3.5 py-3 rounded-xl text-sm font-semibold text-gray-200 hover:bg-brand-card">Customer Loyalty</button>
+          <button type="button" data-mobile-tab="sms" class="mobile-drawer-tab w-full text-left px-3.5 py-3 rounded-xl text-sm font-semibold text-gray-200 hover:bg-brand-card">SMS Marketing</button>
+        </div>
+      </div>
+      <div class="space-y-2 border-t border-brand-border pt-4">
+        <a href="index.html" target="_blank" class="block w-full text-center px-3.5 py-2.5 rounded-xl border border-brand-border text-xs font-semibold text-gray-200">View Live Site</a>
+        <button id="btn-mobile-logout" type="button" class="w-full px-3.5 py-2.5 rounded-xl bg-red-950/40 border border-red-900/50 text-xs font-semibold text-red-400">Logout</button>
+      </div>
+    </aside>
+  </div>
+
   <!-- Floating Toast Notification -->
   <div id="toast" class="fixed bottom-6 right-6 z-50 hidden max-w-sm px-4 py-3 rounded-xl bg-brand-card border shadow-2xl text-xs font-medium flex items-center gap-2.5 transition-all">
     <span id="toast-icon"></span>
@@ -1958,6 +1985,40 @@
       tabBtnOffers.addEventListener('click',   () => switchTab('offers'));
       tabBtnLoyalty.addEventListener('click',  () => switchTab('loyalty'));
       if (tabBtnSms) tabBtnSms.addEventListener('click', () => switchTab('sms'));
+
+      // Mobile Drawer Navigation
+      const mobileDrawer = document.getElementById('mobile-admin-drawer');
+      const openDrawerBtn = document.getElementById('btn-mobile-drawer-open');
+      const closeDrawerBtn = document.getElementById('btn-mobile-drawer-close');
+      const drawerBackdrop = document.getElementById('mobile-admin-backdrop');
+      const mobileLogoutBtn = document.getElementById('btn-mobile-logout');
+
+      function closeMobileDrawer() {
+        if (mobileDrawer) mobileDrawer.classList.add('hidden');
+        document.body.style.overflow = '';
+      }
+      if (openDrawerBtn && mobileDrawer) {
+        openDrawerBtn.addEventListener('click', () => {
+          mobileDrawer.classList.remove('hidden');
+          document.body.style.overflow = 'hidden';
+        });
+      }
+      if (closeDrawerBtn) closeDrawerBtn.addEventListener('click', closeMobileDrawer);
+      if (drawerBackdrop) drawerBackdrop.addEventListener('click', closeMobileDrawer);
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMobileDrawer(); });
+      document.querySelectorAll('.mobile-drawer-tab').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          switchTab(btn.getAttribute('data-mobile-tab'));
+          closeMobileDrawer();
+        });
+      });
+      if (mobileLogoutBtn) {
+        mobileLogoutBtn.addEventListener('click', () => {
+          closeMobileDrawer();
+          const deskLogout = document.getElementById('btn-logout');
+          if (deskLogout) deskLogout.click();
+        });
+      }
 
       btnHeaderBilling.addEventListener('click',  () => switchTab('billing'));
       btnHeaderAddOffer.addEventListener('click', () => { switchTab('offers'); openOfferModal(); });
