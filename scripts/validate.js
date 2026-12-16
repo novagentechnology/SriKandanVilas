@@ -175,6 +175,9 @@ const testSheetDb = () => {
         if (res.statusCode >= 200 && res.statusCode < 300) {
           logPass(`SheetDB Menu API reachable (HTTP ${res.statusCode}${isFallback ? ' via base endpoint' : ''})`);
           resolve();
+        } else if (res.statusCode === 429) {
+          console.warn(`\x1b[33m⚠ WARN:\x1b[0m SheetDB Menu API is rate limited (HTTP ${res.statusCode}); skipping availability failure`);
+          resolve();
         } else if (!isFallback && res.statusCode === 404 && url.includes('?sheet=')) {
           testEndpoint(url.split('?')[0], true);
         } else {
