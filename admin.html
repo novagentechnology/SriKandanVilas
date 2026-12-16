@@ -310,7 +310,18 @@
             </div>
 
             <!-- Category Pills Bar -->
-            <div id="billing-category-pills" class="flex items-center gap-1.5 overflow-x-auto pb-1 custom-scrollbar text-xs">
+            <!-- Category Filter: Dropdown on mobile, Pills on desktop -->
+            <select id="billing-category-select" class="md:hidden w-full bg-[#14110E] border border-brand-border rounded-xl px-3 py-2 text-xs text-gray-200 focus:outline-none focus:border-brand-gold" aria-label="Filter by category">
+              <option value="all">All Categories</option>
+              <option value="breads-starters">Breads &amp; Starters</option>
+              <option value="meals-rice">Meals &amp; Rice</option>
+              <option value="non-veg-dosas">Dosas</option>
+              <option value="curries">Curries</option>
+              <option value="fried-rice">Nasi &amp; Fried Rice</option>
+              <option value="koththu-noodles">Koththu &amp; Noodles</option>
+              <option value="beverages">Drinks &amp; Sweets</option>
+            </select>
+            <div id="billing-category-pills" class="hidden md:flex items-center gap-1.5 overflow-x-auto pb-1 custom-scrollbar text-xs">
               <!-- Rendered dynamically -->
             </div>
           </div>
@@ -2046,6 +2057,13 @@
       const billingMenuEmpty       = document.getElementById('billing-menu-empty');
       const billingMenuCountBadge  = document.getElementById('billing-menu-count-badge');
       const billingCatPills        = document.getElementById('billing-category-pills');
+      const billingCatSelect       = document.getElementById('billing-category-select');
+      if (billingCatSelect) {
+        billingCatSelect.addEventListener('change', () => {
+          activeBillingCat = billingCatSelect.value || 'all';
+          if (typeof renderBillingMenu === 'function') renderBillingMenu();
+        });
+      }
       const billingSearchInput     = document.getElementById('billing-search-input');
       const billingClearSearch     = document.getElementById('billing-clear-search');
       const billingCartContainer   = document.getElementById('billing-cart-items-container');
