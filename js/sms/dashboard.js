@@ -206,7 +206,7 @@
           renderSubnav() +
           `
           <div class="sms-panel-card max-w-2xl space-y-4">
-            <h3 class="font-bold text-[#F8F7F2]">Create SMS Campaign (Mock Mode)</h3>
+            <h3 class="font-bold text-[#F8F7F2]">Create SMS Campaign</h3>
             <form id="sms-compose-form" class="space-y-3">
               <div>
                 <label class="block text-xs font-semibold text-[#B9B7AE] mb-1">Campaign Name</label>
@@ -214,15 +214,17 @@
               </div>
               <div>
                 <label class="block text-xs font-semibold text-[#B9B7AE] mb-1">Approved Sender ID (Server-Controlled)</label>
-                <input type="text" value="SKVILAS (Mock Placeholder)" disabled class="sms-input w-full opacity-60" />
+                <input type="text" value="Pending Gateway Configuration" disabled class="sms-input w-full opacity-60" />
               </div>
               <div>
                 <label class="block text-xs font-semibold text-[#B9B7AE] mb-1">Promotional Message</label>
                 <textarea name="message" id="sms-compose-msg" rows="4" required placeholder="Enter English, Tamil, or Sinhala message..." class="sms-input w-full"></textarea>
                 <div id="sms-encoding-info" class="text-xs text-[#9D9B91] mt-1">Encoding: GSM-7 · 0 units · 0 segments</div>
               </div>
-              <div class="flex gap-2 pt-2">
-                <button type="submit" class="px-4 py-2 rounded-lg bg-[#D8B442] text-[#0E0D0B] text-xs font-bold hover:bg-[#F2D579]">Preview &amp; Send (Mock)</button>
+              <div class="flex flex-wrap gap-2 pt-2">
+                <button type="button" id="sms-save-draft-btn" class="px-4 py-2 rounded-lg border border-[#38352B] text-[#F8F7F2] text-xs font-bold hover:border-[#D8B442]">Save Draft</button>
+                <button type="submit" class="px-4 py-2 rounded-lg bg-[#D8B442] text-[#0E0D0B] text-xs font-bold hover:bg-[#F2D579]">Preview Campaign</button>
+                <button type="button" disabled title="SMS sending is unavailable until the SMS gateway has been configured." class="px-4 py-2 rounded-lg bg-[#21201B] text-[#9D9B91] border border-[#38352B] text-xs font-bold opacity-60 cursor-not-allowed">Send SMS</button>
               </div>
             </form>
             <div id="sms-preview-box" class="hidden border-t border-[#38352B] pt-4 space-y-2 text-xs text-[#F8F7F2]"></div>
@@ -272,7 +274,7 @@
         root.innerHTML =
           renderSubnav() +
           `<div class="sms-panel-card space-y-4">
-            <div class="flex items-center justify-between"><h3 class="font-bold text-[#F8F7F2]">SMS Usage &amp; Balance</h3><span class="text-sm font-bold text-[#F2D579]">Simulated Balance: ${formatLkr(balData.balance?.balance)}</span></div>
+            <div class="flex items-center justify-between"><h3 class="font-bold text-[#F8F7F2]">SMS Usage &amp; Balance</h3><span class="text-sm font-bold text-[#9D9B91]">Available Balance: ${esc(balData.balance?.label || 'Not Connected')}</span></div>
             <table class="sms-table">
               <thead><tr><th>ID</th><th>Campaign</th><th>SMS</th><th>Segments</th><th>Cost (LKR)</th><th>Date</th></tr></thead>
               <tbody>${usageData.usage
@@ -374,6 +376,18 @@
 
     const form = document.getElementById('sms-compose-form');
     const previewBox = document.getElementById('sms-preview-box');
+    const saveDraftBtn = document.getElementById('sms-save-draft-btn');
+    if (saveDraftBtn && form && previewBox) {
+      saveDraftBtn.addEventListener('click', async () => {
+        const fd = new FormData(form);
+        const name = String(fd.get('campaign_name') || '').trim();
+        const message = String(fd.get('message') || '').trim();
+        if (!name || !message) return alert('Campaign name and message are required.');
+        await window.SmsApi.createCampaign({ campaign_name: name, message });
+        activeView = 'campaigns';
+        render();
+      });
+    }
     if (form && previewBox) {
       form.addEventListener('submit', async (e) => {
         e.preventDefault();
@@ -384,17 +398,14 @@
         });
         const preview = await window.SmsApi.previewCampaign(created.campaign.id);
         previewBox.classList.remove('hidden');
+        const noEligible = preview.eligibleCount === 0;
         previewBox.innerHTML = `
-          <div class="p-3 rounded-lg bg-amber-50 border border-amber-200 text-amber-900 font-semibold">${esc(preview.warning || 'Ready to send')}</div>
+          <div class="p-3 rounded-lg bg-amber-500/10 border border-amber-500/30 text-amber-300 font-semibold">${esc(preview.warning || 'SMS sending is unavailable until the SMS gateway has been configured.')}</div>
           <div><strong>Eligible Recipients:</strong> ${preview.eligibleCount} (Excluded: ${preview.excluded.noConsent} no consent, ${preview.excluded.optedOut} opted out)</div>
-          <div><strong>Encoding:</strong> ${preview.encoding.encoding} · ${preview.encoding.segments} segment(s) · Est. Cost: LKR ${preview.estimatedCostLkr}</div>
-          <button type="button" id="sms-confirm-send-btn" class="px-4 py-2 rounded-lg bg-emerald-700 text-white font-bold">Confirm Mock Send</button>
+          <div><strong>Encoding:</strong> ${preview.encoding.encoding} · ${preview.encoding.segments} segment(s) · <strong>Estimated Cost:</strong> Not Available</div>
+          ${noEligible ? `<div class="pt-1 text-[#B9B7AE]">No customers have provided SMS marketing consent yet. <button type="button" data-sms-tab="customers" class="underline text-[#D8B442] font-semibold">Manage Customers</button></div>` : ''}
         `;
-        document.getElementById('sms-confirm-send-btn').addEventListener('click', async () => {
-          await window.SmsApi.sendCampaign(created.campaign.id);
-          activeView = 'campaigns';
-          render();
-        });
+        bindSubnav();
       });
     }
   }
