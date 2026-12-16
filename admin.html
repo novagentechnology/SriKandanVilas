@@ -2031,7 +2031,10 @@
         });
       }
 
-      btnHeaderBilling.addEventListener('click',  () => switchTab('billing'));
+      btnHeaderBilling.addEventListener('click', () => {
+        switchTab('billing');
+        if (typeof resetBillingOrder === 'function') resetBillingOrder();
+      });
       btnHeaderAddOffer.addEventListener('click', () => { switchTab('offers'); openOfferModal(); });
       btnHeaderRegister.addEventListener('click', () => {
         switchTab('loyalty');
