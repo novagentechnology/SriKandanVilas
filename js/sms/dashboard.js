@@ -31,6 +31,31 @@
     return { encoding: 'UNICODE', units, segments };
   }
 
+  function formatStatus(status) {
+    const map = {
+      COMPLETED: { label: 'Completed', cls: 'sms-status-completed' },
+      DELIVERED: { label: 'Delivered', cls: 'sms-status-completed' },
+      OPTED_IN: { label: 'Opted In', cls: 'sms-status-completed' },
+      PARTIALLY_FAILED: { label: 'Partially Failed', cls: 'sms-status-partial' },
+      NOT_PROVIDED: { label: 'No Consent', cls: 'sms-status-partial' },
+      FAILED: { label: 'Failed', cls: 'sms-status-failed' },
+      OPTED_OUT: { label: 'Opted Out', cls: 'sms-status-failed' },
+      PENDING: { label: 'Pending', cls: 'sms-status-pending' },
+      QUEUED: { label: 'Queued', cls: 'sms-status-pending' },
+      SUBMITTED: { label: 'Submitted', cls: 'sms-status-pending' },
+      DRAFT: { label: 'Draft', cls: 'sms-status-neutral' },
+      CANCELLED: { label: 'Cancelled', cls: 'sms-status-neutral' },
+      SKIPPED_OPT_OUT: { label: 'Skipped (Opt-Out)', cls: 'sms-status-neutral' },
+      UNKNOWN: { label: 'Unknown', cls: 'sms-status-neutral' }
+    };
+    const info = map[status] || { label: status || 'Unknown', cls: 'sms-status-neutral' };
+    return `<span class="sms-status-badge ${info.cls}">${esc(info.label)}</span>`;
+  }
+
+  function formatLkr(amount) {
+    return 'LKR ' + Number(amount || 0).toLocaleString('en-LK', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+
   function renderSubnav() {
     const tabs = [
       { id: 'overview', label: 'Overview' },
@@ -43,12 +68,15 @@
       { id: 'settings', label: 'SMS Settings' }
     ];
     return `
-      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
         <div>
-          <h2 class="text-xl font-bold text-[#081B15]">SMS Marketing</h2>
-          <p class="text-xs text-[#66736C]">Loyalty-integrated promotional SMS campaigns</p>
+          <h2 class="text-xl font-bold text-[#F8F7F2]">SMS Marketing</h2>
+          <p class="text-xs text-[#9D9B91]">Manage promotional campaigns and customer engagement</p>
         </div>
-        <span class="sms-badge-mock">MOCK MODE — NO REAL SMS SENT</span>
+        <div class="flex items-center gap-2.5">
+          <span class="sms-badge-mock">MOCK MODE — NO REAL SMS SENT</span>
+          <button type="button" data-sms-tab="compose" class="px-3.5 py-2 rounded-lg bg-[#D8B442] text-[#0E0D0B] text-xs font-bold hover:bg-[#F2D579] transition-colors">+ Create Campaign</button>
+        </div>
       </div>
       <div class="sms-subnav">
         ${tabs
@@ -65,11 +93,11 @@
       root.innerHTML =
         renderSubnav() +
         `<div class="sms-panel-card max-w-md space-y-3">
-          <h3 class="font-bold text-[#081B15]">Admin API Authentication Required</h3>
-          <p class="text-xs text-[#66736C]">Enter your Cloudflare Worker <code>ADMIN_API_TOKEN</code> to access SMS Marketing.</p>
+          <h3 class="font-bold text-[#F8F7F2]">Admin API Authentication Required</h3>
+          <p class="text-xs text-[#9D9B91]">Enter your Cloudflare Worker <code>ADMIN_API_TOKEN</code> to access SMS Marketing.</p>
           <form id="sms-auth-form" class="flex gap-2">
-            <input type="password" id="sms-auth-token-input" required placeholder="Admin API Token" class="flex-1 px-3 py-2 border rounded-lg text-xs" />
-            <button type="submit" class="px-4 py-2 rounded-lg bg-[#081B15] text-[#E9CD83] text-xs font-bold">Connect</button>
+            <input type="password" id="sms-auth-token-input" required placeholder="Admin API Token" class="sms-input flex-1" />
+            <button type="submit" class="px-4 py-2 rounded-lg bg-[#D8B442] text-[#0E0D0B] text-xs font-bold">Connect</button>
           </form>
         </div>`;
       bindSubnav();
@@ -96,25 +124,25 @@
           renderSubnav() +
           `
           <div class="sms-stat-grid">
-            <div class="sms-stat-card"><div class="sms-stat-label">Total Loyalty Customers</div><div class="sms-stat-value">${s.totalCustomers}</div></div>
-            <div class="sms-stat-card"><div class="sms-stat-label">Opted-In (SMS)</div><div class="sms-stat-value text-emerald-700">${s.optedIn}</div></div>
-            <div class="sms-stat-card"><div class="sms-stat-label">No Consent</div><div class="sms-stat-value text-amber-700">${s.notProvided}</div></div>
-            <div class="sms-stat-card"><div class="sms-stat-label">Unsubscribed</div><div class="sms-stat-value text-rose-700">${s.optedOut}</div></div>
+            <div class="sms-stat-card"><div class="sms-stat-label">Total Customers</div><div class="sms-stat-value">${s.totalCustomers}</div></div>
+            <div class="sms-stat-card"><div class="sms-stat-label">SMS Opted-In</div><div class="sms-stat-value text-emerald-400">${s.optedIn}</div></div>
+            <div class="sms-stat-card"><div class="sms-stat-label">No Consent</div><div class="sms-stat-value text-amber-400">${s.notProvided}</div></div>
+            <div class="sms-stat-card"><div class="sms-stat-label">Unsubscribed</div><div class="sms-stat-value text-rose-400">${s.optedOut}</div></div>
             <div class="sms-stat-card"><div class="sms-stat-label">Total Campaigns</div><div class="sms-stat-value">${s.totalCampaigns}</div></div>
+            <div class="sms-stat-card"><div class="sms-stat-label">Submitted Messages</div><div class="sms-stat-value">${s.totalSent}</div></div>
             <div class="sms-stat-card"><div class="sms-stat-label">Delivery Rate</div><div class="sms-stat-value">${s.deliveryRate}%</div></div>
-            <div class="sms-stat-card"><div class="sms-stat-label">Simulated Balance</div><div class="sms-stat-value">LKR ${Number(data.balance?.balance || 0).toFixed(2)}</div></div>
+            <div class="sms-stat-card"><div class="sms-stat-label">Simulated Balance</div><div class="sms-stat-value text-[#F2D579]">${formatLkr(data.balance?.balance)}</div></div>
           </div>
           <div class="sms-panel-card">
             <div class="flex items-center justify-between mb-3">
-              <h3 class="font-bold text-[#081B15]">Recent Campaigns</h3>
-              <button type="button" data-sms-tab="compose" class="px-3 py-1.5 rounded-lg bg-[#081B15] text-[#E9CD83] text-xs font-semibold">+ Create Campaign</button>
+              <h3 class="font-bold text-[#F8F7F2]">Recent Campaigns</h3>
             </div>
-            <table class="w-full text-left text-xs">
-              <thead><tr class="border-b text-[#66736C]"><th class="py-2">Name</th><th>Status</th><th>Recipients</th><th>Delivered</th><th>Failed</th></tr></thead>
+            <table class="sms-table">
+              <thead><tr><th>Name</th><th>Status</th><th>Recipients</th><th>Delivered</th><th>Failed</th></tr></thead>
               <tbody>
                 ${data.recentCampaigns
                   .map(
-                    (c) => `<tr class="border-b last:border-0"><td class="py-2 font-medium">${esc(c.campaign_name)}</td><td>${esc(c.status)}</td><td>${c.total_recipients}</td><td>${c.delivered_count}</td><td>${c.failed_count}</td></tr>`
+                    (c) => `<tr><td class="font-medium">${esc(c.campaign_name)}</td><td>${formatStatus(c.status)}</td><td>${c.total_recipients}</td><td>${c.delivered_count}</td><td>${c.failed_count}</td></tr>`
                   )
                   .join('')}
               </tbody>
@@ -127,30 +155,30 @@
           `
           <div class="sms-panel-card space-y-4">
             <div class="flex flex-wrap gap-2 justify-between items-center">
-              <h3 class="font-bold text-[#081B15]">Loyalty Customers (${data.customers.length})</h3>
-              <form id="sms-add-customer-form" class="flex flex-wrap gap-2">
-                <input type="text" name="name" placeholder="Full Name" required class="px-3 py-1.5 border rounded-lg text-xs" />
-                <input type="text" name="phone" placeholder="0771234567" required class="px-3 py-1.5 border rounded-lg text-xs" />
-                <label class="flex items-center gap-1 text-xs"><input type="checkbox" name="optin" /> Opt-in SMS</label>
-                <button type="submit" class="px-3 py-1.5 rounded-lg bg-[#081B15] text-[#E9CD83] text-xs font-semibold">Add Customer</button>
+              <h3 class="font-bold text-[#F8F7F2]">Loyalty Customers (${data.customers.length})</h3>
+              <form id="sms-add-customer-form" class="flex flex-wrap gap-2 items-center">
+                <input type="text" name="name" placeholder="Full Name" required class="sms-input" />
+                <input type="text" name="phone" placeholder="0771234567" required class="sms-input" />
+                <label class="flex items-center gap-1.5 text-xs text-[#B9B7AE]"><input type="checkbox" name="optin" /> Opt-in SMS</label>
+                <button type="submit" class="px-3.5 py-2 rounded-lg bg-[#D8B442] text-[#0E0D0B] text-xs font-bold">Add Customer</button>
               </form>
             </div>
-            <table class="w-full text-left text-xs">
-              <thead><tr class="border-b text-[#66736C]"><th class="py-2">ID</th><th>Name</th><th>Phone</th><th>Consent</th><th>Source</th><th>Action</th></tr></thead>
+            <table class="sms-table">
+              <thead><tr><th>ID</th><th>Name</th><th>Phone</th><th>Consent</th><th>Source</th><th>Action</th></tr></thead>
               <tbody>
                 ${data.customers
                   .map(
-                    (c) => `<tr class="border-b last:border-0">
-                      <td class="py-2 font-mono">${esc(c.id)}</td>
-                      <td>${esc(c.name)}</td>
+                    (c) => `<tr>
+                      <td class="font-mono text-[#B9B7AE]">${esc(c.id)}</td>
+                      <td class="font-medium">${esc(c.name)}</td>
                       <td>${esc(c.masked_phone || c.phone)}</td>
-                      <td><span class="font-semibold">${esc(c.sms_consent || 'NOT_PROVIDED')}</span></td>
-                      <td>${esc(c.consent_source || '-')}</td>
+                      <td>${formatStatus(c.sms_consent || 'NOT_PROVIDED')}</td>
+                      <td class="text-[#B9B7AE]">${esc(c.consent_source || '-')}</td>
                       <td>
                         ${
                           c.sms_consent === 'OPTED_IN'
-                            ? `<button type="button" class="text-rose-700 underline sms-optout-btn" data-id="${esc(c.id)}">Opt-Out</button>`
-                            : `<button type="button" class="text-emerald-700 underline sms-optin-btn" data-id="${esc(c.id)}">Opt-In</button>`
+                            ? `<button type="button" class="text-rose-400 hover:underline sms-optout-btn" data-id="${esc(c.id)}">Opt-Out</button>`
+                            : `<button type="button" class="text-emerald-400 hover:underline sms-optin-btn" data-id="${esc(c.id)}">Opt-In</button>`
                         }
                       </td>
                     </tr>`
@@ -165,38 +193,38 @@
           renderSubnav() +
           `
           <div class="sms-panel-card max-w-2xl space-y-4">
-            <h3 class="font-bold text-[#081B15]">Create SMS Campaign (Mock Mode)</h3>
+            <h3 class="font-bold text-[#F8F7F2]">Create SMS Campaign (Mock Mode)</h3>
             <form id="sms-compose-form" class="space-y-3">
               <div>
-                <label class="block text-xs font-semibold mb-1">Campaign Name</label>
-                <input type="text" name="campaign_name" required placeholder="e.g. Friday Special" class="w-full px-3 py-2 border rounded-lg text-sm" />
+                <label class="block text-xs font-semibold text-[#B9B7AE] mb-1">Campaign Name</label>
+                <input type="text" name="campaign_name" required placeholder="e.g. Friday Special" class="sms-input w-full" />
               </div>
               <div>
-                <label class="block text-xs font-semibold mb-1">Approved Sender ID (Server-Controlled)</label>
-                <input type="text" value="SKVILAS (Mock Placeholder)" disabled class="w-full px-3 py-2 border rounded-lg text-sm bg-gray-50 text-gray-500" />
+                <label class="block text-xs font-semibold text-[#B9B7AE] mb-1">Approved Sender ID (Server-Controlled)</label>
+                <input type="text" value="SKVILAS (Mock Placeholder)" disabled class="sms-input w-full opacity-60" />
               </div>
               <div>
-                <label class="block text-xs font-semibold mb-1">Promotional Message</label>
-                <textarea name="message" id="sms-compose-msg" rows="4" required placeholder="Enter English, Tamil, or Sinhala message..." class="w-full px-3 py-2 border rounded-lg text-sm"></textarea>
-                <div id="sms-encoding-info" class="text-xs text-[#66736C] mt-1">Encoding: GSM-7 · 0 units · 0 segments</div>
+                <label class="block text-xs font-semibold text-[#B9B7AE] mb-1">Promotional Message</label>
+                <textarea name="message" id="sms-compose-msg" rows="4" required placeholder="Enter English, Tamil, or Sinhala message..." class="sms-input w-full"></textarea>
+                <div id="sms-encoding-info" class="text-xs text-[#9D9B91] mt-1">Encoding: GSM-7 · 0 units · 0 segments</div>
               </div>
               <div class="flex gap-2 pt-2">
-                <button type="submit" class="px-4 py-2 rounded-lg bg-[#081B15] text-[#E9CD83] text-xs font-bold">Preview &amp; Send (Mock)</button>
+                <button type="submit" class="px-4 py-2 rounded-lg bg-[#D8B442] text-[#0E0D0B] text-xs font-bold hover:bg-[#F2D579]">Preview &amp; Send (Mock)</button>
               </div>
             </form>
-            <div id="sms-preview-box" class="hidden border-t pt-4 space-y-2 text-xs"></div>
+            <div id="sms-preview-box" class="hidden border-t border-[#38352B] pt-4 space-y-2 text-xs text-[#F8F7F2]"></div>
           </div>`;
         bindComposeActions();
       } else if (activeView === 'campaigns') {
         const data = await window.SmsApi.getCampaigns();
         root.innerHTML =
           renderSubnav() +
-          `<div class="sms-panel-card"><h3 class="font-bold text-[#081B15] mb-3">Campaign History</h3>
-            <table class="w-full text-left text-xs">
-              <thead><tr class="border-b text-[#66736C]"><th class="py-2">ID</th><th>Name</th><th>Status</th><th>Recipients</th><th>Sent</th><th>Delivered</th><th>Failed</th></tr></thead>
+          `<div class="sms-panel-card"><h3 class="font-bold text-[#F8F7F2] mb-3">Campaign History</h3>
+            <table class="sms-table">
+              <thead><tr><th>ID</th><th>Name</th><th>Status</th><th>Recipients</th><th>Sent</th><th>Delivered</th><th>Failed</th></tr></thead>
               <tbody>${data.campaigns
                 .map(
-                  (c) => `<tr class="border-b last:border-0"><td class="py-2 font-mono">${esc(c.id)}</td><td>${esc(c.campaign_name)}</td><td>${esc(c.status)}</td><td>${c.total_recipients}</td><td>${c.sent_count}</td><td>${c.delivered_count}</td><td>${c.failed_count}</td></tr>`
+                  (c) => `<tr><td class="font-mono text-[#B9B7AE]">${esc(c.id)}</td><td class="font-medium">${esc(c.campaign_name)}</td><td>${formatStatus(c.status)}</td><td>${c.total_recipients}</td><td>${c.sent_count}</td><td>${c.delivered_count}</td><td>${c.failed_count}</td></tr>`
                 )
                 .join('')}</tbody>
             </table></div>`;
@@ -204,12 +232,12 @@
         const data = await window.SmsApi.getDeliveryReports();
         root.innerHTML =
           renderSubnav() +
-          `<div class="sms-panel-card"><h3 class="font-bold text-[#081B15] mb-3">Delivery Reports</h3>
-            <table class="w-full text-left text-xs">
-              <thead><tr class="border-b text-[#66736C]"><th class="py-2">Report ID</th><th>Campaign</th><th>Customer</th><th>Status</th><th>Provider ID</th><th>Error</th></tr></thead>
+          `<div class="sms-panel-card"><h3 class="font-bold text-[#F8F7F2] mb-3">Delivery Reports</h3>
+            <table class="sms-table">
+              <thead><tr><th>Report ID</th><th>Campaign</th><th>Customer</th><th>Status</th><th>Provider ID</th><th>Error</th></tr></thead>
               <tbody>${data.reports
                 .map(
-                  (r) => `<tr class="border-b last:border-0"><td class="py-2 font-mono">${esc(r.id)}</td><td class="font-mono">${esc(r.campaign_id)}</td><td class="font-mono">${esc(r.customer_id)}</td><td>${esc(r.status)}</td><td class="font-mono">${esc(r.provider_message_id || '-')}</td><td class="text-rose-700">${esc(r.error_message || '')}</td></tr>`
+                  (r) => `<tr><td class="font-mono text-[#B9B7AE]">${esc(r.id)}</td><td class="font-mono">${esc(r.campaign_id)}</td><td class="font-mono">${esc(r.customer_id)}</td><td>${formatStatus(r.status)}</td><td class="font-mono text-[#B9B7AE]">${esc(r.provider_message_id || '-')}</td><td class="text-rose-400">${esc(r.error_message || '')}</td></tr>`
                 )
                 .join('')}</tbody>
             </table></div>`;
@@ -217,12 +245,12 @@
         const data = await window.SmsApi.getUnsubscribed();
         root.innerHTML =
           renderSubnav() +
-          `<div class="sms-panel-card"><h3 class="font-bold text-[#081B15] mb-3">Unsubscribed Customers (${data.unsubscribed.length})</h3>
-            <table class="w-full text-left text-xs">
-              <thead><tr class="border-b text-[#66736C]"><th class="py-2">ID</th><th>Name</th><th>Phone</th><th>Unsubscribed At</th></tr></thead>
+          `<div class="sms-panel-card"><h3 class="font-bold text-[#F8F7F2] mb-3">Unsubscribed Customers (${data.unsubscribed.length})</h3>
+            <table class="sms-table">
+              <thead><tr><th>ID</th><th>Name</th><th>Phone</th><th>Unsubscribed At</th></tr></thead>
               <tbody>${data.unsubscribed
                 .map(
-                  (u) => `<tr class="border-b last:border-0"><td class="py-2 font-mono">${esc(u.id)}</td><td>${esc(u.name)}</td><td>${esc(u.masked_phone)}</td><td>${esc(u.unsubscribed_at || '-')}</td></tr>`
+                  (u) => `<tr><td class="font-mono text-[#B9B7AE]">${esc(u.id)}</td><td class="font-medium">${esc(u.name)}</td><td>${esc(u.masked_phone)}</td><td class="text-[#B9B7AE]">${esc(u.unsubscribed_at || '-')}</td></tr>`
                 )
                 .join('')}</tbody>
             </table></div>`;
@@ -231,12 +259,12 @@
         root.innerHTML =
           renderSubnav() +
           `<div class="sms-panel-card space-y-4">
-            <div class="flex items-center justify-between"><h3 class="font-bold text-[#081B15]">SMS Usage &amp; Balance</h3><span class="text-sm font-bold">Simulated Balance: LKR ${Number(balData.balance?.balance || 0).toFixed(2)}</span></div>
-            <table class="w-full text-left text-xs">
-              <thead><tr class="border-b text-[#66736C]"><th class="py-2">ID</th><th>Campaign</th><th>SMS</th><th>Segments</th><th>Cost (LKR)</th><th>Date</th></tr></thead>
+            <div class="flex items-center justify-between"><h3 class="font-bold text-[#F8F7F2]">SMS Usage &amp; Balance</h3><span class="text-sm font-bold text-[#F2D579]">Simulated Balance: ${formatLkr(balData.balance?.balance)}</span></div>
+            <table class="sms-table">
+              <thead><tr><th>ID</th><th>Campaign</th><th>SMS</th><th>Segments</th><th>Cost (LKR)</th><th>Date</th></tr></thead>
               <tbody>${usageData.usage
                 .map(
-                  (u) => `<tr class="border-b last:border-0"><td class="py-2 font-mono">${esc(u.id)}</td><td class="font-mono">${esc(u.campaign_id)}</td><td>${u.sms_count}</td><td>${u.segment_count}</td><td>${Number(u.total_cost).toFixed(2)}</td><td>${esc(u.created_at)}</td></tr>`
+                  (u) => `<tr><td class="font-mono text-[#B9B7AE]">${esc(u.id)}</td><td class="font-mono">${esc(u.campaign_id)}</td><td>${u.sms_count}</td><td>${u.segment_count}</td><td>${Number(u.total_cost).toFixed(2)}</td><td class="text-[#B9B7AE]">${esc(u.created_at)}</td></tr>`
                 )
                 .join('')}</tbody>
             </table></div>`;
@@ -244,8 +272,8 @@
         const s = await window.SmsApi.getSettings();
         root.innerHTML =
           renderSubnav() +
-          `<div class="sms-panel-card max-w-xl space-y-2 text-xs">
-            <h3 class="font-bold text-sm text-[#081B15] mb-2">SMS Configuration Summary</h3>
+          `<div class="sms-panel-card max-w-xl space-y-2 text-xs text-[#B9B7AE]">
+            <h3 class="font-bold text-sm text-[#F8F7F2] mb-2">SMS Configuration Summary</h3>
             <div><strong>Mode:</strong> ${esc(s.mode)}</div>
             <div><strong>Provider:</strong> ${esc(s.provider)}</div>
             <div><strong>Sender ID:</strong> ${esc(s.senderId)}</div>
