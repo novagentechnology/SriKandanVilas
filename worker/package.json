@@ -9,6 +9,7 @@
     "check": "node --check src/index.js"
   },
   "devDependencies": {
+    "playwright-core": "^1.66.0",
     "wrangler": "^3.99.0"
   }
 }

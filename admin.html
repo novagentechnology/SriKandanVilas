@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="overflow-x-hidden">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -93,7 +93,7 @@
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col antialiased selection:bg-brand-gold selection:text-black">
+<body class="min-h-screen flex flex-col antialiased overflow-x-hidden max-w-full selection:bg-brand-gold selection:text-black">
 
   <!-- SECURITY PIN SCREEN OVERLAY -->
   <div id="pin-screen" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0E0C0A] transition-all">
@@ -143,7 +143,7 @@
             <h1 class="font-cinzel text-lg sm:text-xl font-bold tracking-wide text-brand-gold leading-none">SRI KANDAN VILLAS</h1>
             <p class="text-xs text-gray-400 font-sans tracking-wider uppercase mt-1 flex items-center gap-1.5">
               <span class="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-              Menu &amp; Sheet Manager GUI
+              Menu 
             </p>
           </div>
         </a>
@@ -161,7 +161,7 @@
         </a>
         <button id="btn-header-billing" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs sm:text-sm font-bold text-black bg-brand-gold hover:bg-brand-goldHover rounded-xl shadow-lg shadow-brand-gold/20 hover:scale-[1.02] active:scale-95 transition-all cursor-pointer">
           <svg class="w-4 h-4 stroke-[2.5]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
-          + New Order / Bill
+          + New Bill
         </button>
         <button id="btn-add-dish" type="button" class="hidden inline-flex items-center gap-1.5 px-4 py-2 text-xs sm:text-sm font-bold text-black bg-brand-gold hover:bg-brand-goldHover rounded-xl shadow-lg shadow-brand-gold/20 hover:scale-[1.02] active:scale-95 transition-all cursor-pointer">
           <svg class="w-4 h-4 stroke-[2.5]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
@@ -188,32 +188,26 @@
     <div class="max-w-7xl mx-auto flex items-center justify-between gap-3 overflow-x-auto custom-scrollbar">
       <div class="flex items-center gap-2 py-3">
         <button id="tab-btn-billing" type="button" class="admin-tab-btn active inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer bg-brand-gold text-black shadow-lg shadow-brand-gold/15">
-          <span>🧾</span>
-          <span>POS Billing Counter</span>
-          <span class="text-[11px] font-normal opacity-80 font-tamil">(பில்லிங் கவுண்ட்டர்)</span>
+          <span> Billing</span>
           <span id="billing-items-count-badge" class="hidden ml-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-black text-brand-gold">0</span>
         </button>
         <button id="tab-btn-menu" type="button" class="admin-tab-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer bg-[#14110E] border border-brand-border text-gray-300 hover:text-white">
           <span>🍽️</span>
-          <span>Menu Manager</span>
-          <span class="text-[11px] font-normal opacity-80 font-tamil">(உணவு பட்டியல்)</span>
+          <span>Menu</span>
         </button>
         <button id="tab-btn-offers" type="button" class="admin-tab-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer bg-[#14110E] border border-brand-border text-gray-300 hover:text-white">
           <span>🎉</span>
-          <span>Special Offers &amp; Promos</span>
-          <span class="text-[11px] font-normal opacity-80 font-tamil">(சலுகைகள் &amp; தள்ளுபடி)</span>
+          <span>Special Offers &amp;</span>
           <span id="offers-tab-badge" class="ml-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-400 border border-amber-500/30">0</span>
         </button>
         <button id="tab-btn-loyalty" type="button" class="admin-tab-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer bg-[#14110E] border border-brand-border text-gray-300 hover:text-white">
           <span>🎁</span>
           <span>Customer Loyalty Club</span>
-          <span class="text-[11px] font-normal opacity-80 font-tamil">(வாடிக்கையாளர் சலுகை &amp; நேரடி பதிவு)</span>
           <span id="loyalty-tab-badge" class="ml-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">0</span>
         </button>
         <button id="tab-btn-sms" type="button" class="admin-tab-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer bg-[#14110E] border border-brand-border text-gray-300 hover:text-white">
           <svg class="w-4 h-4 text-[#D4AF37]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
           <span>SMS Marketing</span>
-          <span class="text-[11px] font-normal opacity-80 font-tamil">(குறுஞ்செய்தி விளம்பரம்)</span>
         </button>
       </div>
 
@@ -249,7 +243,7 @@
               </span>
             </div>
             <h2 class="font-cinzel text-lg sm:text-xl font-bold text-white">
-              Restaurant Billing &amp; POS Counter <span class="font-tamil text-brand-gold font-normal text-sm sm:text-base">(பில்லிங் கவுண்ட்டர்)</span>
+              Restaurant Billing &amp; POS Counter
             </h2>
           </div>
         </div>
@@ -264,14 +258,14 @@
 
           <!-- Quick Table / Token selector -->
           <select id="billing-table-select" class="px-3 py-2 rounded-xl bg-[#14110E] border border-brand-border text-xs font-medium text-white focus:outline-none focus:border-brand-gold transition-colors">
-            <option value="Table 1">Table 1 (மேஜை 1)</option>
-            <option value="Table 2">Table 2 (மேஜை 2)</option>
-            <option value="Table 3">Table 3 (மேஜை 3)</option>
-            <option value="Table 4">Table 4 (மேஜை 4)</option>
-            <option value="Table 5">Table 5 (மேஜை 5)</option>
-            <option value="Table 6">Table 6 (மேஜை 6)</option>
-            <option value="Table 7">Table 7 (மேஜை 7)</option>
-            <option value="Table 8">Table 8 (மேஜை 8)</option>
+            <option value="Table 1">Table 1</option>
+            <option value="Table 2">Table 2</option>
+            <option value="Table 3">Table 3</option>
+            <option value="Table 4">Table 4 </option>
+            <option value="Table 5">Table 5 </option>
+            <option value="Table 6">Table 6 </option>
+            <option value="Table 7">Table 7</option>
+            <option value="Table 8">Table 8</option>
             <option value="Parcel Counter" selected>Parcel / Walk-In Counter</option>
             <option value="VIP Cabin">VIP Heritage Cabin</option>
           </select>
@@ -322,8 +316,7 @@
           <div>
             <div class="flex items-center justify-between text-xs text-gray-400 px-1 mb-2">
               <span class="flex items-center gap-1.5">
-                <span>👆 Tap or click any dish below to instantly add to bill</span>
-                <span class="text-gray-500 font-tamil">(உணவை அழுத்தினால் பில்லில் சேரும்)</span>
+                <span>👆add to bill</span>
               </span>
               <span id="billing-menu-count-badge" class="font-mono text-brand-gold">Showing dishes...</span>
             </div>
@@ -353,7 +346,6 @@
                 <span class="text-lg">🧾</span>
                 <div>
                   <h3 class="font-cinzel text-base font-bold text-white leading-tight">Customer Bill</h3>
-                  <p class="text-[11px] text-gray-400 font-tamil">ரசீது மற்றும் கட்டண விவரம்</p>
                 </div>
               </div>
               <div class="flex items-center gap-2">
@@ -437,7 +429,6 @@
               <div class="pt-2 border-t border-brand-border/80 flex items-center justify-between">
                 <div>
                   <span class="font-cinzel text-sm sm:text-base font-bold text-white">Grand Total</span>
-                  <span class="text-[10px] text-gray-400 block font-tamil">மொத்த கட்டணம்</span>
                 </div>
                 <div class="text-right">
                   <span id="billing-calc-total" class="font-cinzel text-xl sm:text-2xl font-bold text-brand-gold font-mono tracking-wide">
@@ -485,9 +476,8 @@
                 id="btn-print-bill" 
                 class="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-brand-gold via-[#E2C364] to-brand-goldHover text-black font-bold text-xs sm:text-sm uppercase tracking-wider shadow-lg shadow-brand-gold/25 hover:scale-[1.01] active:scale-95 transition-all flex items-center justify-center gap-2 cursor-pointer">
                 <svg class="w-5 h-5 stroke-[2.5]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
-                <span>🖨️ Print Bill Receipt (பில் அச்சிடு)</span>
+                <span>🖨️ Print Bill</span>
               </button>
-
               <div class="flex items-center gap-2">
                 <button 
                   type="button" 
@@ -516,7 +506,6 @@
           <div>
             <h3 class="font-cinzel text-base font-bold text-white flex items-center gap-2">
               <span>📊 Today's Bills &amp; Sales Register</span>
-              <span class="font-tamil text-xs font-normal text-brand-gold">(இன்றைய விற்பனை பதிவு)</span>
             </h3>
             <p class="text-xs text-gray-400">All customer receipts printed from this terminal are logged here. You can reprint past bills anytime.</p>
           </div>
@@ -679,9 +668,7 @@
                 Connected to POS Billing
               </span>
             </div>
-            <h2 class="font-cinzel text-xl sm:text-2xl font-bold text-white mt-2">
-              Manage Special Offers &amp; Promo Codes <span class="font-tamil text-brand-gold font-normal text-base">(சிறப்பு சலுகைகள் &amp; தள்ளுபடி)</span>
-            </h2>
+        
             <p class="text-xs sm:text-sm text-gray-400 mt-1 max-w-2xl">
               Create seasonal discounts, festive combos, and percentage offers. Any active offer here can be selected with 1-click in the POS Billing Counter to instantly discount customer bills!
             </p>
@@ -690,7 +677,7 @@
           <div class="shrink-0">
             <button type="button" id="btn-add-offer" class="px-5 py-3 rounded-xl bg-gradient-to-r from-brand-gold to-brand-goldHover text-black font-bold text-xs uppercase tracking-wider shadow-lg shadow-brand-gold/20 hover:scale-[1.02] active:scale-95 transition-all flex items-center gap-2 cursor-pointer">
               <svg class="w-4 h-4 stroke-[2.5]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
-              + Create New Offer (புதிய சலுகை)
+              + Create New Offer
             </button>
           </div>
         </div>
@@ -773,7 +760,7 @@
               </span>
             </div>
             <h2 class="font-cinzel text-xl sm:text-2xl font-bold text-white mt-2">
-              Register Customer &amp; Verify Mobile <span class="font-tamil text-brand-gold font-normal text-base">(வாடிக்கையாளர் நேரடி பதிவு &amp; OTP சரிபார்ப்பு)</span>
+              Register Customer &amp; Verify Mobile
             </h2>
             <p class="text-xs sm:text-sm text-gray-400 mt-1 max-w-2xl">
               When customers visit the restaurant, register their contact number here. An instant OTP verification code will validate their phone number before enrolling them in Sri Kandan Villas Loyalty Club.
@@ -798,7 +785,7 @@
             <!-- Customer Name -->
             <div class="lg:col-span-4">
               <label for="loyalty-input-name" class="block text-xs font-semibold uppercase tracking-wider text-gray-300 mb-1.5">
-                Customer Full Name * <span class="text-gray-500 font-normal font-tamil">(பெயர்)</span>
+                Customer Full Name *
               </label>
               <div class="relative">
                 <input 
@@ -815,7 +802,7 @@
             <!-- Mobile Contact Number -->
             <div class="lg:col-span-5">
               <label for="loyalty-input-phone" class="block text-xs font-semibold uppercase tracking-wider text-gray-300 mb-1.5">
-                Mobile Phone Number * <span class="text-gray-500 font-normal font-tamil">(தொலைபேசி எண்)</span>
+                Mobile Phone Number *
               </label>
               <div class="relative flex">
                 <span class="inline-flex items-center gap-1 px-3.5 rounded-l-xl border border-r-0 border-brand-border bg-[#16120E] text-xs font-mono text-brand-gold select-none font-semibold">
