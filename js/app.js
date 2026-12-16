@@ -1484,6 +1484,10 @@
         // Save loyalty signup to Google Sheet via SheetDB (prefix phone with ' to avoid Google Sheets #ERROR!)
         const loyaltySheetName = RESTAURANT_INFO.sheetDbSheetName || 'loyalty';
         const LOYALTY_SHEET_URL = `${RESTAURANT_INFO.sheetDbApiUrl || 'https://sheetdb.io/api/v1/bn6f6pggiikm5'}?sheet=${encodeURIComponent(loyaltySheetName)}`;
+        const smsConsentEl = document.getElementById('loyalty-sms-consent');
+        const hasSmsConsent = Boolean(smsConsentEl && smsConsentEl.checked);
+        const consentStatus = hasSmsConsent ? 'OPTED_IN' : 'NOT_PROVIDED';
+
         try {
           await fetch(LOYALTY_SHEET_URL, {
             method: 'POST',
@@ -1493,7 +1497,10 @@
                 id: memberId,
                 name: name,
                 phone: "'" + phone,
-                signup_date: taggedDate
+                signup_date: taggedDate,
+                sms_consent: consentStatus,
+                consent_date: hasSmsConsent ? taggedDate : '',
+                consent_source: hasSmsConsent ? 'WEBSITE_SIGNUP' : ''
               }]
             })
           });

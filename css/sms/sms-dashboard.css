@@ -1,0 +1,83 @@
+/* SMS Marketing Dashboard Styles (Deep Forest Green & Champagne Gold) */
+.sms-badge-mock {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: rgba(216, 182, 92, 0.16);
+  color: #8a6412;
+  border: 1px solid rgba(216, 182, 92, 0.45);
+}
+
+.sms-subnav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.sms-subnav-btn {
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  color: #17241f;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.sms-subnav-btn.active {
+  background: #081b15;
+  color: #e9cd83;
+  border-color: #081b15;
+}
+
+.sms-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.sms-stat-card {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  padding: 16px;
+}
+
+.sms-stat-label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #66736c;
+  font-weight: 600;
+}
+
+.sms-stat-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #081b15;
+  margin-top: 6px;
+}
+
+.sms-panel-card {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  padding: 20px;
+  overflow-x: auto;
+}
+
+@media (max-width: 640px) {
+  .sms-panel-card {
+    padding: 14px;
+  }
+}

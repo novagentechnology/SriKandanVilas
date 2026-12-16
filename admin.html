@@ -8,6 +8,7 @@
   <link rel="icon" type="image/x-icon" href="favicon.ico">
   
   <!-- Tailwind CSS & Google Fonts -->
+  <link rel="stylesheet" href="css/sms/sms-dashboard.css" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -208,6 +209,10 @@
           <span>Customer Loyalty Club</span>
           <span class="text-[11px] font-normal opacity-80 font-tamil">(வாடிக்கையாளர் சலுகை &amp; நேரடி பதிவு)</span>
           <span id="loyalty-tab-badge" class="ml-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">0</span>
+        </button>
+        <button id="tab-btn-sms" type="button" class="admin-tab-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer bg-[#14110E] border border-brand-border text-gray-300 hover:text-white">
+          <svg class="w-4 h-4 text-[#D4AF37]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
+          <span>SMS Marketing</span>
         </button>
       </div>
 
@@ -1903,11 +1908,13 @@
       const tabBtnMenu     = document.getElementById('tab-btn-menu');
       const tabBtnOffers   = document.getElementById('tab-btn-offers');
       const tabBtnLoyalty  = document.getElementById('tab-btn-loyalty');
+      const tabBtnSms      = document.getElementById('tab-btn-sms');
 
       const sectionBilling = document.getElementById('section-billing');
       const sectionMenu    = document.getElementById('section-menu');
       const sectionOffers  = document.getElementById('section-offers');
       const sectionLoyalty = document.getElementById('section-loyalty');
+      const sectionSms     = document.getElementById('section-sms');
 
       const btnHeaderBilling   = document.getElementById('btn-header-billing');
       const btnHeaderAddOffer  = document.getElementById('btn-header-add-offer');
@@ -1920,8 +1927,8 @@
 
       function switchTab(tab) {
         // Reset all tabs
-        [tabBtnBilling, tabBtnMenu, tabBtnOffers, tabBtnLoyalty].forEach(b => b.className = INACTIVE_TAB_CLS);
-        [sectionBilling, sectionMenu, sectionOffers, sectionLoyalty].forEach(s => s.classList.add('hidden'));
+        [tabBtnBilling, tabBtnMenu, tabBtnOffers, tabBtnLoyalty, tabBtnSms].forEach(b => b && (b.className = INACTIVE_TAB_CLS));
+        [sectionBilling, sectionMenu, sectionOffers, sectionLoyalty, sectionSms].forEach(s => s && s.classList.add('hidden'));
         // Reset header buttons
         btnAddDish.classList.add('hidden');
         btnHeaderBilling.classList.add('hidden');
@@ -1946,6 +1953,10 @@
           sectionLoyalty.classList.remove('hidden');
           btnHeaderRegister.classList.remove('hidden');
           if (allLoyaltyMembers.length === 0) fetchLoyaltyMembers();
+        } else if (tab === 'sms') {
+          if (tabBtnSms) tabBtnSms.className = ACTIVE_TAB_CLS;
+          if (sectionSms) sectionSms.classList.remove('hidden');
+          if (window.initSmsDashboard) window.initSmsDashboard();
         }
       }
 
@@ -1953,6 +1964,7 @@
       tabBtnMenu.addEventListener('click',     () => switchTab('menu'));
       tabBtnOffers.addEventListener('click',   () => switchTab('offers'));
       tabBtnLoyalty.addEventListener('click',  () => switchTab('loyalty'));
+      if (tabBtnSms) tabBtnSms.addEventListener('click', () => switchTab('sms'));
 
       btnHeaderBilling.addEventListener('click',  () => switchTab('billing'));
       btnHeaderAddOffer.addEventListener('click', () => { switchTab('offers'); openOfferModal(); });
@@ -3489,5 +3501,10 @@
 
     })();
   </script>
+  <section id="section-sms" class="hidden max-w-7xl mx-auto px-4 sm:px-6 py-6">
+    <div id="sms-marketing-root"></div>
+  </section>
+  <script src="js/sms/api.js"></script>
+  <script src="js/sms/dashboard.js"></script>
 </body>
 </html>

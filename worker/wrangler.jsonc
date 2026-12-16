@@ -1,0 +1,48 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "srikandanvilas-sms-api",
+  "main": "src/index.js",
+  "compatibility_date": "2025-01-01",
+  "vars": {
+    "SMS_PROVIDER": "mock",
+    "SMS_LIVE_ENABLED": "false",
+    "SMS_SENDER_ID": "SKVILAS",
+    "DATA_MODE": "mock",
+    "APP_ENV": "development",
+    "ALLOWED_ORIGINS": "https://srikandanvilas.vercel.app,http://localhost:8080,http://127.0.0.1:8080",
+    "MAX_CAMPAIGN_RECIPIENTS": "100",
+    "DAILY_SMS_LIMIT": "500",
+    "PUBLIC_UNSUBSCRIBE_BASE_URL": "https://srikandanvilas-sms-api.srikandanvilas1.workers.dev"
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "CAMPAIGN_COORDINATOR",
+        "class_name": "CampaignCoordinator"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_classes": ["CampaignCoordinator"]
+    }
+  ],
+  "queues": {
+    "producers": [
+      {
+        "binding": "SMS_QUEUE",
+        "queue": "srikandanvilas-sms-queue"
+      }
+    ],
+    "consumers": [
+      {
+        "queue": "srikandanvilas-sms-queue",
+        "max_batch_size": 10,
+        "max_batch_timeout": 5,
+        "max_retries": 3,
+        "dead_letter_queue": "srikandanvilas-sms-dlq"
+      }
+    ]
+  }
+}
