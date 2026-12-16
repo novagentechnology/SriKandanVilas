@@ -144,3 +144,52 @@ test('Worker health, auth enforcement, campaign flow, and unsubscribe', async ()
   );
   assert.equal(postUnsub.status, 200);
 });
+
+test('Consent update, unsubscribed exclusion, reports, usage, and settings redaction', async () => {
+  resetMockState();
+  const authHeaders = {
+    'Authorization': `Bearer ${TEST_ENV.ADMIN_API_TOKEN}`,
+    'Content-Type': 'application/json'
+  };
+
+  // Opt-out LOY-1001
+  const optOutRes = await worker.fetch(
+    new Request('http://127.0.0.1:8787/api/sms/customers/LOY-1001/consent', {
+      method: 'POST',
+      headers: authHeaders,
+      body: JSON.stringify({ consent_status: 'OPTED_OUT', consent_source: 'VERIFIED_CUSTOMER_REQUEST' })
+    }),
+    TEST_ENV
+  );
+  assert.equal(optOutRes.status, 200);
+
+  // Verify LOY-1001 appears in /api/sms/unsubscribed
+  const unsubRes = await worker.fetch(
+    new Request('http://127.0.0.1:8787/api/sms/unsubscribed', { headers: authHeaders }),
+    TEST_ENV
+  );
+  const unsubData = await unsubRes.json();
+  assert.ok(unsubData.unsubscribed.some((u) => u.id === 'LOY-1001'));
+
+  // Verify settings never expose secrets
+  const settingsRes = await worker.fetch(
+    new Request('http://127.0.0.1:8787/api/sms/settings', { headers: authHeaders }),
+    TEST_ENV
+  );
+  const settingsText = await settingsRes.text();
+  assert.equal(settingsText.includes(TEST_ENV.ADMIN_API_TOKEN), false);
+  assert.equal(settingsText.includes(TEST_ENV.UNSUBSCRIBE_SIGNING_SECRET), false);
+
+  // Verify delivery reports & usage endpoints
+  const reportsRes = await worker.fetch(
+    new Request('http://127.0.0.1:8787/api/sms/delivery-reports', { headers: authHeaders }),
+    TEST_ENV
+  );
+  assert.equal(reportsRes.status, 200);
+
+  const usageRes = await worker.fetch(
+    new Request('http://127.0.0.1:8787/api/sms/usage', { headers: authHeaders }),
+    TEST_ENV
+  );
+  assert.equal(usageRes.status, 200);
+});

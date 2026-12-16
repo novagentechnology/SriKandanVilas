@@ -61,6 +61,30 @@
   }
 
   async function render() {
+    if (!window.SmsApi.hasAuthToken()) {
+      root.innerHTML =
+        renderSubnav() +
+        `<div class="sms-panel-card max-w-md space-y-3">
+          <h3 class="font-bold text-[#081B15]">Admin API Authentication Required</h3>
+          <p class="text-xs text-[#66736C]">Enter your Cloudflare Worker <code>ADMIN_API_TOKEN</code> to access SMS Marketing.</p>
+          <form id="sms-auth-form" class="flex gap-2">
+            <input type="password" id="sms-auth-token-input" required placeholder="Admin API Token" class="flex-1 px-3 py-2 border rounded-lg text-xs" />
+            <button type="submit" class="px-4 py-2 rounded-lg bg-[#081B15] text-[#E9CD83] text-xs font-bold">Connect</button>
+          </form>
+        </div>`;
+      bindSubnav();
+      const authForm = document.getElementById('sms-auth-form');
+      if (authForm) {
+        authForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const val = document.getElementById('sms-auth-token-input').value;
+          window.SmsApi.setAuthToken(val);
+          render();
+        });
+      }
+      return;
+    }
+
     root.innerHTML = renderSubnav() + `<div class="sms-panel-card text-sm text-[#66736C]">Loading...</div>`;
     bindSubnav();
 
