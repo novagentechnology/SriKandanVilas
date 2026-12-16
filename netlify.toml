@@ -1,10 +1,6 @@
 [build]
-  publish = "."
-
-[[redirects]]
-  from = "/admin"
-  to = "/admin.html"
-  status = 200
+  command = "node scripts/sync-shared.js --check"
+  publish = "client"
 
 [[redirects]]
   from = "/menu"

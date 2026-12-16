@@ -130,11 +130,122 @@ function renderUnsubscribeHtml(token, lang = 'en', completed = false) {
 </html>`;
 }
 
+const PUBLIC_CACHE_TTL_MS = 60_000;
+const PUBLIC_CACHE_CONTROL = 'public, max-age=60, s-maxage=300, stale-while-revalidate=600';
+const PUBLIC_ROUTE_BY_SHEET = {
+  menu: '/api/public/menu',
+  reviews: '/api/public/reviews'
+};
+const publicMemoryCache = new Map();
+const inflightPublicReads = new Map();
+
+function getPublicCorsHeaders() {
+  return {
+    'Access-Control-Allow-Origin': '*',
+    'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+    'Access-Control-Allow-Headers': 'Content-Type'
+  };
+}
+
+function getEdgeCache() {
+  return typeof caches !== 'undefined' && caches && caches.default ? caches.default : null;
+}
+
+function getPublicCacheKey(requestUrl, pathname) {
+  return new Request(new URL(pathname, requestUrl.origin).toString(), { method: 'GET' });
+}
+
+function publicJsonResponse(data, status = 200, cacheControl = PUBLIC_CACHE_CONTROL, extraHeaders = {}) {
+  return new Response(JSON.stringify(data), {
+    status,
+    headers: {
+      'Content-Type': 'application/json; charset=utf-8',
+      'Cache-Control': cacheControl,
+      ...getPublicCorsHeaders(),
+      ...extraHeaders
+    }
+  });
+}
+
+async function invalidatePublicCache(sheetName, requestUrl, ctx) {
+  publicMemoryCache.delete(sheetName);
+  const route = PUBLIC_ROUTE_BY_SHEET[sheetName];
+  const edgeCache = getEdgeCache();
+  if (edgeCache && route && requestUrl) {
+    const op = edgeCache.delete(getPublicCacheKey(requestUrl, route)).catch(() => {});
+    if (ctx && typeof ctx.waitUntil === 'function') ctx.waitUntil(op);
+    else await op;
+  }
+}
+
+async function fetchPublicSheetWithCache(sheetName, request, sheetDb, ctx) {
+  const requestUrl = new URL(request.url);
+  const route = PUBLIC_ROUTE_BY_SHEET[sheetName] || requestUrl.pathname;
+  const edgeCache = getEdgeCache();
+  const cacheKey = edgeCache ? getPublicCacheKey(requestUrl, route) : null;
+
+  if (edgeCache && cacheKey) {
+    try {
+      const cached = await edgeCache.match(cacheKey);
+      if (cached) {
+        const cloned = new Response(cached.body, cached);
+        Object.entries(getPublicCorsHeaders()).forEach(([k, v]) => cloned.headers.set(k, v));
+        cloned.headers.set('X-Cache', 'EDGE-HIT');
+        return cloned;
+      }
+    } catch (_) {}
+  }
+
+  const memEntry = publicMemoryCache.get(sheetName);
+  if (memEntry && Date.now() - memEntry.updatedAt < PUBLIC_CACHE_TTL_MS) {
+    return publicJsonResponse(memEntry.data, 200, PUBLIC_CACHE_CONTROL, { 'X-Cache': 'MEMORY-HIT' });
+  }
+
+  if (!sheetDb.isConfigured()) {
+    return publicJsonResponse({ error: 'SheetDB is not configured on the Worker.' }, 503, 'no-store');
+  }
+
+  let pending = inflightPublicReads.get(sheetName);
+  if (!pending) {
+    pending = (async () => {
+      const rows = await sheetDb.getSheet(sheetName);
+      const data = Array.isArray(rows) ? rows : [];
+      publicMemoryCache.set(sheetName, { data, updatedAt: Date.now() });
+      return data;
+    })().finally(() => {
+      inflightPublicReads.delete(sheetName);
+    });
+    inflightPublicReads.set(sheetName, pending);
+  }
+
+  try {
+    const data = await pending;
+    const response = publicJsonResponse(data, 200, PUBLIC_CACHE_CONTROL, { 'X-Cache': 'MISS' });
+    if (edgeCache && cacheKey) {
+      const putOp = edgeCache.put(cacheKey, response.clone()).catch(() => {});
+      if (ctx && typeof ctx.waitUntil === 'function') ctx.waitUntil(putOp);
+      else await putOp;
+    }
+    return response;
+  } catch (err) {
+    if (memEntry) {
+      return publicJsonResponse(memEntry.data, 200, 'public, max-age=15, stale-while-revalidate=120', { 'X-Cache': 'STALE' });
+    }
+    return publicJsonResponse({ error: `Failed to fetch ${sheetName}: ${err.message}` }, 503, 'no-store');
+  }
+}
+
+export function resetPublicCacheForTests() {
+  publicMemoryCache.clear();
+  inflightPublicReads.clear();
+}
+
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     const path = url.pathname;
-    const corsHeaders = getCorsHeaders(request, env);
+    const isPublicRoute = path.startsWith('/api/public/');
+    const corsHeaders = isPublicRoute ? getPublicCorsHeaders() : getCorsHeaders(request, env);
 
     if (request.method === 'OPTIONS') {
       return new Response(null, { status: 204, headers: corsHeaders });
@@ -151,6 +262,101 @@ export default {
         dataMode: env.DATA_MODE || 'sheetdb',
         smsEnabled
       }, 200, corsHeaders);
+    }
+
+    // 1b. Public Cached Endpoints (for 1,000+ concurrent website visitors)
+    if (path === '/api/public/menu' && request.method === 'GET') {
+      return fetchPublicSheetWithCache('menu', request, sheetDb, ctx);
+    }
+
+    if (path === '/api/public/reviews' && request.method === 'GET') {
+      return fetchPublicSheetWithCache('reviews', request, sheetDb, ctx);
+    }
+
+    if (path === '/api/public/reviews' && request.method === 'POST') {
+      if (!sheetDb.isConfigured()) {
+        return publicJsonResponse({ error: 'Database unavailable.' }, 503, 'no-store');
+      }
+      try {
+        const body = await request.json().catch(() => ({}));
+        const name = String(body.name || '').trim().slice(0, 80);
+        const comment = String(body.comment || '').trim().slice(0, 600);
+        const parsedRating = parseInt(body.rating, 10);
+        const rating = Number.isFinite(parsedRating) ? Math.min(5, Math.max(1, parsedRating)) : 5;
+        if (!name || !comment) {
+          return publicJsonResponse({ error: 'Name and comment are required.' }, 400, 'no-store');
+        }
+        const now = new Date();
+        const row = {
+          name,
+          rating,
+          comment,
+          date: String(body.date || now.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })).slice(0, 40),
+          submission_date: String(body.submission_date || nowIso()).slice(0, 32),
+          source: 'Website'
+        };
+        await sheetDb.appendRow('reviews', row);
+        await invalidatePublicCache('reviews', url, ctx);
+        return publicJsonResponse({ ok: true, review: row }, 201, 'no-store');
+      } catch (err) {
+        return publicJsonResponse({ error: `Failed to save review: ${err.message}` }, 503, 'no-store');
+      }
+    }
+
+    if (path === '/api/public/loyalty' && request.method === 'POST') {
+      if (!sheetDb.isConfigured()) {
+        return publicJsonResponse({ error: 'Database unavailable.' }, 503, 'no-store');
+      }
+      try {
+        const body = await request.json().catch(() => ({}));
+        const name = String(body.name || '').trim().slice(0, 80);
+        const phoneCheck = normalizeSriLankanPhone(body.phone || '');
+        if (!name || !phoneCheck.valid) {
+          return publicJsonResponse({ error: !name ? 'Name is required.' : phoneCheck.error }, 400, 'no-store');
+        }
+        const ts = nowIso();
+        const taggedDate = `${ts} [Verified Online 🟢]`;
+        const hasSmsConsent = body.sms_consent === 'OPTED_IN' || body.sms_consent === true;
+        const consentStatus = hasSmsConsent ? 'OPTED_IN' : 'NOT_PROVIDED';
+        const memberId = String(body.id || generateId('LOY')).slice(0, 32);
+        const row = {
+          id: memberId,
+          name,
+          phone: "'" + phoneCheck.normalized,
+          signup_date: taggedDate,
+          sms_consent: consentStatus,
+          consent_date: hasSmsConsent ? taggedDate : '',
+          consent_source: hasSmsConsent ? 'WEBSITE_SIGNUP' : ''
+        };
+        await sheetDb.appendRow('loyalty', row);
+        if (hasSmsConsent && env.PHONE_FINGERPRINT_SECRET) {
+          const fp = await computePhoneFingerprint(phoneCheck.normalized, env.PHONE_FINGERPRINT_SECRET);
+          await sheetDb.appendRow('SMSConsentLogs', {
+            id: generateId('CLG'),
+            customer_id: memberId,
+            phone_fingerprint: fp,
+            consent_status: 'OPTED_IN',
+            consent_source: 'WEBSITE_SIGNUP',
+            consent_timestamp: ts,
+            consent_text_version: 'v1.0'
+          });
+        }
+        return publicJsonResponse({ ok: true, id: memberId }, 201, 'no-store');
+      } catch (err) {
+        return publicJsonResponse({ error: `Failed to register loyalty member: ${err.message}` }, 503, 'no-store');
+      }
+    }
+
+    // 1c. Authenticated Cache Purge (called by Admin after menu edits)
+    if (path === '/api/cache/purge' && request.method === 'POST') {
+      if (!isAuthorized(request, env)) {
+        return jsonResponse({ error: 'Unauthorized' }, 401, corsHeaders);
+      }
+      await Promise.all([
+        invalidatePublicCache('menu', url, ctx),
+        invalidatePublicCache('reviews', url, ctx)
+      ]);
+      return jsonResponse({ ok: true, purged: ['menu', 'reviews'] }, 200, corsHeaders);
     }
 
     // 2. Public Unsubscribe Page (GET renders, POST executes opt-out in SheetDB)

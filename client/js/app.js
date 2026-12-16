@@ -21,6 +21,7 @@
     pickMeUrl: "https://pickme-app-sl.onelink.me/Fore/xlpguh0n",
     directWhatsAppUrl: "https://wa.me/94775124170?text=Hello%20Sri%20Kandan%20Villas%2C%20I%20would%20like%20to%20place%20a%20takeout%20%2F%20direct%20food%20order.",
     coordinates: { lat: 6.7725, lng: 79.8912 },
+    publicApiBaseUrl: "https://srikandanvilas-sms-api.srikandanvilas1.workers.dev",
     sheetDbApiUrl: "https://sheetdb.io/api/v1/bn6f6pggiikm5",
     sheetDbSheetName: "loyalty",
     sheetDbReviewsSheetName: "reviews",
@@ -1489,21 +1490,42 @@
         const consentStatus = hasSmsConsent ? 'OPTED_IN' : 'NOT_PROVIDED';
 
         try {
-          await fetch(LOYALTY_SHEET_URL, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-            body: JSON.stringify({
-              data: [{
-                id: memberId,
-                name: name,
-                phone: "'" + phone,
-                signup_date: taggedDate,
-                sms_consent: consentStatus,
-                consent_date: hasSmsConsent ? taggedDate : '',
-                consent_source: hasSmsConsent ? 'WEBSITE_SIGNUP' : ''
-              }]
-            })
-          });
+          const publicLoyaltyUrl = RESTAURANT_INFO.publicApiBaseUrl
+            ? `${RESTAURANT_INFO.publicApiBaseUrl}/api/public/loyalty`
+            : '';
+          let savedViaWorker = false;
+          if (publicLoyaltyUrl) {
+            try {
+              const workerRes = await fetch(publicLoyaltyUrl, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                body: JSON.stringify({
+                  id: memberId,
+                  name: name,
+                  phone: phone,
+                  sms_consent: consentStatus
+                })
+              });
+              savedViaWorker = workerRes.ok;
+            } catch (_) {}
+          }
+          if (!savedViaWorker) {
+            await fetch(LOYALTY_SHEET_URL, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+              body: JSON.stringify({
+                data: [{
+                  id: memberId,
+                  name: name,
+                  phone: "'" + phone,
+                  signup_date: taggedDate,
+                  sms_consent: consentStatus,
+                  consent_date: hasSmsConsent ? taggedDate : '',
+                  consent_source: hasSmsConsent ? 'WEBSITE_SIGNUP' : ''
+                }]
+              })
+            });
+          }
         } catch (err) {
           console.warn('Could not save loyalty signup to Google Sheet:', err.message);
         }
@@ -1642,12 +1664,24 @@
       }
     }
 
-    // Load all reviews from Google Sheet on page load
+    // Load all reviews (prefers cached Cloudflare Worker API, falls back to SheetDB)
     async function loadReviews() {
       try {
-        const url = REVIEWS_SHEET_URL + '&_t=' + Date.now();
-        const res = await fetch(url, { cache: 'no-store' });
-        const data = await res.json();
+        const publicReviewsUrl = RESTAURANT_INFO.publicApiBaseUrl
+          ? `${RESTAURANT_INFO.publicApiBaseUrl}/api/public/reviews`
+          : '';
+        let data = null;
+        if (publicReviewsUrl) {
+          try {
+            const workerRes = await fetch(publicReviewsUrl, { cache: 'default' });
+            if (workerRes.ok) data = await workerRes.json();
+          } catch (_) {}
+        }
+        if (data === null) {
+          const url = REVIEWS_SHEET_URL + '&_t=' + Date.now();
+          const res = await fetch(url, { cache: 'no-store' });
+          data = await res.json();
+        }
 
         // Hide loading spinner
         if (loadingEl) loadingEl.remove();
@@ -1792,26 +1826,48 @@
         if (btnSpinner) btnSpinner.classList.remove('hidden');
         if (btnText) btnText.textContent = 'Saving Review...';
 
-        // POST to Google Sheet via SheetDB
+        // POST via Cloudflare Worker (invalidates review cache) with SheetDB fallback
         try {
-          const res = await fetch(REVIEWS_SHEET_URL, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-            body: JSON.stringify({
-              data: [{
-                name: name,
-                rating: rating,
-                comment: comment,
-                date: displayDate,
-                submission_date: submissionDate,
-                source: 'Website'
-              }]
-            })
-          });
-          if (res.ok) {
-            console.log('Review saved to Google Sheet successfully.');
-          } else {
-            console.warn('SheetDB review POST status:', res.status);
+          const publicReviewsUrl = RESTAURANT_INFO.publicApiBaseUrl
+            ? `${RESTAURANT_INFO.publicApiBaseUrl}/api/public/reviews`
+            : '';
+          let savedViaWorker = false;
+          if (publicReviewsUrl) {
+            try {
+              const workerRes = await fetch(publicReviewsUrl, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                body: JSON.stringify({
+                  name: name,
+                  rating: rating,
+                  comment: comment,
+                  date: displayDate,
+                  submission_date: submissionDate
+                })
+              });
+              savedViaWorker = workerRes.ok;
+            } catch (_) {}
+          }
+          if (!savedViaWorker) {
+            const res = await fetch(REVIEWS_SHEET_URL, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+              body: JSON.stringify({
+                data: [{
+                  name: name,
+                  rating: rating,
+                  comment: comment,
+                  date: displayDate,
+                  submission_date: submissionDate,
+                  source: 'Website'
+                }]
+              })
+            });
+            if (res.ok) {
+              console.log('Review saved to Google Sheet successfully.');
+            } else {
+              console.warn('SheetDB review POST status:', res.status);
+            }
           }
         } catch (err) {
           console.warn('Could not save review to Google Sheet:', err.message);

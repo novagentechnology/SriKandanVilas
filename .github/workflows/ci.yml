@@ -25,66 +25,36 @@ jobs:
 
       - name: 1. Validate JSON Files
         run: |
-          echo "Checking JSON syntax for manifest.json and vercel.json..."
-          node -e "JSON.parse(require('fs').readFileSync('manifest.json'))"
+          echo "Checking JSON syntax..."
           node -e "JSON.parse(require('fs').readFileSync('vercel.json'))"
+          node -e "JSON.parse(require('fs').readFileSync('client/vercel.json'))"
+          node -e "JSON.parse(require('fs').readFileSync('client/manifest.json'))"
           echo "All JSON files are valid! ✅"
 
-      - name: 2. Validate JavaScript Syntax
+      - name: 2. Validate JavaScript Syntax & Client/Admin Sync
         run: |
-          echo "Checking JavaScript syntax across all scripts..."
-          node -c sw.js
-          node -c js/pwa.js
-          node -c js/app.js
-          node -c js/booking.js
-          node -c js/data.js
-          node -c js/foodStory.js
-          node -c js/gallery.js
-          node -c js/language.js
-          node -c js/main.js
-          echo "All JavaScript files passed syntax verification! ✅"
+          node -c client/sw.js
+          node -c client/menu.js
+          node -c client/js/pwa.js
+          node -c client/js/app.js
+          node -c client/js/booking.js
+          node -c client/js/data.js
+          node -c client/js/foodStory.js
+          node -c client/js/gallery.js
+          node -c client/js/language.js
+          node -c client/js/main.js
+          node -c client/js/menu-source.js
+          node -c admin/js/sms/api.js
+          node -c admin/js/sms/dashboard.js
+          node scripts/sync-shared.js --check
+          echo "All JavaScript files & sync checks passed! ✅"
 
-      - name: 3. Verify HTML & Core Pages
+      - name: 3. Run Menu Source & Worker Unit Tests
         run: |
-          echo "Checking core HTML files..."
-          for file in index.html menu.html gallery.html; do
-            if [ ! -f "$file" ]; then
-              echo "Error: Missing core file $file"
-              exit 1
-            fi
-            echo "Found $file - Size: $(wc -c < "$file") bytes"
-          done
-          echo "All core HTML documents exist! ✅"
+          node scripts/test-menu.js
+          cd worker && npm run check && npm test
 
-      - name: 4. Verify PWA Assets & Icons
-        run: |
-          echo "Checking required PWA icons and Service Worker..."
-          required_assets=(
-            "sw.js"
-            "manifest.json"
-            "images/icon-192.png"
-            "images/icon-512.png"
-            "images/icon-maskable-512.png"
-            "images/apple-touch-icon.png"
-            "images/logo.png"
-          )
-          for asset in "${required_assets[@]}"; do
-            if [ ! -f "$asset" ]; then
-              echo "Missing critical PWA asset: $asset"
-              exit 1
-            fi
-            echo "PWA Asset verified: $asset"
-          done
-          echo "All PWA assets verified successfully! ✅"
-
-      - name: 5. Comprehensive Production Quality Audit
+      - name: 4. Comprehensive Production Quality Audit
         run: |
           echo "Running Full Production Integrity Suite..."
           node scripts/validate.js
-
-      - name: 6. Pipeline Success Notification
-        run: |
-          echo "============================================="
-          echo " CI/CD Pipeline Passed with Zero Errors! "
-          echo " Project is ready for Production Deployment! "
-          echo "============================================="

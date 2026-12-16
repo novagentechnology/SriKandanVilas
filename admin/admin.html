@@ -57,25 +57,40 @@
     }
     /* Thermal Print Specific Styles */
     @media print {
-      body {
+      html, body {
         background: #fff !important;
         color: #000 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        height: auto !important;
+        min-height: 0 !important;
+        overflow: visible !important;
       }
-      body * {
-        visibility: hidden !important;
+      body > *:not(#receipt-modal) {
+        display: none !important;
       }
-      #thermal-receipt-print-area, #thermal-receipt-print-area * {
-        visibility: visible !important;
+      #receipt-modal,
+      #receipt-modal > div,
+      #receipt-modal .overflow-y-auto {
+        position: static !important;
+        display: block !important;
+        width: 100% !important;
+        max-width: none !important;
+        max-height: none !important;
+        overflow: visible !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #fff !important;
+        border: none !important;
+        box-shadow: none !important;
       }
       #thermal-receipt-print-area {
-        position: fixed !important;
-        left: 50% !important;
-        top: 0 !important;
-        transform: translateX(-50%) !important;
+        position: static !important;
+        transform: none !important;
         width: 100% !important;
-        max-width: 96mm !important;
+        max-width: 80mm !important;
         margin: 0 auto !important;
-        padding: 8mm 6mm !important;
+        padding: 4mm 3mm !important;
         background: #fff !important;
         color: #000 !important;
         font-family: 'Courier New', Courier, monospace !important;
@@ -94,7 +109,7 @@
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col antialiased overflow-x-hidden max-w-full selection:bg-brand-gold selection:text-black">
+<body class="min-h-screen flex flex-col antialiased overflow-x-clip max-w-full selection:bg-brand-gold selection:text-black">
 
   <!-- SECURITY PIN SCREEN OVERLAY -->
   <div id="pin-screen" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0E0C0A] transition-all">
@@ -138,7 +153,7 @@
       
       <!-- Brand & Title -->
       <div class="flex items-center gap-3">
-        <a href="index.html" class="flex items-center gap-3 group">
+        <a href="https://srikandanvilas.vercel.app" target="_blank" rel="noopener" data-live-site-link class="flex items-center gap-3 group">
           <img src="images/logo.png" alt="Sri Kandan Villas" class="w-10 h-10 object-contain rounded-full border border-brand-gold/40 group-hover:scale-105 transition-transform" onerror="this.src='favicon.ico'">
           <div>
             <h1 class="font-cinzel text-lg sm:text-xl font-bold tracking-wide text-brand-gold leading-none">SRI KANDAN VILLAS</h1>
@@ -156,7 +171,7 @@
           <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 14H6v-2h6v2zm4-4H6v-2h10v2zm0-4H6V7h10v2z"/></svg>
           Open Google Sheet
         </a>
-        <a href="index.html" target="_blank" class="hidden lg:inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-gray-300 bg-brand-card border border-brand-border rounded-xl hover:text-white hover:border-brand-gold/50 transition-all">
+        <a href="https://srikandanvilas.vercel.app" target="_blank" rel="noopener" data-live-site-link class="hidden lg:inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-gray-300 bg-brand-card border border-brand-border rounded-xl hover:text-white hover:border-brand-gold/50 transition-all">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
           View Live Site
         </a>
@@ -166,10 +181,6 @@
         <button id="btn-add-dish" type="button" class="hidden inline-flex items-center gap-1.5 px-4 py-2 text-xs sm:text-sm font-bold text-black bg-brand-gold hover:bg-brand-goldHover rounded-xl shadow-lg shadow-brand-gold/20 hover:scale-[1.02] active:scale-95 transition-all cursor-pointer">
           <svg class="w-4 h-4 stroke-[2.5]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
           + Add New Dish
-        </button>
-        <button id="btn-header-add-offer" type="button" class="hidden inline-flex items-center gap-1.5 px-4 py-2 text-xs sm:text-sm font-bold text-black bg-brand-gold hover:bg-brand-goldHover rounded-xl shadow-lg shadow-brand-gold/20 hover:scale-[1.02] active:scale-95 transition-all cursor-pointer">
-          <svg class="w-4 h-4 stroke-[2.5]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
-          + Create New Offer
         </button>
         <button id="btn-header-register" type="button" class="hidden inline-flex items-center gap-1.5 px-4 py-2 text-xs sm:text-sm font-bold text-black bg-brand-gold hover:bg-brand-goldHover rounded-xl shadow-lg shadow-brand-gold/20 hover:scale-[1.02] active:scale-95 transition-all cursor-pointer">
           <svg class="w-4 h-4 stroke-[2.5]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/></svg>
@@ -187,7 +198,7 @@
   </header>
 
   <!-- Navigation Tab Bar (Desktop) -->
-  <nav class="hidden lg:block bg-[#100D0A] border-b border-brand-border/80 px-4 sm:px-6 lg:px-8">
+  <nav class="hidden lg:block sticky top-20 z-30 bg-[#100D0A]/95 backdrop-blur-md border-b border-brand-border/80 px-4 sm:px-6 lg:px-8">
     <div class="max-w-7xl mx-auto flex items-center justify-between gap-3 overflow-x-auto custom-scrollbar">
       <div class="flex items-center gap-2 py-3">
         <button id="tab-btn-billing" type="button" class="admin-tab-btn active inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer bg-brand-gold text-black shadow-lg shadow-brand-gold/15">
@@ -210,13 +221,13 @@
         </button>
         <button id="tab-btn-sms" type="button" class="admin-tab-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer bg-[#14110E] border border-brand-border text-gray-300 hover:text-white">
           <svg class="w-4 h-4 text-[#D4AF37]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
-          <span>SMS Marketing</span>
+          <span>SMS</span>
         </button>
       </div>
 
       <div class="hidden md:flex items-center gap-2 text-xs text-gray-400">
         <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-        <span class="font-medium text-gray-300">Counter Staff Terminal</span>
+        <span class="font-medium text-gray-300">Admin</span>
         <span class="text-gray-600">·</span>
         <span>Moratuwa, Sri Lanka</span>
       </div>
@@ -242,7 +253,7 @@
               <span class="text-xs font-bold uppercase tracking-wider text-brand-gold font-mono" id="billing-display-order-id">#SKV-20261025-001</span>
               <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
                 <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                Counter Terminal Active
+               Admin
               </span>
             </div>
             <h2 class="font-cinzel text-lg sm:text-xl font-bold text-white">
@@ -255,24 +266,9 @@
           <!-- Order Type Selector -->
           <div class="inline-flex rounded-xl bg-[#14110E] p-1 border border-brand-border text-xs font-semibold">
             <button type="button" id="btn-type-dinein" class="billing-type-btn active px-3 py-1.5 rounded-lg bg-brand-gold text-black font-bold transition-all">🍽️ Dine-In</button>
-            <button type="button" id="btn-type-takeaway" class="billing-type-btn px-3 py-1.5 rounded-lg text-gray-300 hover:text-white transition-all">🥡 Takeaway (Parcel)</button>
+            <button type="button" id="btn-type-takeaway" class="billing-type-btn px-3 py-1.5 rounded-lg text-gray-300 hover:text-white transition-all">🥡 Takeaway</button>
             <button type="button" id="btn-type-delivery" class="billing-type-btn px-3 py-1.5 rounded-lg text-gray-300 hover:text-white transition-all">🛵 Delivery</button>
           </div>
-
-          <!-- Quick Table / Token selector -->
-          <select id="billing-table-select" class="hidden px-3 py-2 rounded-xl bg-[#14110E] border border-brand-border text-xs font-medium text-white focus:outline-none focus:border-brand-gold transition-colors">
-            <option value="Table 1">Table 1</option>
-            <option value="Table 2">Table 2</option>
-            <option value="Table 3">Table 3</option>
-            <option value="Table 4">Table 4 </option>
-            <option value="Table 5">Table 5 </option>
-            <option value="Table 6">Table 6 </option>
-            <option value="Table 7">Table 7</option>
-            <option value="Table 8">Table 8</option>
-            <option value="Parcel Counter" selected>Parcel / Walk-In Counter</option>
-            <option value="VIP Cabin">VIP Heritage Cabin</option>
-          </select>
-
           <!-- New / Clear Order Button -->
           <button type="button" id="btn-billing-reset" class="hidden px-3.5 py-2 text-xs font-semibold text-gray-400 hover:text-white bg-[#14110E] border border-brand-border hover:border-red-500/50 rounded-xl transition-all items-center gap-1.5 cursor-pointer">
             🔄 New Bill
@@ -350,7 +346,7 @@
         </div>
 
         <!-- RIGHT: Live Customer Bill / Cart & Payment Terminal (Col 5 on LG, Col 4 on XL) -->
-        <div class="lg:col-span-5 xl:col-span-4 sticky top-24 space-y-4">
+        <div class="lg:col-span-5 xl:col-span-4 lg:sticky lg:top-40 space-y-4">
           
           <div class="rounded-3xl bg-brand-card border-2 border-brand-gold/40 shadow-2xl overflow-hidden flex flex-col">
             
@@ -459,7 +455,6 @@
                 <div class="inline-flex rounded-lg bg-[#14110E] p-0.5 border border-brand-border text-[11px]">
                   <button type="button" data-pay="cash" class="billing-pay-btn active px-2.5 py-1 rounded bg-brand-gold text-black font-bold cursor-pointer">Cash 💵</button>
                   <button type="button" data-pay="card" class="billing-pay-btn px-2.5 py-1 rounded text-gray-300 hover:text-white cursor-pointer">Card 💳</button>
-                  <button type="button" data-pay="qr" class="billing-pay-btn px-2.5 py-1 rounded text-gray-300 hover:text-white cursor-pointer">QR 📱</button>
                 </div>
               </div>
 
@@ -495,14 +490,8 @@
               <div class="flex items-center gap-2">
                 <button 
                   type="button" 
-                  id="btn-save-order-only" 
-                  class="flex-1 py-2 px-3 rounded-xl bg-[#1C1712] border border-brand-border hover:border-brand-gold/50 text-gray-300 hover:text-white text-xs font-semibold transition-all cursor-pointer">
-                  💾 Save Order Only
-                </button>
-                <button 
-                  type="button" 
                   id="btn-new-order-clear" 
-                  class="flex-1 py-2 px-3 rounded-xl bg-[#1C1712] border border-brand-border hover:border-red-500/50 text-gray-300 hover:text-white text-xs font-semibold transition-all cursor-pointer">
+                  class="w-full py-2 px-3 rounded-xl bg-[#1C1712] border border-brand-border hover:border-red-500/50 text-gray-300 hover:text-white text-xs font-semibold transition-all cursor-pointer">
                   🔄 Clear &amp; New
                 </button>
               </div>
@@ -1008,7 +997,6 @@
               type="text" 
               id="offer-title" 
               required 
-              placeholder="e.g. Weekend Biryani Combo" 
               class="w-full px-3 py-2.5 rounded-xl bg-[#14110E] border border-brand-border text-sm text-white focus:outline-none focus:border-brand-gold"
             />
           </div>
@@ -1019,7 +1007,6 @@
             <input 
               type="text" 
               id="offer-tamil-title" 
-              placeholder="e.g. வார இறுதி பிரியாணி காம்போ" 
               class="w-full px-3 py-2.5 rounded-xl bg-[#14110E] border border-brand-border text-sm text-white font-tamil focus:outline-none focus:border-brand-gold"
             />
           </div>
@@ -1034,7 +1021,6 @@
             <input 
               type="text" 
               id="offer-code" 
-              placeholder="e.g. WEEKEND15 or PONGAL" 
               class="w-full px-3 py-2.5 rounded-xl bg-[#14110E] border border-brand-border text-sm text-brand-gold font-mono uppercase focus:outline-none focus:border-brand-gold"
             />
           </div>
@@ -1073,7 +1059,6 @@
               id="offer-discount-value" 
               required 
               min="1" 
-              placeholder="e.g. 15 for 15% or 300 for LKR 300" 
               class="w-full px-3 py-2.5 rounded-xl bg-[#14110E] border border-brand-border text-sm text-white font-mono focus:outline-none focus:border-brand-gold"
             />
           </div>
@@ -1085,7 +1070,6 @@
               type="number" 
               id="offer-min-order" 
               min="0" 
-              placeholder="e.g. 1500 (0 for none)" 
               class="w-full px-3 py-2.5 rounded-xl bg-[#14110E] border border-brand-border text-sm text-white font-mono focus:outline-none focus:border-brand-gold"
             />
           </div>
@@ -1100,7 +1084,6 @@
             <input 
               type="text" 
               id="offer-expiry" 
-              placeholder="e.g. 2026-12-31 or Ongoing" 
               class="w-full px-3 py-2.5 rounded-xl bg-[#14110E] border border-brand-border text-sm text-white focus:outline-none focus:border-brand-gold"
             />
           </div>
@@ -1120,8 +1103,7 @@
           <textarea 
             id="offer-description" 
             rows="2" 
-            placeholder="e.g. Applicable on all Dine-In and Takeaway orders above LKR 1,500. Valid Friday to Sunday." 
-            class="w-full px-3 py-2 rounded-xl bg-[#14110E] border border-brand-border text-xs text-white placeholder-gray-500 focus:outline-none focus:border-brand-gold resize-none"
+            class="w-full px-3 py-2 rounded-xl bg-[#14110E] border border-brand-border text-xs text-white focus:outline-none focus:border-brand-gold resize-none"
           ></textarea>
         </div>
 
@@ -1187,7 +1169,7 @@
           <!-- ID -->
           <div>
             <label class="block text-xs font-semibold text-gray-300 mb-1">Item ID</label>
-            <input type="text" id="dish-id" placeholder="e.g. tiffin-64 or fr-11" required class="w-full px-3.5 py-2 rounded-xl bg-[#14110E] border border-brand-border text-sm text-white focus:outline-none focus:border-brand-gold">
+            <input type="text" id="dish-id" required class="w-full px-3.5 py-2 rounded-xl bg-[#14110E] border border-brand-border text-sm text-white focus:outline-none focus:border-brand-gold">
             <span class="text-[10px] text-gray-500">Unique identifier for this row</span>
           </div>
 
@@ -1210,13 +1192,13 @@
           <!-- Name (English) -->
           <div>
             <label class="block text-xs font-semibold text-gray-300 mb-1">Dish Name (English) *</label>
-            <input type="text" id="dish-name" placeholder="e.g. Ghee Masala Dosa" required class="w-full px-3.5 py-2 rounded-xl bg-[#14110E] border border-brand-border text-sm text-white focus:outline-none focus:border-brand-gold">
+            <input type="text" id="dish-name" required class="w-full px-3.5 py-2 rounded-xl bg-[#14110E] border border-brand-border text-sm text-white focus:outline-none focus:border-brand-gold">
           </div>
 
           <!-- Tamil Name -->
           <div>
             <label class="block text-xs font-semibold text-gray-300 mb-1 font-tamil">தமிழ் பெயர் (Tamil Name)</label>
-            <input type="text" id="dish-tamil-name" placeholder="உதாரணம்: நெய் மசாலா தோசை" class="w-full px-3.5 py-2 rounded-xl bg-[#14110E] border border-brand-border text-sm text-white font-tamil focus:outline-none focus:border-brand-gold">
+            <input type="text" id="dish-tamil-name" class="w-full px-3.5 py-2 rounded-xl bg-[#14110E] border border-brand-border text-sm text-white font-tamil focus:outline-none focus:border-brand-gold">
           </div>
         </div>
 
@@ -1224,13 +1206,13 @@
           <!-- Price -->
           <div>
             <label class="block text-xs font-semibold text-gray-300 mb-1">Price in LKR (ரூபாய்) *</label>
-            <input type="number" id="dish-price" min="0" step="10" placeholder="e.g. 600" required class="w-full px-3.5 py-2 rounded-xl bg-[#14110E] border border-brand-border text-sm text-white focus:outline-none focus:border-brand-gold">
+            <input type="number" id="dish-price" min="0" step="10" required class="w-full px-3.5 py-2 rounded-xl bg-[#14110E] border border-brand-border text-sm text-white focus:outline-none focus:border-brand-gold">
           </div>
 
           <!-- Portion -->
           <div>
             <label class="block text-xs font-semibold text-gray-300 mb-1">Portion / Serving Size</label>
-            <input type="text" id="dish-portion" placeholder="e.g. 1 Piece, Standard Portion, Full Portion" class="w-full px-3.5 py-2 rounded-xl bg-[#14110E] border border-brand-border text-sm text-white focus:outline-none focus:border-brand-gold">
+            <input type="text" id="dish-portion" class="w-full px-3.5 py-2 rounded-xl bg-[#14110E] border border-brand-border text-sm text-white focus:outline-none focus:border-brand-gold">
           </div>
         </div>
 
@@ -1238,7 +1220,7 @@
         <div class="space-y-2">
           <label class="block text-xs font-semibold text-gray-300">Image (Google Drive Link or Preset) *</label>
           <div class="flex items-center gap-2">
-            <input type="text" id="dish-image" placeholder="https://drive.google.com/file/d/..." required class="flex-1 px-3.5 py-2 rounded-xl bg-[#14110E] border border-brand-border text-xs text-white focus:outline-none focus:border-brand-gold font-mono">
+            <input type="text" id="dish-image" required class="flex-1 px-3.5 py-2 rounded-xl bg-[#14110E] border border-brand-border text-xs text-white focus:outline-none focus:border-brand-gold font-mono">
             <div id="image-preview-box" class="w-10 h-10 rounded-lg border border-brand-border bg-[#14110E] overflow-hidden shrink-0 flex items-center justify-center">
               <img id="image-preview" src="images/menu-placeholder.svg" alt="Preview" class="w-full h-full object-cover">
             </div>
@@ -1256,7 +1238,7 @@
         <!-- Description -->
         <div>
           <label class="block text-xs font-semibold text-gray-300 mb-1">Description (English)</label>
-          <textarea id="dish-desc" rows="2" placeholder="Brief tempting culinary description..." class="w-full px-3.5 py-2 rounded-xl bg-[#14110E] border border-brand-border text-sm text-white focus:outline-none focus:border-brand-gold"></textarea>
+          <textarea id="dish-desc" rows="2" class="w-full px-3.5 py-2 rounded-xl bg-[#14110E] border border-brand-border text-sm text-white focus:outline-none focus:border-brand-gold"></textarea>
         </div>
 
         <!-- Toggles & Spice Level -->
@@ -1518,7 +1500,7 @@
         </div>
       </div>
       <div class="space-y-2 border-t border-brand-border pt-4">
-        <a href="index.html" target="_blank" class="block w-full text-center px-3.5 py-2.5 rounded-xl border border-brand-border text-xs font-semibold text-gray-200">View Live Site</a>
+        <a href="https://srikandanvilas.vercel.app" target="_blank" rel="noopener" data-live-site-link class="block w-full text-center px-3.5 py-2.5 rounded-xl border border-brand-border text-xs font-semibold text-gray-200">View Live Site</a>
         <button id="btn-mobile-logout" type="button" class="w-full px-3.5 py-2.5 rounded-xl bg-red-950/40 border border-red-900/50 text-xs font-semibold text-red-400">Logout</button>
       </div>
     </aside>
@@ -1869,6 +1851,9 @@
 
           closeModal();
           await fetchDishes();
+          if (window.SmsApi && window.SmsApi.hasAuthToken()) {
+            window.SmsApi.purgePublicCache().catch(() => {});
+          }
         } catch (err) {
           console.error(err);
           showToast(`Error: ${err.message}`, 'error');
@@ -1904,6 +1889,9 @@
           showToast('Dish deleted from Google Sheet!', 'success');
           closeDeleteModal();
           await fetchDishes();
+          if (window.SmsApi && window.SmsApi.hasAuthToken()) {
+            window.SmsApi.purgePublicCache().catch(() => {});
+          }
         } catch (err) {
           console.error(err);
           showToast(`Delete failed: ${err.message}`, 'error');
@@ -1948,7 +1936,6 @@
       const sectionSms     = document.getElementById('section-sms');
 
       const btnHeaderBilling   = document.getElementById('btn-header-billing');
-      const btnHeaderAddOffer  = document.getElementById('btn-header-add-offer');
       const btnHeaderRegister  = document.getElementById('btn-header-register');
       const loyaltyTabBadge    = document.getElementById('loyalty-tab-badge');
       const offersTabBadge     = document.getElementById('offers-tab-badge');
@@ -1963,7 +1950,6 @@
         // Reset header buttons
         btnAddDish.classList.add('hidden');
         btnHeaderBilling.classList.add('hidden');
-        btnHeaderAddOffer.classList.add('hidden');
         btnHeaderRegister.classList.add('hidden');
 
         if (tab === 'billing') {
@@ -1976,7 +1962,6 @@
         } else if (tab === 'offers') {
           tabBtnOffers.className = ACTIVE_TAB_CLS;
           sectionOffers.classList.remove('hidden');
-          btnHeaderAddOffer.classList.remove('hidden');
           renderOffersGrid();
         } else if (tab === 'loyalty') {
           tabBtnLoyalty.className = ACTIVE_TAB_CLS;
@@ -2034,7 +2019,6 @@
         switchTab('billing');
         if (typeof resetBillingOrder === 'function') resetBillingOrder();
       });
-      btnHeaderAddOffer.addEventListener('click', () => { switchTab('offers'); openOfferModal(); });
       btnHeaderRegister.addEventListener('click', () => {
         switchTab('loyalty');
         const nameInput = document.getElementById('loyalty-input-name');
@@ -2047,8 +2031,21 @@
       let billingCart = [];         // [{dish, qty}]
       let billingCurrentOrderType = 'Dine-In';
       let billingCurrentPayMethod = 'cash';
-      let billingOrderCounter = 1;
       let billingRecentSales = JSON.parse(localStorage.getItem('skv_billing_sales') || '[]');
+      let billingOrderCounter = (() => {
+        const d = new Date();
+        const prefix = `#SKV-${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}-`;
+        let maxSeq = 0;
+        for (const b of billingRecentSales) {
+          if (typeof b.id === 'string' && b.id.startsWith(prefix)) {
+            const n = parseInt(b.id.slice(prefix.length), 10);
+            if (Number.isFinite(n) && n > maxSeq) maxSeq = n;
+          }
+        }
+        return maxSeq + 1;
+      })();
+      let pendingReceiptBill = null;
+      let isPrintingReceipt = false;
       let billingCurrentDietFilter = 'all';
       let billingCurrentCatFilter  = 'all';
       let billingSearchQuery       = '';
@@ -2413,7 +2410,6 @@
 
       document.getElementById('btn-billing-reset').addEventListener('click', resetBillingOrder);
       document.getElementById('btn-new-order-clear').addEventListener('click', resetBillingOrder);
-      document.getElementById('btn-save-order-only').addEventListener('click', () => showToast('Order saved locally (local register only)', 'success'));
 
       // Loyalty phone lookup in billing
       billingCustomerPhone.addEventListener('input', () => {
@@ -2552,6 +2548,7 @@
               <hr style="border-top:1px dashed #666;margin:4px 0;">
               <div style="text-align:right;font-size:12px;font-weight:bold;">TOTAL: LKR ${bill.total.toLocaleString('en',{minimumFractionDigits:2})}</div>
               <p style="text-align:center;font-size:9px;margin-top:6px;">Thank you! நன்றி!</p>`;
+            pendingReceiptBill = { saved: true, isReprint: true };
             document.getElementById('receipt-modal').classList.remove('hidden');
           });
         });
@@ -2565,20 +2562,41 @@
         statSalesTodayCount.textContent   = todaySales.length;
       }
 
-      // Print Bill button
+      // Print Bill button (opens preview ONLY; saves only when Print Receipt Now is clicked)
       document.getElementById('btn-print-bill').addEventListener('click', () => {
         if (!billingCart.length) { showToast('Add items to the bill first!', 'error'); return; }
         const totals = recalcBillingTotals();
         const receiptArea = document.getElementById('thermal-receipt-print-area');
         receiptArea.innerHTML = buildThermalReceiptHTML(totals);
+        pendingReceiptBill = { totals, saved: false, isReprint: false };
         document.getElementById('receipt-modal').classList.remove('hidden');
-        saveBillToRegister(totals);
       });
 
+      function closeReceiptModal() {
+        document.getElementById('receipt-modal').classList.add('hidden');
+        if (pendingReceiptBill && pendingReceiptBill.saved && !pendingReceiptBill.isReprint) {
+          resetBillingOrder();
+        }
+        pendingReceiptBill = null;
+      }
+
       // Receipt modal actions
-      document.getElementById('btn-close-receipt-modal').addEventListener('click', () => document.getElementById('receipt-modal').classList.add('hidden'));
-      document.getElementById('btn-modal-close-only').addEventListener('click', () => document.getElementById('receipt-modal').classList.add('hidden'));
-      document.getElementById('btn-modal-print-trigger').addEventListener('click', () => window.print());
+      document.getElementById('btn-close-receipt-modal').addEventListener('click', closeReceiptModal);
+      document.getElementById('btn-modal-close-only').addEventListener('click', closeReceiptModal);
+      document.getElementById('btn-modal-print-trigger').addEventListener('click', () => {
+        if (isPrintingReceipt) return;
+        isPrintingReceipt = true;
+        try {
+          if (pendingReceiptBill && !pendingReceiptBill.saved && !pendingReceiptBill.isReprint) {
+            saveBillToRegister(pendingReceiptBill.totals);
+            pendingReceiptBill.saved = true;
+            showToast('Bill saved & sent to printer!', 'success');
+          }
+          window.print();
+        } finally {
+          setTimeout(() => { isPrintingReceipt = false; }, 500);
+        }
+      });
 
       // ==============================================
       // SPECIAL OFFERS MANAGER
@@ -3567,6 +3585,14 @@
       btnCancelModal.addEventListener('click', closeModal);
       btnCancelDelete.addEventListener('click', closeDeleteModal);
       btnRefresh.addEventListener('click', fetchDishes);
+
+      // Sync live site links from shared config
+      const liveSiteUrl = window.MENU_DATA?.RESTAURANT_CONFIG?.liveSiteUrl;
+      if (liveSiteUrl) {
+        document.querySelectorAll('[data-live-site-link]').forEach((a) => {
+          a.href = liveSiteUrl;
+        });
+      }
 
       // Initial Startup
       renderPresets();

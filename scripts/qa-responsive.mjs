@@ -8,7 +8,7 @@ const VIEWPORTS = [
   [1366, 768], [1440, 900], [1920, 1080], [2560, 1440]
 ];
 
-const PAGES = ['index.html', 'menu.html', 'gallery.html', 'admin.html'];
+const PAGES = ['client/index.html', 'client/menu.html', 'client/gallery.html', 'admin/admin.html'];
 const SHOT_WIDTHS = new Set([320, 390, 768, 1366, 1920]);
 const OUT_DIR = path.resolve('qa-screenshots');
 fs.mkdirSync(OUT_DIR, { recursive: true });

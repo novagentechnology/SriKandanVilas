@@ -85,6 +85,7 @@
     getUsage: () => request('/api/sms/usage'),
     getBalance: () => request('/api/sms/balance'),
     getUnsubscribed: () => request('/api/sms/unsubscribed'),
-    getSettings: () => request('/api/sms/settings')
+    getSettings: () => request('/api/sms/settings'),
+    purgePublicCache: () => request('/api/cache/purge', { method: 'POST' })
   };
 })(window);

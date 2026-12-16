@@ -30,6 +30,9 @@ const RESTAURANT_CONFIG = {
   googleMapsUrl: "https://maps.app.goo.gl/DDL94U6jZL4suUqe8",
   googleMapsEmbed: "https://maps.google.com/maps?q=Sri+Kandan+Villas+Vegetarian+Hotel,+Katubedda,+Moratuwa&t=&z=16&ie=UTF8&iwloc=&output=embed",
   // Optional: Set to your SheetDB endpoint (e.g., 'https://sheetdb.io/api/v1/YOUR_KEY') to load dynamically from Google Sheets
+  publicApiBaseUrl: "https://srikandanvilas-sms-api.srikandanvilas1.workers.dev",
+  publicMenuApiUrl: "https://srikandanvilas-sms-api.srikandanvilas1.workers.dev/api/public/menu",
+  liveSiteUrl: "https://srikandanvilas.vercel.app",
   sheetDbApiUrl: "https://sheetdb.io/api/v1/bn6f6pggiikm5?sheet=menu"
 };
 
