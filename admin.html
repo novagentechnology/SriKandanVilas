@@ -335,7 +335,7 @@
               <span id="billing-menu-count-badge" class="font-mono text-brand-gold">Showing dishes...</span>
             </div>
 
-            <div id="billing-menu-grid" class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4 max-h-[660px] overflow-y-auto p-1 custom-scrollbar">
+            <div id="billing-menu-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-2.5 max-h-[680px] overflow-y-auto p-1 custom-scrollbar">
               <!-- Rendered via JS -->
             </div>
 
@@ -2174,12 +2174,11 @@
                 </div>
                 ${cartQty>0 ? `<div class="absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-brand-gold text-black font-bold text-xs flex items-center justify-center shadow-lg">${cartQty}</div>` : ''}
               </div>
-              <div class="p-2.5 flex-1 flex flex-col justify-between w-full">
-                <p class="text-xs font-bold text-white leading-tight line-clamp-2">${d.name}</p>
-                ${d.tamilName ? `<p class="text-[10px] text-brand-gold/80 font-tamil mt-0.5">${d.tamilName}</p>` : ''}
-                <div class="mt-2 flex items-center justify-between">
+              <div class="p-2 flex-1 flex flex-col justify-between w-full">
+                <p class="text-[11px] font-bold text-white leading-tight line-clamp-2">${d.name}</p>
+                ${d.tamilName ? `<p class="text-[10px] text-brand-gold/80 font-tamil mt-0.5 truncate">${d.tamilName}</p>` : ''}
+                <div class="mt-1.5 flex items-center justify-between">
                   <span class="text-xs font-bold text-brand-gold font-mono">LKR ${price.toLocaleString()}</span>
-                  <span class="text-[10px] text-gray-400 bg-[#14110E] px-1.5 py-0.5 rounded">${d.category||'item'}</span>
                 </div>
               </div>
             </button>
