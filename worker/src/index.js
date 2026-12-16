@@ -305,6 +305,18 @@ export default {
           };
 
           await sheetDb.appendRow('loyalty', newCust);
+          if (consentStatus === 'OPTED_IN') {
+            const fp = await computePhoneFingerprint(phoneCheck.normalized, env.PHONE_FINGERPRINT_SECRET);
+            await sheetDb.appendRow('SMSConsentLogs', {
+              id: generateId('CLG'),
+              customer_id: newCust.id,
+              phone_fingerprint: fp,
+              consent_status: 'OPTED_IN',
+              consent_source: 'IN_STORE',
+              consent_timestamp: ts,
+              consent_text_version: 'v1.0'
+            });
+          }
           return jsonResponse({ dbConnected: true, customer: { ...newCust, phone: phoneCheck.normalized } }, 201, corsHeaders);
         }
 

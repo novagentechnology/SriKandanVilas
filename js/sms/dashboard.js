@@ -172,7 +172,7 @@
               <form id="sms-add-customer-form" class="flex flex-wrap gap-2 items-center">
                 <input type="text" name="name" placeholder="Full Name" required class="sms-input" />
                 <input type="text" name="phone" placeholder="0771234567" required class="sms-input" />
-                <label class="flex items-center gap-1.5 text-xs text-[#B9B7AE]"><input type="checkbox" name="optin" /> Opt-in SMS</label>
+                <label class="flex items-center gap-1.5 text-xs text-[#B9B7AE]"><input type="checkbox" name="optin" /> Customer has agreed to receive promotional SMS from Sri Kandan Villas.</label>
                 <button type="submit" class="px-3.5 py-2 rounded-lg bg-[#D8B442] text-[#0E0D0B] text-xs font-bold">Add Customer</button>
               </form>
             </div>
