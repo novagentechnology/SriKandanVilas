@@ -6,6 +6,7 @@ import {
   generateId
 } from './utils/identifiers.js';
 import { D1Repository } from './repositories/d1Repository.js';
+import { EsmsProvider } from './providers/esmsProvider.js';
 import { CampaignCoordinator } from './durable-objects/campaignCoordinator.js';
 
 export { CampaignCoordinator };
@@ -692,14 +693,35 @@ export default {
         // Campaign Send (Blocked while SMS gateway is disabled)
         const sendMatch = path.match(/^\/api\/sms\/campaigns\/([^/]+)\/send$/);
         if (sendMatch && request.method === 'POST') {
-          if (!smsEnabled) {
+          if (!smsEnabled || env.SMS_PROVIDER !== 'esms') {
             return jsonResponse(
               { error: 'SMS sending is unavailable until the SMS gateway has been configured.' },
               400,
               corsHeaders
             );
           }
-          return jsonResponse({ error: 'Live SMS dispatch requires configured provider queue.' }, 501, corsHeaders);
+          const provider = new EsmsProvider(env);
+          const cfg = provider.validateConfiguration();
+          if (!cfg.configured) {
+            return jsonResponse({ error: `eSMS configuration incomplete: ${cfg.warnings.join(', ')}` }, 400, corsHeaders);
+          }
+          const body = await request.json().catch(() => ({}));
+          const message = String(body.message || '').trim();
+          const recipients = Array.isArray(body.recipients) ? body.recipients : [];
+          if (!message || recipients.length === 0) {
+            return jsonResponse({ error: 'message and recipients[] are required' }, 400, corsHeaders);
+          }
+          const results = [];
+          for (const rawPhone of recipients) {
+            const norm = normalizeSriLankanPhone(String(rawPhone));
+            if (!norm.valid) {
+              results.push({ phone: rawPhone, ok: false, error: norm.error });
+              continue;
+            }
+            const res = await provider.sendSMS({ to: norm.normalized, message, senderId: env.SMS_SENDER_ID });
+            results.push({ phone: maskPhone(norm.normalized), ok: res.ok, error: res.error });
+          }
+          return jsonResponse({ ok: true, sent: results.filter((r) => r.ok).length, results }, 200, corsHeaders);
         }
 
         // Delivery Reports, Usage, Balance, Unsubscribed, Settings
