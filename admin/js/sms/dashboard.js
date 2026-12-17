@@ -309,6 +309,10 @@
           </div>`;
       }
     } catch (err) {
+      if (String(err.message || '').toLowerCase().includes('unauthorized')) {
+        window.SmsApi.setAuthToken('');
+        return render();
+      }
       root.innerHTML =
         renderSubnav(false, false) +
         `<div class="sms-panel-card text-sm text-rose-400 space-y-3">
