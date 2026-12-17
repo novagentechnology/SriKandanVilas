@@ -269,6 +269,31 @@ export default {
       }, 200, corsHeaders);
     }
 
+    // 1b. Public Edge-Cached Google Drive Image Proxy (GET /api/image/:id)
+    if (path.startsWith('/api/image/') && request.method === 'GET') {
+      const fileId = decodeURIComponent(path.slice('/api/image/'.length)).trim();
+      if (!/^[a-zA-Z0-9_-]{10,80}$/.test(fileId)) {
+        return new Response('Invalid image ID', { status: 400 });
+      }
+      const cache = caches.default;
+      const cacheKey = new Request(url.toString(), { method: 'GET' });
+      const cached = await cache.match(cacheKey);
+      if (cached) return cached;
+
+      const upstream = await fetch(`https://lh3.googleusercontent.com/d/${fileId}`, {
+        headers: { 'User-Agent': 'SriKandanVilas-EdgeCache/1.0' }
+      });
+      if (!upstream.ok) {
+        return new Response('Image temporarily unavailable', { status: upstream.status });
+      }
+      const headers = new Headers(upstream.headers);
+      headers.set('Cache-Control', 'public, max-age=86400, s-maxage=604800');
+      headers.set('Access-Control-Allow-Origin', '*');
+      const res = new Response(upstream.body, { status: 200, headers });
+      await cache.put(cacheKey, res.clone());
+      return res;
+    }
+
     // 1b. Public Cached Endpoints (for 1,000+ concurrent website visitors)
     if (path === '/api/public/menu' && request.method === 'GET') {
       return fetchPublicSheetWithCache('menu', request, sheetDb, ctx);
