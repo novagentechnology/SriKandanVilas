@@ -848,19 +848,12 @@
               </p>
             </div>
 
-            <div class="pt-4 border-t border-neutral-800/80 flex items-center justify-between gap-2 flex-wrap">
-              <a 
-                href="https://wa.me/94775124170?text=${encodeURIComponent(`Hello Sri Kandan Villas, I would like to order: ${item.name} ${item.portion || ''} (${item.priceFormatted}). Please confirm availability and delivery.`)}" 
-                target="_blank" 
-                rel="noopener noreferrer" 
-                class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#E6C875] text-[#0A1612] font-bold text-xs uppercase tracking-wider shadow-md hover:scale-105 transition-all flex items-center gap-1.5 whitespace-nowrap">
-                <span>💬 Order on WhatsApp</span>
-              </a>
+            <div class="pt-4 border-t border-neutral-800/80 flex items-center justify-end gap-2">
               <button 
                 type="button"
-                onclick="if(window.addToMobileCart){window.addToMobileCart('${menuEscape(item.id)}');} const m=document.getElementById('mobile-cart-modal'); if(m){m.classList.remove('hidden');m.classList.add('flex');}"
-                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[#D4AF37]/50 text-xs uppercase tracking-wider text-[#E6C875] font-semibold hover:bg-[#D4AF37] hover:text-[#081B15] transition-colors cursor-pointer">
-                <span>+ Order</span>
+                onclick="if(window.addToMobileCart){window.addToMobileCart('${menuEscape(item.id)}');}"
+                class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#E6C875] text-[#0A1612] font-bold text-xs uppercase tracking-wider shadow-md hover:scale-[1.02] transition-all cursor-pointer">
+                <span>+ Add to Order</span>
               </button>
             </div>
           </div>
