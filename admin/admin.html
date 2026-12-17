@@ -2886,7 +2886,7 @@
       // ==============================================
       // CUSTOMER LOYALTY CLUB & COUNTER OTP SYSTEM
       // ==============================================
-      const LOYALTY_API_URL = `${API_BASE}?sheet=loyalty`;
+      const LOYALTY_API_URL = 'https://srikandanvilas-sms-api.srikandanvilas1.workers.dev/api/sms/customers';
       let allLoyaltyMembers = [];
       let loyaltySearchQuery = '';
       let currentLoyaltyFilter = 'all';
@@ -2986,11 +2986,15 @@
         if (loyaltyRefreshIcon) loyaltyRefreshIcon.classList.add('animate-spin');
 
         try {
-          const res = await fetch(LOYALTY_API_URL, { cache: 'no-store' });
+          const token = sessionStorage.getItem('skv_sms_admin_token') || '';
+          const res = token ? await fetch(LOYALTY_API_URL, {
+            cache: 'no-store',
+            headers: { 'Authorization': `Bearer ${token}` }
+          }) : { ok: false };
           let sheetRows = [];
           if (res.ok) {
             const data = await res.json();
-            sheetRows = Array.isArray(data) ? data : [];
+            sheetRows = Array.isArray(data) ? data : (Array.isArray(data?.customers) ? data.customers : []);
           }
 
           // Combine with localStorage cache

@@ -269,6 +269,11 @@ export default {
       }, 200, corsHeaders);
     }
 
+    // Short redirect for Sri Kandan Villas Uber Eats store
+    if (path === '/u' && request.method === 'GET') {
+      return Response.redirect('https://www.ubereats.com/store/sri-kandan-villas-moratuwa/eYhXmMQDSXGywsVXH7WNZg', 302);
+    }
+
     // 1a. Admin Single-Login Endpoint (exchanges verified admin password for session token)
     if (path === '/api/admin/login' && request.method === 'POST') {
       const body = await request.json().catch(() => ({}));
@@ -649,10 +654,9 @@ export default {
           return jsonResponse({ dbConnected: true, customer: { ...cust, ...patch } }, 200, corsHeaders);
         }
 
-        // Campaigns List & Create Draft
+        // Campaigns List & Create Draft (SMS history tables removed per simplified schema)
         if (path === '/api/sms/campaigns' && request.method === 'GET') {
-          const campaigns = await sheetDb.getSheet('SMSCampaigns');
-          return jsonResponse({ dbConnected: true, campaigns: Array.isArray(campaigns) ? campaigns : [] }, 200, corsHeaders);
+          return jsonResponse({ dbConnected: true, campaigns: [] }, 200, corsHeaders);
         }
 
         if (path === '/api/sms/campaigns' && request.method === 'POST') {
@@ -721,11 +725,14 @@ export default {
             return jsonResponse({ error: `eSMS configuration incomplete: ${cfg.warnings.join(', ')}` }, 400, corsHeaders);
           }
           const body = await request.json().catch(() => ({}));
-          const message = String(body.message || '').trim();
+          const rawMessage = String(body.message || '').trim();
           const recipients = Array.isArray(body.recipients) ? body.recipients : [];
-          if (!message || recipients.length === 0) {
+          if (!rawMessage || recipients.length === 0) {
             return jsonResponse({ error: 'message and recipients[] are required' }, 400, corsHeaders);
           }
+          const message = rawMessage.includes('srikandanvillas.com')
+            ? rawMessage
+            : `${rawMessage}\nWeb: srikandanvillas.com\nUber: srikandanvilas-sms-api.srikandanvilas1.workers.dev/u\nPickMe: pickme.lk/food`;
           const results = [];
           for (const rawPhone of recipients) {
             const norm = normalizeSriLankanPhone(String(rawPhone));

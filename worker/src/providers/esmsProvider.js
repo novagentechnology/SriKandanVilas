@@ -8,7 +8,7 @@ export class EsmsProvider {
     this.apiToken = env.ESMS_API_TOKEN || env.SMS_API_KEY || '';
     this.senderId = env.SMS_SENDER_ID || '';
     this.liveEnabled = env.SMS_LIVE_ENABLED === 'true';
-    this.endpoint = env.ESMS_API_URL || 'https://esms.dialog.lk/api/v1/sms';
+    this.endpoint = env.ESMS_API_URL || 'https://e-sms.lk/api/v3/sms/send';
   }
 
   validateConfiguration() {
@@ -30,8 +30,9 @@ export class EsmsProvider {
         'Authorization': `Bearer ${this.apiToken}`
       },
       body: JSON.stringify({
-        msisdn: to.replace(/^\+/, ''),
-        sourceAddress: senderId || this.senderId,
+        recipient: to.replace(/^\+/, ''),
+        sender_id: senderId || this.senderId,
+        type: 'plain',
         message
       })
     });
