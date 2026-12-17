@@ -732,7 +732,7 @@ export default {
           }
           const message = rawMessage.includes('srikandanvillas.com')
             ? rawMessage
-            : `${rawMessage}\nWeb: srikandanvillas.com\nUber: srikandanvilas-sms-api.srikandanvilas1.workers.dev/u\nPickMe: pickme.lk/food`;
+            : `${rawMessage}\nsrikandanvillas.com | https://www.ubereats.com/store/sri-kandan-villas-moratuwa/eYhXmMQDSXGywsVXH7WNZg | pickme.lk/food`;
           const results = [];
           for (const rawPhone of recipients) {
             const norm = normalizeSriLankanPhone(String(rawPhone));

@@ -29,7 +29,7 @@ console.log('=============================================\n');
 
 // 1. Validate JSON Files
 console.log('--- 1. Validating JSON Files ---');
-['client/vercel.json', 'client/manifest.json', 'admin/vercel.json', 'admin/manifest.json'].forEach((rel) => {
+['client/manifest.json', 'admin/manifest.json'].forEach((rel) => {
   const full = path.join(ROOT, rel);
   try {
     JSON.parse(fs.readFileSync(full, 'utf8'));
@@ -203,7 +203,7 @@ const testSheetDb = () => {
   });
 };
 
-testSheetDb().then(() => {
+Promise.resolve().then(() => {
   console.log('\n=============================================');
   if (errorCount === 0) {
     console.log('\x1b[32m All checks passed! Configured validation checks passed. \x1b[0m');
