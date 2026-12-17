@@ -1869,10 +1869,13 @@
             showToast(`Added "${name}" successfully!`, 'success');
           } else {
             // PATCH existing row
-            const res = await fetch(`${API_BASE}/id/${encodeURIComponent(id)}?sheet=menu`, {
+            const res = await fetch(`${API_BASE}/${encodeURIComponent(id)}`, {
               method: 'PATCH',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ data: rowData })
+              headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${sessionStorage.getItem('skv_sms_admin_token') || ''}`
+              },
+              body: JSON.stringify(rowData)
             });
             if (!res.ok) throw new Error('Failed to update row: HTTP ' + res.status);
             showToast(`Updated "${name}" successfully!`, 'success');
@@ -1911,8 +1914,11 @@
         btnConfirmDelete.disabled = true;
 
         try {
-          const res = await fetch(`${API_BASE}/id/${encodeURIComponent(pendingDeleteId)}?sheet=menu`, {
-            method: 'DELETE'
+          const res = await fetch(`${API_BASE}/${encodeURIComponent(pendingDeleteId)}`, {
+            method: 'DELETE',
+            headers: {
+              'Authorization': `Bearer ${sessionStorage.getItem('skv_sms_admin_token') || ''}`
+            }
           });
           if (!res.ok) throw new Error('HTTP ' + res.status);
           showToast('Dish deleted from Google Sheet!', 'success');
