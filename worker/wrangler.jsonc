@@ -33,24 +33,7 @@
   "migrations": [
     {
       "tag": "v1",
-      "new_classes": ["CampaignCoordinator"]
+      "new_sqlite_classes": ["CampaignCoordinator"]
     }
-  ],
-  "queues": {
-    "producers": [
-      {
-        "binding": "SMS_QUEUE",
-        "queue": "srikandanvilas-sms-queue"
-      }
-    ],
-    "consumers": [
-      {
-        "queue": "srikandanvilas-sms-queue",
-        "max_batch_size": 10,
-        "max_batch_timeout": 5,
-        "max_retries": 3,
-        "dead_letter_queue": "srikandanvilas-sms-dlq"
-      }
-    ]
-  }
+  ]
 }
