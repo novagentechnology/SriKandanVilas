@@ -21,10 +21,7 @@ const SHEETS = [
   { sheet: 'menu', table: 'menu', cols: ['id', 'name', 'tamilName', 'sinhalaName', 'category', 'price', 'description', 'isVeg', 'isPopular', 'spiceLevel', 'image', 'portion'] },
   { sheet: 'loyalty', table: 'loyalty', cols: ['id', 'name', 'phone', 'signup_date', 'sms_consent', 'consent_date', 'consent_source', 'unsubscribed_at'] },
   { sheet: 'reviews', table: 'reviews', cols: ['id', 'name', 'rating', 'comment', 'created_at'] },
-  { sheet: 'SMSCampaigns', table: 'sms_campaigns', cols: ['id', 'campaign_name', 'message', 'sender_id', 'total_recipients', 'sent_count', 'delivered_count', 'failed_count', 'status', 'created_at', 'completed_at'] },
-  { sheet: 'SMSDeliveryReports', table: 'sms_delivery_reports', cols: ['id', 'campaign_id', 'customer_id', 'provider_message_id', 'status', 'sent_at', 'delivered_at', 'error_message'] },
-  { sheet: 'SMSConsentLogs', table: 'sms_consent_logs', cols: ['id', 'customer_id', 'phone_fingerprint', 'consent_status', 'consent_source', 'consent_timestamp', 'consent_text_version'] },
-  { sheet: 'SMSUsage', table: 'sms_usage', cols: ['id', 'campaign_id', 'sms_count', 'segment_count', 'total_cost', 'created_at'] }
+  { sheet: 'SMSConsentLogs', table: 'sms_consent_logs', cols: ['id', 'customer_id', 'phone_fingerprint', 'consent_status', 'consent_source', 'consent_timestamp', 'consent_text_version'] }
 ];
 
 function sqlEscape(val) {
