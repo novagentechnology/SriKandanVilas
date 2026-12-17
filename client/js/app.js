@@ -856,14 +856,12 @@
                 class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#E6C875] text-[#0A1612] font-bold text-xs uppercase tracking-wider shadow-md hover:scale-105 transition-all flex items-center gap-1.5 whitespace-nowrap">
                 <span>💬 Order on WhatsApp</span>
               </a>
-              <a 
-                href="menu.html?item=${menuEscape(item.id)}" 
-                class="inline-flex items-center gap-1.5 text-xs uppercase tracking-wider text-[#D4AF37] font-semibold hover:text-white transition-colors">
-                <span>Details</span>
-                <svg class="w-3.5 h-3.5 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
-                </svg>
-              </a>
+              <button 
+                type="button"
+                onclick="if(window.addToMobileCart){window.addToMobileCart('${menuEscape(item.id)}');} const m=document.getElementById('mobile-cart-modal'); if(m){m.classList.remove('hidden');m.classList.add('flex');}"
+                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[#D4AF37]/50 text-xs uppercase tracking-wider text-[#E6C875] font-semibold hover:bg-[#D4AF37] hover:text-[#081B15] transition-colors cursor-pointer">
+                <span>+ Order</span>
+              </button>
             </div>
           </div>
         </div>
