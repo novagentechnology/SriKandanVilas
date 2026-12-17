@@ -7,7 +7,7 @@
     "SMS_PROVIDER": "disabled",
     "SMS_LIVE_ENABLED": "false",
     "SMS_SENDER_ID": "",
-    "DATA_MODE": "sheetdb",
+    "DATA_MODE": "d1",
     "APP_ENV": "development",
     "ALLOWED_ORIGINS": "https://srikandanvilas.vercel.app,http://localhost:8080,http://127.0.0.1:8080",
     "MAX_CAMPAIGN_RECIPIENTS": "100",
