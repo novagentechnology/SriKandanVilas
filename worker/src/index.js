@@ -413,6 +413,62 @@ export default {
       }
     }
 
+    // 2b. Public Loyalty Signup (POST /api/loyalty)
+    if (path === '/api/loyalty' && request.method === 'POST') {
+      if (!sheetDb.isConfigured()) {
+        return jsonResponse({ error: 'Database is not configured.' }, 503, corsHeaders);
+      }
+      const body = await request.json().catch(() => ({}));
+      const name = String(body.name || '').trim();
+      const phoneCheck = normalizeSriLankanPhone(String(body.phone || '').replace(/^'/, ''));
+      if (!name || !phoneCheck.valid) {
+        return jsonResponse({ error: phoneCheck.error || 'Valid name and phone are required.' }, 400, corsHeaders);
+      }
+      const ts = nowIso();
+      const consentStatus = body.sms_consent === 'OPTED_IN' ? 'OPTED_IN' : 'NOT_PROVIDED';
+      const row = {
+        id: body.id || generateId('LOY'),
+        name,
+        phone: "'" + phoneCheck.normalized,
+        signup_date: body.signup_date || ts,
+        sms_consent: consentStatus,
+        consent_date: consentStatus === 'OPTED_IN' ? ts : '',
+        consent_source: consentStatus === 'OPTED_IN' ? 'WEBSITE_SIGNUP' : '',
+        unsubscribed_at: ''
+      };
+      await sheetDb.appendRow('loyalty', row);
+      return jsonResponse({ ok: true, customer: { ...row, phone: phoneCheck.normalized } }, 201, corsHeaders);
+    }
+
+    // 2c. Authenticated Admin Menu CRUD (/api/menu, /api/menu/:id)
+    if ((path === '/api/menu' || path.startsWith('/api/menu/')) && ['POST', 'PATCH', 'DELETE'].includes(request.method)) {
+      if (!isAuthorized(request, env)) {
+        return jsonResponse({ error: 'Unauthorized' }, 401, corsHeaders);
+      }
+      if (!sheetDb.isConfigured()) {
+        return jsonResponse({ error: 'Database is not configured.' }, 503, corsHeaders);
+      }
+      if (path === '/api/menu' && request.method === 'POST') {
+        const body = await request.json().catch(() => ({}));
+        if (!body.name || !body.category) {
+          return jsonResponse({ error: 'name and category are required' }, 400, corsHeaders);
+        }
+        const item = { id: body.id || generateId('MENU'), ...body };
+        await sheetDb.appendRow('menu', item);
+        return jsonResponse({ ok: true, item }, 201, corsHeaders);
+      }
+      const menuId = decodeURIComponent(path.slice('/api/menu/'.length));
+      if (request.method === 'PATCH') {
+        const patch = await request.json().catch(() => ({}));
+        await sheetDb.updateByColumn('menu', 'id', menuId, patch);
+        return jsonResponse({ ok: true, id: menuId }, 200, corsHeaders);
+      }
+      if (request.method === 'DELETE') {
+        await sheetDb.deleteByColumn('menu', 'id', menuId);
+        return jsonResponse({ ok: true, id: menuId }, 200, corsHeaders);
+      }
+    }
+
     // 3. All /api/sms/* routes require server-side admin authentication
     if (path.startsWith('/api/sms/')) {
       if (!isAuthorized(request, env)) {

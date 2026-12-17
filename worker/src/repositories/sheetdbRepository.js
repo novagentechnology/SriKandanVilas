@@ -82,4 +82,11 @@ export class SheetDbRepository {
       }
     );
   }
+
+  deleteByColumn(sheetName, column, value) {
+    return this.request(
+      `/${encodeURIComponent(column)}/${encodeURIComponent(value)}?sheet=${encodeURIComponent(sheetName)}`,
+      { method: 'DELETE' }
+    );
+  }
 }

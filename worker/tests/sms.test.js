@@ -261,3 +261,45 @@ test('D1Repository uses parameterized queries and integrates with DATA_MODE=d1',
   assert.equal(dash.stats.totalCustomers, 1);
   assert.equal(dash.stats.optedIn, 1);
 });
+
+test('Public loyalty signup and authenticated admin menu CRUD', async () => {
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = async () => new Response(JSON.stringify({ created: 1 }), { status: 201 });
+  try {
+    const loyRes = await worker.fetch(
+      new Request('http://127.0.0.1:8787/api/loyalty', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name: 'Website Guest', phone: '0771234567', sms_consent: 'OPTED_IN' })
+      }),
+      TEST_ENV
+    );
+    assert.equal(loyRes.status, 201);
+
+    const unauthMenu = await worker.fetch(
+      new Request('http://127.0.0.1:8787/api/menu', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name: 'Ghee Dosa', category: 'dosas' })
+      }),
+      TEST_ENV
+    );
+    assert.equal(unauthMenu.status, 401);
+
+    const authHeaders = {
+      'Authorization': `Bearer ${TEST_ENV.ADMIN_API_TOKEN}`,
+      'Content-Type': 'application/json'
+    };
+    const createMenu = await worker.fetch(
+      new Request('http://127.0.0.1:8787/api/menu', {
+        method: 'POST',
+        headers: authHeaders,
+        body: JSON.stringify({ name: 'Ghee Dosa', category: 'dosas', price: 450 })
+      }),
+      TEST_ENV
+    );
+    assert.equal(createMenu.status, 201);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});

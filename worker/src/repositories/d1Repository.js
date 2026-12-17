@@ -73,4 +73,13 @@ export class D1Repository {
     const sql = `UPDATE ${table} SET ${setClause} WHERE ${column} = ?`;
     return this.db.prepare(sql).bind(...values, value).run();
   }
+
+  async deleteByColumn(sheetName, column, value) {
+    if (!this.isConfigured()) throw new Error('D1 database binding (env.DB) is not configured');
+    const table = this._resolveTable(sheetName);
+    const allowed = ALLOWED_COLUMNS[table];
+    if (!allowed.has(column)) throw new Error(`Invalid filter column: ${column}`);
+    const sql = `DELETE FROM ${table} WHERE ${column} = ?`;
+    return this.db.prepare(sql).bind(value).run();
+  }
 }
