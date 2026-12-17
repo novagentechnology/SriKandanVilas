@@ -5,17 +5,13 @@ import {
   verifyUnsubscribeToken,
   generateId
 } from './utils/identifiers.js';
-import { SheetDbRepository } from './repositories/sheetdbRepository.js';
 import { D1Repository } from './repositories/d1Repository.js';
 import { CampaignCoordinator } from './durable-objects/campaignCoordinator.js';
 
 export { CampaignCoordinator };
 
 function createDataRepository(env) {
-  if ((env.DATA_MODE || 'sheetdb').toLowerCase() === 'd1') {
-    return new D1Repository(env.DB);
-  }
-  return new SheetDbRepository(env);
+  return new D1Repository(env.DB);
 }
 
 function nowIso() {

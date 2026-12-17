@@ -10,8 +10,26 @@ const TEST_ENV = {
   SMS_PROVIDER: 'disabled',
   SMS_LIVE_ENABLED: 'false',
   SMS_SENDER_ID: '',
-  DATA_MODE: 'sheetdb',
-  SHEETDB_API_URL: 'https://sheetdb.io/api/v1/test-sheetdb',
+  DATA_MODE: 'd1',
+  DB: {
+    prepare(sql) {
+      const s = sql.toLowerCase();
+      return {
+        bind() {
+          return { run: async () => ({ success: true }) };
+        },
+        all: async () => {
+          if (s.includes('from loyalty')) {
+            return { results: [{ id: 'LOY-REAL-1', name: 'Real Customer', phone: '+94771112222', signup_date: '2026-12-01', sms_consent: '' }] };
+          }
+          if (s.includes('from menu')) {
+            return { results: [{ id: 'M-1', name: 'Ghee Dosa', category: 'dosas', price: 450 }] };
+          }
+          return { results: [] };
+        }
+      };
+    }
+  },
   ALLOWED_ORIGINS: 'http://localhost:8080',
   UNSUBSCRIBE_SIGNING_SECRET: 'test-unsub-secret',
   PHONE_FINGERPRINT_SECRET: 'test-fp-secret',
@@ -73,7 +91,7 @@ test('Worker health, auth enforcement, disabled SMS gateway, and SheetDB reads',
     const healthRes = await worker.fetch(new Request('http://127.0.0.1:8787/api/health'), TEST_ENV);
     assert.equal(healthRes.status, 200);
     const health = await healthRes.json();
-    assert.equal(health.dataMode, 'sheetdb');
+    assert.equal(health.dataMode, 'd1');
     assert.equal(health.smsEnabled, false);
 
     const unauthRes = await worker.fetch(new Request('http://127.0.0.1:8787/api/sms/dashboard'), TEST_ENV);

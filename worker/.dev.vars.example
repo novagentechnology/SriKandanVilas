@@ -1,8 +1,5 @@
 # Copy to .dev.vars for local Wrangler development (never commit .dev.vars)
 ADMIN_API_TOKEN=dev-local-admin-token-change-me
-SHEETDB_API_URL=https://sheetdb.io/api/v1/REPLACE_WITH_YOUR_SHEETDB_ID
-SHEETDB_USERNAME=
-SHEETDB_PASSWORD=
 SMS_USER_ID=
 SMS_API_KEY=
 UNSUBSCRIBE_SIGNING_SECRET=dev-local-unsubscribe-secret-change-me
