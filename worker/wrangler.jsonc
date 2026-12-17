@@ -8,7 +8,7 @@
   "vars": {
     "SMS_PROVIDER": "esms",
     "SMS_LIVE_ENABLED": "true",
-    "SMS_SENDER_ID": "",
+    "SMS_SENDER_ID": "Sri Kandan",
     "DATA_MODE": "d1",
     "APP_ENV": "development",
     "ALLOWED_ORIGINS": "https://srikandanvilas-pos.pages.dev,https://srikandanvilas.pages.dev,https://srikandanvilas.vercel.app,http://localhost:8080,http://127.0.0.1:8080",
