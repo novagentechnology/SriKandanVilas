@@ -98,21 +98,35 @@
       root.innerHTML =
         renderSubnav() +
         `<div class="sms-panel-card max-w-md space-y-3">
-          <h3 class="font-bold text-[#F8F7F2]">Admin API Authentication Required</h3>
-          <p class="text-xs text-[#9D9B91]">Enter your Cloudflare Worker <code>ADMIN_API_TOKEN</code> to access SMS Marketing.</p>
+          <h3 class="font-bold text-[#F8F7F2]">Admin Login Required</h3>
+          <p class="text-xs text-[#9D9B91]">Enter your Admin Password to access SMS Marketing.</p>
           <form id="sms-auth-form" class="flex gap-2">
-            <input type="password" id="sms-auth-token-input" required placeholder="Admin API Token" class="sms-input flex-1" />
-            <button type="submit" class="px-4 py-2 rounded-lg bg-[#D8B442] text-[#0E0D0B] text-xs font-bold">Connect</button>
+            <input type="password" id="sms-auth-token-input" required placeholder="Admin Password" class="sms-input flex-1" />
+            <button type="submit" class="px-4 py-2 rounded-lg bg-[#D8B442] text-[#0E0D0B] text-xs font-bold">Login</button>
           </form>
         </div>`;
       bindSubnav();
       const authForm = document.getElementById('sms-auth-form');
       if (authForm) {
-        authForm.addEventListener('submit', (e) => {
+        authForm.addEventListener('submit', async (e) => {
           e.preventDefault();
-          const val = document.getElementById('sms-auth-token-input').value;
-          window.SmsApi.setAuthToken(val);
-          render();
+          const password = document.getElementById('sms-auth-token-input').value;
+          try {
+            const res = await fetch(`${window.SmsApi.getApiBase()}/api/admin/login`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ password })
+            });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok || !data.token) {
+              alert(data.error || 'Invalid password');
+              return;
+            }
+            window.SmsApi.setAuthToken(data.token);
+            render();
+          } catch (err) {
+            alert('Login failed: ' + err.message);
+          }
         });
       }
       return;
