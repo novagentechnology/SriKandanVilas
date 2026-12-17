@@ -52,21 +52,41 @@
     });
   }
   let pending;
+  async function fetchSheetDbMenu(configuredUrl, signal) {
+    let response = await fetch(configuredUrl,{method:'GET',cache:'no-store',signal});
+    if (!response.ok && response.status === 404 && configuredUrl.includes('?sheet=')) {
+      const fallbackUrl = configuredUrl.split('?')[0];
+      const fallbackRes = await fetch(fallbackUrl,{method:'GET',cache:'no-store',signal});
+      if (fallbackRes.ok) response = fallbackRes;
+    }
+    if (!response.ok) throw new Error('Menu HTTP '+response.status);
+    return response.json();
+  }
   function load() {
     if (pending) return pending;
     pending = (async () => {
       const controller = new AbortController();
       const timeout = setTimeout(() => controller.abort(), 10000);
       try {
-        const configuredUrl = root.MENU_DATA?.RESTAURANT_CONFIG?.sheetDbApiUrl || '';
-        let response = await fetch(configuredUrl,{method:'GET',cache:'no-store',signal:controller.signal});
-        if (!response.ok && response.status === 404 && configuredUrl.includes('?sheet=')) {
-          const fallbackUrl = configuredUrl.split('?')[0];
-          const fallbackRes = await fetch(fallbackUrl,{method:'GET',cache:'no-store',signal:controller.signal});
-          if (fallbackRes.ok) response = fallbackRes;
+        const cfg = root.MENU_DATA?.RESTAURANT_CONFIG || {};
+        const publicUrl = cfg.publicMenuApiUrl || '';
+        const sheetDbUrl = cfg.sheetDbApiUrl || '';
+        let rows = null;
+
+        if (publicUrl) {
+          try {
+            const res = await fetch(publicUrl,{method:'GET',cache:'default',signal:controller.signal});
+            if (res.ok) rows = await res.json();
+          } catch (err) {
+            if (controller.signal.aborted || !sheetDbUrl) throw err;
+          }
         }
-        if (!response.ok) throw new Error('Menu HTTP '+response.status);
-        const rows = await response.json();
+
+        if (rows === null && sheetDbUrl) {
+          rows = await fetchSheetDbMenu(sheetDbUrl, controller.signal);
+        }
+
+        if (rows === null) throw new Error('Menu source unavailable');
         const items = normalize(rows);
         if (rows.length && !items.length) return {items:[],source:'invalid'};
         return {items,source:'live'};
@@ -79,4 +99,3 @@
   }
   root.MenuSource = {load,normalize,escape,image,fallbackImage};
 })(typeof window !== 'undefined' ? window : globalThis);
-

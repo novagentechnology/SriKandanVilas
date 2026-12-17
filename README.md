@@ -1,57 +1,53 @@
-# Sri Kandan Villas - Official Website
+# Sri Kandan Villas
 
-Stunning, fully responsive, production-ready website for **Sri Kandan Villas Vegetarian & Non-Vegetarian Hotel**, located at **532 Galle Rd, Katubedda, Moratuwa 10400, Colombo**.
-
----
-
-## 🛠️ Tech Stack & Architecture
-
-- **Frontend:** Pure HTML5, Tailwind CSS (via CDN), and Vanilla JavaScript
-- **Menu Data Source:** Structured in `menu.js` (with optional Google Sheets / SheetDB API support)
-- **Deployment:** Zero-build static files — ready for instant deployment on Netlify, Vercel, or GitHub Pages.
+Official customer website, Shop PC POS/Admin portal, and Cloudflare Worker backend for **Sri Kandan Villas** (532 Galle Rd, Katubedda, Moratuwa 10400, Sri Lanka).
 
 ---
 
-## 📁 Project Structure
+## 📁 Repository Structure (Single Repo, Separated Deployments)
 
 ```text
-├── index.html       # Main single-page application (Semantic HTML5 + Tailwind CDN)
-├── manifest.json    # Progressive Web App (PWA) manifest configuration
-├── sw.js            # Service Worker with offline caching & stale-while-revalidate
-├── menu.js          # Menu data (62 authentic dishes, categories, restaurant info)
-├── app.js           # Client logic (Real-time search, filters, lightbox, PWA install prompt)
-├── images/          # Food photography, authentic menu logo & PWA app icons (192, 512, maskable)
-├── favicon.ico      # Root favicon for browsers & web apps
-├── netlify.toml     # Netlify static configuration
-└── README.md        # Documentation
+SriKandanVilas/
+├── client/                  # Public customer website (deploy to Vercel / Cloudflare Pages + .com domain)
+│   ├── index.html
+│   ├── menu.html
+│   ├── gallery.html
+│   ├── menu.js              # Restaurant config & Worker/SheetDB endpoints
+│   ├── js/                  # Client logic & MenuSource loader
+│   ├── css/styles.css
+│   ├── images/
+│   ├── manifest.json & sw.js
+│   └── vercel.json
+├── admin/                   # Shop PC POS & Admin Portal (run locally on shop PC, no domain needed)
+│   ├── admin.html
+│   ├── START-ADMIN.bat      # Launches local POS server + standalone app window
+│   ├── INSTALL-DESKTOP-SHORTCUT.bat
+│   ├── server.ps1           # Zero-dependency Windows HTTP server (127.0.0.1:8080)
+│   ├── js/sms/ & css/sms/
+│   └── menu.js              # Synced from client/menu.js via scripts/sync-shared.js
+├── worker/                  # Cloudflare Worker (Edge-cached /api/public/* + /api/sms/*)
+├── scripts/                 # sync-shared.js, test-menu.js, validate.js
+├── docs/HOSTING_GUIDE.md    # Step-by-step Vercel + .com + Shop PC setup
+├── vercel.json              # Root Vercel config (publishes client/ only)
+└── netlify.toml             # Root Netlify config (publishes client/ only)
 ```
 
 ---
 
-## 🚀 How to Run Locally
+## 🚀 Quick Commands
 
-You can open `index.html` directly in your browser:
-```bash
-# Double click index.html or open with your browser
+```powershell
+# Keep shared files (menu.js, menu-source.js, images, favicon) synced between client/ and admin/
+node scripts/sync-shared.js
 
-# Or run with Python:
-python -m http.server 8080
+# Run validation suite
+node scripts/validate.js
 
-# Or run with npx:
-npx serve .
+# Run menu loader unit tests
+node scripts/test-menu.js
+
+# Run Cloudflare Worker unit tests
+cd worker && npm test
 ```
-Visit: `http://localhost:8080/index.html`
 
----
-
-## 🍽️ Features
-
-1. **Heritage Café Aesthetic:** Warm ivory (`#F8F5E8`), espresso brown (`#3B2A20`), golden yellow (`#E5B82E`), and banana-leaf green (`#607A35`).
-2. **Dynamic 62-Item Menu:** Filter by categories (Breads, Meals, Non-Veg Dosas, Curries, Fried Rice, Koththu, Beverages).
-3. **Real-Time Search:** Search dishes by English name, Tamil name, or description.
-4. **Dietary Filter:** Instant toggles for All, Pure Veg, and Non-Veg.
-5. **WhatsApp Ordering:**
-   - Single-click direct order buttons on every dish card.
-   - Interactive Multi-Item Order Bag ("My Order") that formats full itemized receipts for WhatsApp with total in LKR.
-6. **Live Open/Closed Status:** Automatically computes Sri Lanka time (6:00 AM – 10:00 PM).
-7. **SEO Ready:** OpenGraph metadata and Google Restaurant JSON-LD schema.
+See [docs/HOSTING_GUIDE.md](docs/HOSTING_GUIDE.md) for deployment instructions for Vercel (`.com` domain), Cloudflare Worker, and Shop PC installation.

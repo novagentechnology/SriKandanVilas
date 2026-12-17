@@ -1,0 +1,31 @@
+{
+  "name": "Sri Kandan Villas — Cross-Platform POS",
+  "short_name": "SKV POS",
+  "description": "Cross-platform web-based POS billing, menu manager, offers, loyalty, and SMS portal for Sri Kandan Villas.",
+  "start_url": "./admin.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0E0C0A",
+  "theme_color": "#D4AF37",
+  "icons": [
+    {
+      "src": "images/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "images/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "images/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

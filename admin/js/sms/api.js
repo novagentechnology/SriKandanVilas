@@ -15,7 +15,19 @@
   }
 
   function getAuthToken() {
-    return sessionStorage.getItem('skv_sms_admin_token') || 'dev-local-admin-token-change-me';
+    return sessionStorage.getItem('skv_sms_admin_token') || '';
+  }
+
+  function setAuthToken(token) {
+    if (token) {
+      sessionStorage.setItem('skv_sms_admin_token', token.trim());
+    } else {
+      sessionStorage.removeItem('skv_sms_admin_token');
+    }
+  }
+
+  function hasAuthToken() {
+    return Boolean(getAuthToken());
   }
 
   async function request(path, options = {}) {
@@ -43,6 +55,8 @@
 
   global.SmsApi = {
     getApiBase,
+    setAuthToken,
+    hasAuthToken,
     health: () => request('/api/health'),
     getDashboard: () => request('/api/sms/dashboard'),
     getCustomers: (q = '', consent = '') =>
@@ -71,6 +85,7 @@
     getUsage: () => request('/api/sms/usage'),
     getBalance: () => request('/api/sms/balance'),
     getUnsubscribed: () => request('/api/sms/unsubscribed'),
-    getSettings: () => request('/api/sms/settings')
+    getSettings: () => request('/api/sms/settings'),
+    purgePublicCache: () => request('/api/cache/purge', { method: 'POST' })
   };
 })(window);

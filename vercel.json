@@ -1,5 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "node scripts/sync-shared.js --check",
+  "outputDirectory": "client",
   "cleanUrls": true,
   "trailingSlash": false,
   "headers": [

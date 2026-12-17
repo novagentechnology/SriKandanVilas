@@ -2,23 +2,13 @@ import { normalizeSriLankanPhone, maskPhone } from './utils/phone.js';
 import { analyzeSmsEncoding } from './utils/smsEncoding.js';
 import {
   computePhoneFingerprint,
-  createUnsubscribeToken,
   verifyUnsubscribeToken,
   generateId
 } from './utils/identifiers.js';
-import { createSmsProvider } from './providers/providerFactory.js';
-import { createInitialMockState } from './repositories/mockStore.js';
 import { SheetDbRepository } from './repositories/sheetdbRepository.js';
 import { CampaignCoordinator } from './durable-objects/campaignCoordinator.js';
 
 export { CampaignCoordinator };
-
-// Module-level mock state for local dev & unit tests
-let mockState = createInitialMockState();
-
-export function resetMockState() {
-  mockState = createInitialMockState();
-}
 
 function nowIso() {
   return new Date().toISOString().replace('T', ' ').slice(0, 19);
@@ -53,10 +43,29 @@ function jsonResponse(data, status = 200, corsHeaders = {}) {
 
 function isAuthorized(request, env) {
   const authHeader = request.headers.get('Authorization') || '';
-  const expectedToken = env.ADMIN_API_TOKEN || 'dev-local-admin-token-change-me';
-  if (!authHeader.startsWith('Bearer ')) return false;
+  const expectedToken = env.ADMIN_API_TOKEN || '';
+  if (!expectedToken || !authHeader.startsWith('Bearer ')) return false;
   const token = authHeader.slice(7).trim();
   return token.length > 0 && token === expectedToken;
+}
+
+function isSmsGatewayEnabled(env) {
+  return env.SMS_LIVE_ENABLED === 'true' && env.SMS_PROVIDER && env.SMS_PROVIDER !== 'disabled' && env.SMS_PROVIDER !== 'mock';
+}
+
+function normalizeCustomerRow(r) {
+  const rawPhone = String(r.phone || '').replace(/^'/, '').trim();
+  const norm = normalizeSriLankanPhone(rawPhone);
+  return {
+    id: String(r.id || ''),
+    name: String(r.name || ''),
+    phone: norm.valid ? norm.normalized : rawPhone,
+    signup_date: String(r.signup_date || ''),
+    sms_consent: String(r.sms_consent || '').trim() || 'NOT_PROVIDED',
+    consent_date: String(r.consent_date || ''),
+    consent_source: String(r.consent_source || ''),
+    unsubscribed_at: String(r.unsubscribed_at || '')
+  };
 }
 
 function renderUnsubscribeHtml(token, lang = 'en', completed = false) {
@@ -121,86 +130,236 @@ function renderUnsubscribeHtml(token, lang = 'en', completed = false) {
 </html>`;
 }
 
-async function processCampaignMock(campaign, recipients, env, provider) {
-  let sent = 0;
-  let delivered = 0;
-  let failed = 0;
-  const senderId = env.SMS_SENDER_ID || 'SKVILAS';
+const PUBLIC_CACHE_TTL_MS = 60_000;
+const PUBLIC_CACHE_CONTROL = 'public, max-age=60, s-maxage=300, stale-while-revalidate=600';
+const PUBLIC_ROUTE_BY_SHEET = {
+  menu: '/api/public/menu',
+  reviews: '/api/public/reviews'
+};
+const publicMemoryCache = new Map();
+const inflightPublicReads = new Map();
 
-  for (const cust of recipients) {
-    // Re-check consent immediately before sending
-    const latest = mockState.customers.find((c) => c.id === cust.id);
-    if (!latest || latest.sms_consent !== 'OPTED_IN') {
-      mockState.deliveryReports.unshift({
-        id: generateId('DLR'),
-        campaign_id: campaign.id,
-        customer_id: cust.id,
-        provider_message_id: '',
-        status: 'SKIPPED_OPT_OUT',
-        sent_at: nowIso(),
-        delivered_at: '',
-        error_message: 'Consent withdrawn or missing before dispatch'
-      });
-      continue;
+function getPublicCorsHeaders() {
+  return {
+    'Access-Control-Allow-Origin': '*',
+    'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+    'Access-Control-Allow-Headers': 'Content-Type'
+  };
+}
+
+function getEdgeCache() {
+  return typeof caches !== 'undefined' && caches && caches.default ? caches.default : null;
+}
+
+function getPublicCacheKey(requestUrl, pathname) {
+  return new Request(new URL(pathname, requestUrl.origin).toString(), { method: 'GET' });
+}
+
+function publicJsonResponse(data, status = 200, cacheControl = PUBLIC_CACHE_CONTROL, extraHeaders = {}) {
+  return new Response(JSON.stringify(data), {
+    status,
+    headers: {
+      'Content-Type': 'application/json; charset=utf-8',
+      'Cache-Control': cacheControl,
+      ...getPublicCorsHeaders(),
+      ...extraHeaders
     }
-
-    const token = await createUnsubscribeToken(cust.id, cust.phone, env.UNSUBSCRIBE_SIGNING_SECRET);
-    const unsubUrl = `${env.PUBLIC_UNSUBSCRIBE_BASE_URL || ''}/unsubscribe/${token}`;
-    const finalMsg = `${campaign.message}\nUnsubscribe: ${unsubUrl}`;
-
-    const res = await provider.sendSMS({ to: cust.phone, message: finalMsg, senderId });
-    sent += 1;
-    if (res.ok) delivered += 1;
-    else failed += 1;
-
-    mockState.deliveryReports.unshift({
-      id: generateId('DLR'),
-      campaign_id: campaign.id,
-      customer_id: cust.id,
-      provider_message_id: res.providerMessageId || '',
-      status: res.status,
-      sent_at: nowIso(),
-      delivered_at: res.status === 'DELIVERED' ? nowIso() : '',
-      error_message: res.error || ''
-    });
-  }
-
-  campaign.sent_count = sent;
-  campaign.delivered_count = delivered;
-  campaign.failed_count = failed;
-  campaign.status = failed > 0 && delivered > 0 ? 'PARTIALLY_FAILED' : failed > 0 && delivered === 0 ? 'FAILED' : 'COMPLETED';
-  campaign.completed_at = nowIso();
-
-  const encoding = analyzeSmsEncoding(campaign.message);
-  mockState.usage.unshift({
-    id: generateId('USG'),
-    campaign_id: campaign.id,
-    sms_count: sent,
-    segment_count: sent * Math.max(encoding.segments, 1),
-    total_cost: Number((sent * Math.max(encoding.segments, 1) * 1.5).toFixed(2)),
-    created_at: nowIso()
   });
 }
 
+async function invalidatePublicCache(sheetName, requestUrl, ctx) {
+  publicMemoryCache.delete(sheetName);
+  const route = PUBLIC_ROUTE_BY_SHEET[sheetName];
+  const edgeCache = getEdgeCache();
+  if (edgeCache && route && requestUrl) {
+    const op = edgeCache.delete(getPublicCacheKey(requestUrl, route)).catch(() => {});
+    if (ctx && typeof ctx.waitUntil === 'function') ctx.waitUntil(op);
+    else await op;
+  }
+}
+
+async function fetchPublicSheetWithCache(sheetName, request, sheetDb, ctx) {
+  const requestUrl = new URL(request.url);
+  const route = PUBLIC_ROUTE_BY_SHEET[sheetName] || requestUrl.pathname;
+  const edgeCache = getEdgeCache();
+  const cacheKey = edgeCache ? getPublicCacheKey(requestUrl, route) : null;
+
+  if (edgeCache && cacheKey) {
+    try {
+      const cached = await edgeCache.match(cacheKey);
+      if (cached) {
+        const cloned = new Response(cached.body, cached);
+        Object.entries(getPublicCorsHeaders()).forEach(([k, v]) => cloned.headers.set(k, v));
+        cloned.headers.set('X-Cache', 'EDGE-HIT');
+        return cloned;
+      }
+    } catch (_) {}
+  }
+
+  const memEntry = publicMemoryCache.get(sheetName);
+  if (memEntry && Date.now() - memEntry.updatedAt < PUBLIC_CACHE_TTL_MS) {
+    return publicJsonResponse(memEntry.data, 200, PUBLIC_CACHE_CONTROL, { 'X-Cache': 'MEMORY-HIT' });
+  }
+
+  if (!sheetDb.isConfigured()) {
+    return publicJsonResponse({ error: 'SheetDB is not configured on the Worker.' }, 503, 'no-store');
+  }
+
+  let pending = inflightPublicReads.get(sheetName);
+  if (!pending) {
+    pending = (async () => {
+      const rows = await sheetDb.getSheet(sheetName);
+      const data = Array.isArray(rows) ? rows : [];
+      publicMemoryCache.set(sheetName, { data, updatedAt: Date.now() });
+      return data;
+    })().finally(() => {
+      inflightPublicReads.delete(sheetName);
+    });
+    inflightPublicReads.set(sheetName, pending);
+  }
+
+  try {
+    const data = await pending;
+    const response = publicJsonResponse(data, 200, PUBLIC_CACHE_CONTROL, { 'X-Cache': 'MISS' });
+    if (edgeCache && cacheKey) {
+      const putOp = edgeCache.put(cacheKey, response.clone()).catch(() => {});
+      if (ctx && typeof ctx.waitUntil === 'function') ctx.waitUntil(putOp);
+      else await putOp;
+    }
+    return response;
+  } catch (err) {
+    if (memEntry) {
+      return publicJsonResponse(memEntry.data, 200, 'public, max-age=15, stale-while-revalidate=120', { 'X-Cache': 'STALE' });
+    }
+    return publicJsonResponse({ error: `Failed to fetch ${sheetName}: ${err.message}` }, 503, 'no-store');
+  }
+}
+
+export function resetPublicCacheForTests() {
+  publicMemoryCache.clear();
+  inflightPublicReads.clear();
+}
+
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     const path = url.pathname;
-    const corsHeaders = getCorsHeaders(request, env);
+    const isPublicRoute = path.startsWith('/api/public/');
+    const corsHeaders = isPublicRoute ? getPublicCorsHeaders() : getCorsHeaders(request, env);
 
     if (request.method === 'OPTIONS') {
       return new Response(null, { status: 204, headers: corsHeaders });
     }
 
-    const mode = env.SMS_LIVE_ENABLED === 'true' && env.DATA_MODE === 'production' ? 'live' : 'mock';
-    const provider = createSmsProvider(env);
+    const smsEnabled = isSmsGatewayEnabled(env);
+    const sheetDb = new SheetDbRepository(env);
 
     // 1. Public Health Endpoint
     if (path === '/api/health' && request.method === 'GET') {
-      return jsonResponse({ status: 'ok', service: 'srikandanvilas-sms-api', mode }, 200, corsHeaders);
+      return jsonResponse({
+        status: 'ok',
+        service: 'srikandanvilas-sms-api',
+        dataMode: env.DATA_MODE || 'sheetdb',
+        smsEnabled
+      }, 200, corsHeaders);
     }
 
-    // 2. Public Unsubscribe Page (GET renders, POST executes opt-out)
+    // 1b. Public Cached Endpoints (for 1,000+ concurrent website visitors)
+    if (path === '/api/public/menu' && request.method === 'GET') {
+      return fetchPublicSheetWithCache('menu', request, sheetDb, ctx);
+    }
+
+    if (path === '/api/public/reviews' && request.method === 'GET') {
+      return fetchPublicSheetWithCache('reviews', request, sheetDb, ctx);
+    }
+
+    if (path === '/api/public/reviews' && request.method === 'POST') {
+      if (!sheetDb.isConfigured()) {
+        return publicJsonResponse({ error: 'Database unavailable.' }, 503, 'no-store');
+      }
+      try {
+        const body = await request.json().catch(() => ({}));
+        const name = String(body.name || '').trim().slice(0, 80);
+        const comment = String(body.comment || '').trim().slice(0, 600);
+        const parsedRating = parseInt(body.rating, 10);
+        const rating = Number.isFinite(parsedRating) ? Math.min(5, Math.max(1, parsedRating)) : 5;
+        if (!name || !comment) {
+          return publicJsonResponse({ error: 'Name and comment are required.' }, 400, 'no-store');
+        }
+        const now = new Date();
+        const row = {
+          name,
+          rating,
+          comment,
+          date: String(body.date || now.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })).slice(0, 40),
+          submission_date: String(body.submission_date || nowIso()).slice(0, 32),
+          source: 'Website'
+        };
+        await sheetDb.appendRow('reviews', row);
+        await invalidatePublicCache('reviews', url, ctx);
+        return publicJsonResponse({ ok: true, review: row }, 201, 'no-store');
+      } catch (err) {
+        return publicJsonResponse({ error: `Failed to save review: ${err.message}` }, 503, 'no-store');
+      }
+    }
+
+    if (path === '/api/public/loyalty' && request.method === 'POST') {
+      if (!sheetDb.isConfigured()) {
+        return publicJsonResponse({ error: 'Database unavailable.' }, 503, 'no-store');
+      }
+      try {
+        const body = await request.json().catch(() => ({}));
+        const name = String(body.name || '').trim().slice(0, 80);
+        const phoneCheck = normalizeSriLankanPhone(body.phone || '');
+        if (!name || !phoneCheck.valid) {
+          return publicJsonResponse({ error: !name ? 'Name is required.' : phoneCheck.error }, 400, 'no-store');
+        }
+        const ts = nowIso();
+        const taggedDate = `${ts} [Verified Online 🟢]`;
+        const hasSmsConsent = body.sms_consent === 'OPTED_IN' || body.sms_consent === true;
+        const consentStatus = hasSmsConsent ? 'OPTED_IN' : 'NOT_PROVIDED';
+        const memberId = String(body.id || generateId('LOY')).slice(0, 32);
+        const row = {
+          id: memberId,
+          name,
+          phone: "'" + phoneCheck.normalized,
+          signup_date: taggedDate,
+          sms_consent: consentStatus,
+          consent_date: hasSmsConsent ? taggedDate : '',
+          consent_source: hasSmsConsent ? 'WEBSITE_SIGNUP' : ''
+        };
+        await sheetDb.appendRow('loyalty', row);
+        if (hasSmsConsent && env.PHONE_FINGERPRINT_SECRET) {
+          const fp = await computePhoneFingerprint(phoneCheck.normalized, env.PHONE_FINGERPRINT_SECRET);
+          await sheetDb.appendRow('SMSConsentLogs', {
+            id: generateId('CLG'),
+            customer_id: memberId,
+            phone_fingerprint: fp,
+            consent_status: 'OPTED_IN',
+            consent_source: 'WEBSITE_SIGNUP',
+            consent_timestamp: ts,
+            consent_text_version: 'v1.0'
+          });
+        }
+        return publicJsonResponse({ ok: true, id: memberId }, 201, 'no-store');
+      } catch (err) {
+        return publicJsonResponse({ error: `Failed to register loyalty member: ${err.message}` }, 503, 'no-store');
+      }
+    }
+
+    // 1c. Authenticated Cache Purge (called by Admin after menu edits)
+    if (path === '/api/cache/purge' && request.method === 'POST') {
+      if (!isAuthorized(request, env)) {
+        return jsonResponse({ error: 'Unauthorized' }, 401, corsHeaders);
+      }
+      await Promise.all([
+        invalidatePublicCache('menu', url, ctx),
+        invalidatePublicCache('reviews', url, ctx)
+      ]);
+      return jsonResponse({ ok: true, purged: ['menu', 'reviews'] }, 200, corsHeaders);
+    }
+
+    // 2. Public Unsubscribe Page (GET renders, POST executes opt-out in SheetDB)
     if (path.startsWith('/unsubscribe/')) {
       const token = decodeURIComponent(path.slice('/unsubscribe/'.length));
       const lang = url.searchParams.get('lang') || 'en';
@@ -217,25 +376,27 @@ export default {
       }
 
       if (request.method === 'POST') {
+        if (!sheetDb.isConfigured()) {
+          return new Response('Database unavailable.', { status: 503 });
+        }
         const { cid, p } = verified.payload;
         const fp = await computePhoneFingerprint(p, env.PHONE_FINGERPRINT_SECRET);
-        mockState.suppressedFingerprints.add(fp);
+        const ts = nowIso();
 
-        const cust = mockState.customers.find((c) => c.id === cid);
-        if (cust && cust.sms_consent !== 'OPTED_OUT') {
-          cust.sms_consent = 'OPTED_OUT';
-          cust.consent_source = 'UNSUBSCRIBE_LINK';
-          cust.unsubscribed_at = nowIso();
-          mockState.consentLogs.unshift({
-            id: generateId('CLG'),
-            customer_id: cid,
-            phone_fingerprint: fp,
-            consent_status: 'OPTED_OUT',
-            consent_source: 'UNSUBSCRIBE_LINK',
-            consent_timestamp: nowIso(),
-            consent_text_version: 'v1.0'
-          });
-        }
+        await sheetDb.updateByColumn('loyalty', 'id', cid, {
+          sms_consent: 'OPTED_OUT',
+          consent_source: 'UNSUBSCRIBE_LINK',
+          unsubscribed_at: ts
+        });
+        await sheetDb.appendRow('SMSConsentLogs', {
+          id: generateId('CLG'),
+          customer_id: cid,
+          phone_fingerprint: fp,
+          consent_status: 'OPTED_OUT',
+          consent_source: 'UNSUBSCRIBE_LINK',
+          consent_timestamp: ts,
+          consent_text_version: 'v1.0'
+        });
 
         return new Response(renderUnsubscribeHtml(token, lang, true), {
           status: 200,
@@ -250,258 +411,287 @@ export default {
         return jsonResponse({ error: 'Unauthorized' }, 401, corsHeaders);
       }
 
-      // Dashboard Overview
-      if (path === '/api/sms/dashboard' && request.method === 'GET') {
-        const customers = mockState.customers;
-        const optedIn = customers.filter((c) => c.sms_consent === 'OPTED_IN').length;
-        const notProvided = customers.filter((c) => !c.sms_consent || c.sms_consent === 'NOT_PROVIDED').length;
-        const optedOut = customers.filter((c) => c.sms_consent === 'OPTED_OUT').length;
-        const balance = await provider.getBalance();
-        const totalSent = mockState.campaigns.reduce((s, c) => s + Number(c.sent_count || 0), 0);
-        const totalDelivered = mockState.campaigns.reduce((s, c) => s + Number(c.delivered_count || 0), 0);
-        const totalFailed = mockState.campaigns.reduce((s, c) => s + Number(c.failed_count || 0), 0);
-
-        return jsonResponse({
-          mode,
-          stats: {
-            totalCustomers: customers.length,
-            optedIn,
-            notProvided,
-            optedOut,
-            totalCampaigns: mockState.campaigns.length,
-            totalSent,
-            totalDelivered,
-            totalFailed,
-            deliveryRate: totalSent > 0 ? Math.round((totalDelivered / totalSent) * 100) : 0
-          },
-          balance,
-          recentCampaigns: mockState.campaigns.slice(0, 5)
-        }, 200, corsHeaders);
+      if (!sheetDb.isConfigured()) {
+        return jsonResponse({ error: 'SheetDB is not configured on the Worker.' }, 503, corsHeaders);
       }
 
-      // Customers List & Create
-      if (path === '/api/sms/customers' && request.method === 'GET') {
-        const q = (url.searchParams.get('q') || '').toLowerCase().trim();
-        const consent = url.searchParams.get('consent') || '';
-        let list = mockState.customers.map((c) => ({ ...c, masked_phone: maskPhone(c.phone) }));
-        if (q) {
-          list = list.filter(
-            (c) =>
-              c.name.toLowerCase().includes(q) ||
-              c.phone.toLowerCase().includes(q) ||
-              c.id.toLowerCase().includes(q)
-          );
-        }
-        if (consent) {
-          list = list.filter((c) => (c.sms_consent || 'NOT_PROVIDED') === consent);
-        }
-        return jsonResponse({ mode, customers: list }, 200, corsHeaders);
-      }
+      try {
+        // Dashboard Overview
+        if (path === '/api/sms/dashboard' && request.method === 'GET') {
+          const [rawCustomers, rawCampaigns, rawReports] = await Promise.all([
+            sheetDb.getSheet('loyalty'),
+            sheetDb.getSheet('SMSCampaigns'),
+            sheetDb.getSheet('SMSDeliveryReports')
+          ]);
 
-      if (path === '/api/sms/customers' && request.method === 'POST') {
-        const body = await request.json();
-        const phoneCheck = normalizeSriLankanPhone(body.phone || '');
-        if (!phoneCheck.valid) {
-          return jsonResponse({ error: phoneCheck.error }, 400, corsHeaders);
-        }
-        const duplicate = mockState.customers.find((c) => c.phone === phoneCheck.normalized);
-        if (duplicate) {
-          return jsonResponse({ error: 'A customer with this phone number already exists' }, 409, corsHeaders);
+          const customers = (Array.isArray(rawCustomers) ? rawCustomers : []).map(normalizeCustomerRow);
+          const campaigns = Array.isArray(rawCampaigns) ? rawCampaigns : [];
+          const reports = Array.isArray(rawReports) ? rawReports : [];
+
+          const optedIn = customers.filter((c) => c.sms_consent === 'OPTED_IN').length;
+          const notProvided = customers.filter((c) => !c.sms_consent || c.sms_consent === 'NOT_PROVIDED').length;
+          const optedOut = customers.filter((c) => c.sms_consent === 'OPTED_OUT').length;
+
+          const totalDelivered = reports.filter((r) => r.status === 'DELIVERED').length;
+          const totalFailed = reports.filter((r) => r.status === 'FAILED').length;
+          const totalSubmitted = reports.filter((r) => ['SUBMITTED', 'DELIVERED', 'FAILED'].includes(r.status)).length;
+          const deliveryRate = totalSubmitted > 0 ? `${Math.round((totalDelivered / totalSubmitted) * 100)}%` : 'N/A';
+
+          return jsonResponse({
+            dbConnected: true,
+            smsEnabled,
+            lastRefreshed: nowIso(),
+            stats: {
+              totalCustomers: customers.length,
+              optedIn,
+              notProvided,
+              optedOut,
+              totalCampaigns: campaigns.length,
+              totalSent: totalSubmitted,
+              totalDelivered,
+              totalFailed,
+              deliveryRate
+            },
+            balance: {
+              connected: smsEnabled,
+              balance: null,
+              label: smsEnabled ? 'Connected' : 'Not Connected'
+            },
+            recentCampaigns: campaigns.slice(0, 5)
+          }, 200, corsHeaders);
         }
 
-        const consentStatus = body.sms_consent === 'OPTED_IN' ? 'OPTED_IN' : 'NOT_PROVIDED';
-        const newCust = {
-          id: generateId('LOY'),
-          name: String(body.name || '').trim(),
-          phone: phoneCheck.normalized,
-          signup_date: nowIso(),
-          sms_consent: consentStatus,
-          consent_date: consentStatus === 'OPTED_IN' ? nowIso() : '',
-          consent_source: consentStatus === 'OPTED_IN' ? (body.consent_source || 'IN_STORE') : '',
-          unsubscribed_at: ''
-        };
-        mockState.customers.unshift(newCust);
-        return jsonResponse({ mode, customer: newCust }, 201, corsHeaders);
-      }
+        // Customers List & Create
+        if (path === '/api/sms/customers' && request.method === 'GET') {
+          const q = (url.searchParams.get('q') || '').toLowerCase().trim();
+          const consent = url.searchParams.get('consent') || '';
+          const rawCustomers = await sheetDb.getSheet('loyalty');
+          let list = (Array.isArray(rawCustomers) ? rawCustomers : [])
+            .map(normalizeCustomerRow)
+            .map((c) => ({ ...c, masked_phone: maskPhone(c.phone) }));
 
-      // Consent Update
-      const consentMatch = path.match(/^\/api\/sms\/customers\/([^/]+)\/consent$/);
-      if (consentMatch && request.method === 'POST') {
-        const cid = decodeURIComponent(consentMatch[1]);
-        const cust = mockState.customers.find((c) => c.id === cid);
-        if (!cust) return jsonResponse({ error: 'Customer not found' }, 404, corsHeaders);
-
-        const body = await request.json();
-        const status = ['OPTED_IN', 'OPTED_OUT', 'NOT_PROVIDED'].includes(body.consent_status)
-          ? body.consent_status
-          : null;
-        if (!status) return jsonResponse({ error: 'Invalid consent_status' }, 400, corsHeaders);
-
-        cust.sms_consent = status;
-        cust.consent_date = nowIso();
-        cust.consent_source = body.consent_source || 'VERIFIED_CUSTOMER_REQUEST';
-        if (status === 'OPTED_OUT') cust.unsubscribed_at = nowIso();
-
-        const fp = await computePhoneFingerprint(cust.phone, env.PHONE_FINGERPRINT_SECRET);
-        mockState.consentLogs.unshift({
-          id: generateId('CLG'),
-          customer_id: cid,
-          phone_fingerprint: fp,
-          consent_status: status,
-          consent_source: cust.consent_source,
-          consent_timestamp: nowIso(),
-          consent_text_version: 'v1.0'
-        });
-
-        return jsonResponse({ mode, customer: cust }, 200, corsHeaders);
-      }
-
-      // Campaigns List & Create
-      if (path === '/api/sms/campaigns' && request.method === 'GET') {
-        return jsonResponse({ mode, campaigns: mockState.campaigns }, 200, corsHeaders);
-      }
-
-      if (path === '/api/sms/campaigns' && request.method === 'POST') {
-        const body = await request.json();
-        const senderId = env.SMS_SENDER_ID || 'SKVILAS';
-        const message = String(body.message || '').trim();
-        if (!body.campaign_name || !message) {
-          return jsonResponse({ error: 'campaign_name and message are required' }, 400, corsHeaders);
+          if (q) {
+            list = list.filter(
+              (c) =>
+                c.name.toLowerCase().includes(q) ||
+                c.phone.toLowerCase().includes(q) ||
+                c.id.toLowerCase().includes(q)
+            );
+          }
+          if (consent) {
+            list = list.filter((c) => (c.sms_consent || 'NOT_PROVIDED') === consent);
+          }
+          return jsonResponse({ dbConnected: true, customers: list }, 200, corsHeaders);
         }
 
-        const campaign = {
-          id: generateId('CMP'),
-          campaign_name: String(body.campaign_name).trim(),
-          message,
-          sender_id: senderId, // Always server-side approved Sender ID
-          total_recipients: 0,
-          sent_count: 0,
-          delivered_count: 0,
-          failed_count: 0,
-          status: 'DRAFT',
-          created_at: nowIso(),
-          completed_at: ''
-        };
-        mockState.campaigns.unshift(campaign);
-        return jsonResponse({ mode, campaign }, 201, corsHeaders);
-      }
+        if (path === '/api/sms/customers' && request.method === 'POST') {
+          const body = await request.json();
+          const phoneCheck = normalizeSriLankanPhone(body.phone || '');
+          if (!phoneCheck.valid) {
+            return jsonResponse({ error: phoneCheck.error }, 400, corsHeaders);
+          }
 
-      // Campaign Preview
-      const previewMatch = path.match(/^\/api\/sms\/campaigns\/([^/]+)\/preview$/);
-      if (previewMatch && request.method === 'POST') {
-        const cmpId = decodeURIComponent(previewMatch[1]);
-        const campaign = mockState.campaigns.find((c) => c.id === cmpId);
-        if (!campaign) return jsonResponse({ error: 'Campaign not found' }, 404, corsHeaders);
+          const rawCustomers = await sheetDb.getSheet('loyalty');
+          const existing = (Array.isArray(rawCustomers) ? rawCustomers : []).map(normalizeCustomerRow);
+          if (existing.some((c) => c.phone === phoneCheck.normalized)) {
+            return jsonResponse({ error: 'A customer with this phone number already exists' }, 409, corsHeaders);
+          }
 
-        const body = await request.json().catch(() => ({}));
-        const selectedIds = Array.isArray(body.recipientIds) ? body.recipientIds : null;
-        const pool = selectedIds
-          ? mockState.customers.filter((c) => selectedIds.includes(c.id))
-          : mockState.customers;
+          const consentStatus = body.sms_consent === 'OPTED_IN' ? 'OPTED_IN' : 'NOT_PROVIDED';
+          const ts = nowIso();
+          const newCust = {
+            id: generateId('LOY'),
+            name: String(body.name || '').trim(),
+            phone: "'" + phoneCheck.normalized,
+            signup_date: ts,
+            sms_consent: consentStatus,
+            consent_date: consentStatus === 'OPTED_IN' ? ts : '',
+            consent_source: consentStatus === 'OPTED_IN' ? (body.consent_source || 'IN_STORE') : '',
+            unsubscribed_at: ''
+          };
 
-        const eligible = [];
-        const excluded = { noConsent: 0, optedOut: 0, invalidPhone: 0 };
-
-        for (const c of pool) {
-          if (c.sms_consent === 'OPTED_OUT') excluded.optedOut += 1;
-          else if (c.sms_consent !== 'OPTED_IN') excluded.noConsent += 1;
-          else if (!normalizeSriLankanPhone(c.phone).valid) excluded.invalidPhone += 1;
-          else eligible.push(c);
+          await sheetDb.appendRow('loyalty', newCust);
+          if (consentStatus === 'OPTED_IN') {
+            const fp = await computePhoneFingerprint(phoneCheck.normalized, env.PHONE_FINGERPRINT_SECRET);
+            await sheetDb.appendRow('SMSConsentLogs', {
+              id: generateId('CLG'),
+              customer_id: newCust.id,
+              phone_fingerprint: fp,
+              consent_status: 'OPTED_IN',
+              consent_source: 'IN_STORE',
+              consent_timestamp: ts,
+              consent_text_version: 'v1.0'
+            });
+          }
+          return jsonResponse({ dbConnected: true, customer: { ...newCust, phone: phoneCheck.normalized } }, 201, corsHeaders);
         }
 
-        const sampleFinal = `${campaign.message}\nUnsubscribe: ${env.PUBLIC_UNSUBSCRIBE_BASE_URL || ''}/unsubscribe/sample`;
-        const encoding = analyzeSmsEncoding(sampleFinal);
+        // Consent Update
+        const consentMatch = path.match(/^\/api\/sms\/customers\/([^/]+)\/consent$/);
+        if (consentMatch && request.method === 'POST') {
+          const cid = decodeURIComponent(consentMatch[1]);
+          const body = await request.json();
+          const status = ['OPTED_IN', 'OPTED_OUT', 'NOT_PROVIDED'].includes(body.consent_status)
+            ? body.consent_status
+            : null;
+          if (!status) return jsonResponse({ error: 'Invalid consent_status' }, 400, corsHeaders);
 
-        return jsonResponse({
-          mode,
-          campaign,
-          eligibleCount: eligible.length,
-          excluded,
-          encoding,
-          estimatedCostLkr: Number((eligible.length * Math.max(encoding.segments, 1) * 1.5).toFixed(2)),
-          warning: mode === 'mock' ? 'TEST MODE — NO REAL SMS WILL BE SENT' : null
-        }, 200, corsHeaders);
-      }
+          const rawCustomers = await sheetDb.getSheet('loyalty');
+          const cust = (Array.isArray(rawCustomers) ? rawCustomers : []).map(normalizeCustomerRow).find((c) => c.id === cid);
+          if (!cust) return jsonResponse({ error: 'Customer not found' }, 404, corsHeaders);
 
-      // Campaign Send
-      const sendMatch = path.match(/^\/api\/sms\/campaigns\/([^/]+)\/send$/);
-      if (sendMatch && request.method === 'POST') {
-        const cmpId = decodeURIComponent(sendMatch[1]);
-        const campaign = mockState.campaigns.find((c) => c.id === cmpId);
-        if (!campaign) return jsonResponse({ error: 'Campaign not found' }, 404, corsHeaders);
-        if (campaign.status !== 'DRAFT') {
-          return jsonResponse({ error: 'Campaign already dispatched or not in DRAFT state' }, 409, corsHeaders);
+          const ts = nowIso();
+          const source = body.consent_source || 'VERIFIED_CUSTOMER_REQUEST';
+          const patch = {
+            sms_consent: status,
+            consent_date: ts,
+            consent_source: source
+          };
+          if (status === 'OPTED_OUT') patch.unsubscribed_at = ts;
+
+          await sheetDb.updateByColumn('loyalty', 'id', cid, patch);
+
+          const fp = await computePhoneFingerprint(cust.phone, env.PHONE_FINGERPRINT_SECRET);
+          await sheetDb.appendRow('SMSConsentLogs', {
+            id: generateId('CLG'),
+            customer_id: cid,
+            phone_fingerprint: fp,
+            consent_status: status,
+            consent_source: source,
+            consent_timestamp: ts,
+            consent_text_version: 'v1.0'
+          });
+
+          return jsonResponse({ dbConnected: true, customer: { ...cust, ...patch } }, 200, corsHeaders);
         }
 
-        const body = await request.json().catch(() => ({}));
-        const selectedIds = Array.isArray(body.recipientIds) ? body.recipientIds : null;
-        const pool = selectedIds
-          ? mockState.customers.filter((c) => selectedIds.includes(c.id))
-          : mockState.customers;
+        // Campaigns List & Create Draft
+        if (path === '/api/sms/campaigns' && request.method === 'GET') {
+          const campaigns = await sheetDb.getSheet('SMSCampaigns');
+          return jsonResponse({ dbConnected: true, campaigns: Array.isArray(campaigns) ? campaigns : [] }, 200, corsHeaders);
+        }
 
-        const eligible = pool.filter((c) => c.sms_consent === 'OPTED_IN' && normalizeSriLankanPhone(c.phone).valid);
-        campaign.total_recipients = eligible.length;
-        campaign.status = 'PROCESSING';
+        if (path === '/api/sms/campaigns' && request.method === 'POST') {
+          const body = await request.json();
+          const message = String(body.message || '').trim();
+          if (!body.campaign_name || !message) {
+            return jsonResponse({ error: 'campaign_name and message are required' }, 400, corsHeaders);
+          }
 
-        await processCampaignMock(campaign, eligible, env, provider);
+          const campaign = {
+            id: generateId('CMP'),
+            campaign_name: String(body.campaign_name).trim(),
+            message,
+            sender_id: env.SMS_SENDER_ID || 'PENDING',
+            total_recipients: 0,
+            sent_count: 0,
+            delivered_count: 0,
+            failed_count: 0,
+            status: 'DRAFT',
+            created_at: nowIso(),
+            completed_at: ''
+          };
+          await sheetDb.appendRow('SMSCampaigns', campaign);
+          return jsonResponse({ dbConnected: true, campaign }, 201, corsHeaders);
+        }
 
-        return jsonResponse({ mode, campaign }, 200, corsHeaders);
+        // Campaign Preview (uses real loyalty customers)
+        const previewMatch = path.match(/^\/api\/sms\/campaigns\/([^/]+)\/preview$/);
+        if (previewMatch && request.method === 'POST') {
+          const cmpId = decodeURIComponent(previewMatch[1]);
+          const [rawCampaigns, rawCustomers] = await Promise.all([
+            sheetDb.getSheet('SMSCampaigns'),
+            sheetDb.getSheet('loyalty')
+          ]);
+          const campaign = (Array.isArray(rawCampaigns) ? rawCampaigns : []).find((c) => c.id === cmpId);
+          if (!campaign) return jsonResponse({ error: 'Campaign not found' }, 404, corsHeaders);
+
+          const customers = (Array.isArray(rawCustomers) ? rawCustomers : []).map(normalizeCustomerRow);
+          const eligible = [];
+          const excluded = { noConsent: 0, optedOut: 0, invalidPhone: 0 };
+
+          for (const c of customers) {
+            if (c.sms_consent === 'OPTED_OUT') excluded.optedOut += 1;
+            else if (c.sms_consent !== 'OPTED_IN') excluded.noConsent += 1;
+            else if (!normalizeSriLankanPhone(c.phone).valid) excluded.invalidPhone += 1;
+            else eligible.push(c);
+          }
+
+          const encoding = analyzeSmsEncoding(campaign.message);
+          return jsonResponse({
+            dbConnected: true,
+            smsEnabled,
+            campaign,
+            eligibleCount: eligible.length,
+            excluded,
+            encoding,
+            warning: smsEnabled ? null : 'SMS sending is unavailable until the SMS gateway has been configured.'
+          }, 200, corsHeaders);
+        }
+
+        // Campaign Send (Blocked while SMS gateway is disabled)
+        const sendMatch = path.match(/^\/api\/sms\/campaigns\/([^/]+)\/send$/);
+        if (sendMatch && request.method === 'POST') {
+          if (!smsEnabled) {
+            return jsonResponse(
+              { error: 'SMS sending is unavailable until the SMS gateway has been configured.' },
+              400,
+              corsHeaders
+            );
+          }
+          return jsonResponse({ error: 'Live SMS dispatch requires configured provider queue.' }, 501, corsHeaders);
+        }
+
+        // Delivery Reports, Usage, Balance, Unsubscribed, Settings
+        if (path === '/api/sms/delivery-reports' && request.method === 'GET') {
+          const reports = await sheetDb.getSheet('SMSDeliveryReports');
+          return jsonResponse({ dbConnected: true, reports: Array.isArray(reports) ? reports : [] }, 200, corsHeaders);
+        }
+
+        if (path === '/api/sms/usage' && request.method === 'GET') {
+          const usage = await sheetDb.getSheet('SMSUsage');
+          return jsonResponse({ dbConnected: true, usage: Array.isArray(usage) ? usage : [] }, 200, corsHeaders);
+        }
+
+        if (path === '/api/sms/balance' && request.method === 'GET') {
+          return jsonResponse({
+            dbConnected: true,
+            balance: {
+              connected: smsEnabled,
+              balance: null,
+              label: smsEnabled ? 'Connected' : 'Not Connected'
+            }
+          }, 200, corsHeaders);
+        }
+
+        if (path === '/api/sms/unsubscribed' && request.method === 'GET') {
+          const rawCustomers = await sheetDb.getSheet('loyalty');
+          const list = (Array.isArray(rawCustomers) ? rawCustomers : [])
+            .map(normalizeCustomerRow)
+            .filter((c) => c.sms_consent === 'OPTED_OUT')
+            .map((c) => ({ ...c, masked_phone: maskPhone(c.phone) }));
+          return jsonResponse({ dbConnected: true, unsubscribed: list }, 200, corsHeaders);
+        }
+
+        if (path === '/api/sms/settings' && request.method === 'GET') {
+          return jsonResponse({
+            dbConnected: true,
+            dataMode: env.DATA_MODE || 'sheetdb',
+            provider: env.SMS_PROVIDER || 'disabled',
+            senderId: env.SMS_SENDER_ID || 'Not Configured',
+            liveEnabled: smsEnabled,
+            maxCampaignRecipients: Number(env.MAX_CAMPAIGN_RECIPIENTS || 100),
+            dailySmsLimit: Number(env.DAILY_SMS_LIMIT || 500),
+            sheetDbConfigured: sheetDb.isConfigured()
+          }, 200, corsHeaders);
+        }
+
+        return jsonResponse({ error: 'Not Found' }, 404, corsHeaders);
+      } catch (err) {
+        return jsonResponse({ error: `SheetDB request failed: ${err.message}` }, 503, corsHeaders);
       }
-
-      // Delivery Reports, Usage, Balance, Settings, Unsubscribed
-      if (path === '/api/sms/delivery-reports' && request.method === 'GET') {
-        return jsonResponse({ mode, reports: mockState.deliveryReports }, 200, corsHeaders);
-      }
-
-      if (path === '/api/sms/usage' && request.method === 'GET') {
-        return jsonResponse({ mode, usage: mockState.usage }, 200, corsHeaders);
-      }
-
-      if (path === '/api/sms/balance' && request.method === 'GET') {
-        const balance = await provider.getBalance();
-        return jsonResponse({ mode, balance }, 200, corsHeaders);
-      }
-
-      if (path === '/api/sms/unsubscribed' && request.method === 'GET') {
-        const list = mockState.customers
-          .filter((c) => c.sms_consent === 'OPTED_OUT')
-          .map((c) => ({ ...c, masked_phone: maskPhone(c.phone) }));
-        return jsonResponse({ mode, unsubscribed: list }, 200, corsHeaders);
-      }
-
-      if (path === '/api/sms/settings' && request.method === 'GET') {
-        const configStatus = provider.validateConfiguration();
-        const sheetDb = new SheetDbRepository(env);
-        return jsonResponse({
-          mode,
-          provider: env.SMS_PROVIDER || 'mock',
-          senderId: env.SMS_SENDER_ID || 'SKVILAS',
-          liveEnabled: env.SMS_LIVE_ENABLED === 'true',
-          dataMode: env.DATA_MODE || 'mock',
-          maxCampaignRecipients: Number(env.MAX_CAMPAIGN_RECIPIENTS || 100),
-          dailySmsLimit: Number(env.DAILY_SMS_LIMIT || 500),
-          sheetDbConfigured: sheetDb.isConfigured(),
-          providerStatus: configStatus
-        }, 200, corsHeaders);
-      }
-
-      return jsonResponse({ error: 'Not Found' }, 404, corsHeaders);
     }
 
     return new Response('Sri Kandan Villas SMS API', { status: 200 });
-  },
-
-  async queue(batch, env) {
-    const provider = createSmsProvider(env);
-    for (const msg of batch.messages) {
-      const { campaignId, customerId, phone, message } = msg.body || {};
-      const cust = mockState.customers.find((c) => c.id === customerId);
-      if (!cust || cust.sms_consent !== 'OPTED_IN') {
-        msg.ack();
-        continue;
-      }
-      await provider.sendSMS({ to: phone, message, senderId: env.SMS_SENDER_ID || 'SKVILAS' });
-      msg.ack();
-    }
   }
 };

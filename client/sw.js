@@ -10,7 +10,6 @@ const STATIC_ASSETS = [
   './index.html',
   './menu.html',
   './gallery.html',
-  './admin.html',
   './manifest.json',
   './css/styles.css',
   './js/app.js',
@@ -68,8 +67,9 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Menu reads must always reach the network, including after a sheet edit.
-  if (new URL(request.url).hostname === 'sheetdb.io') return;
+  // Menu and public API reads must not be stale-cached across SheetDB/Worker updates by the SW.
+  const reqUrl = new URL(request.url);
+  if (reqUrl.hostname === 'sheetdb.io' || reqUrl.pathname.startsWith('/api/')) return;
 
   // Network-First strategy: fetch live from server first, fallback to cache
   event.respondWith(
