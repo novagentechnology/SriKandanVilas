@@ -48,7 +48,7 @@ function jsonResponse(data, status = 200, corsHeaders = {}) {
 
 function isAuthorized(request, env) {
   const authHeader = request.headers.get('Authorization') || '';
-  const expectedToken = env.ADMIN_API_TOKEN || '';
+  const expectedToken = env.ADMIN_API_TOKEN || env.ADMIN_PASSWORD || '';
   if (!expectedToken || !authHeader.startsWith('Bearer ')) return false;
   const token = authHeader.slice(7).trim();
   return token.length > 0 && token === expectedToken;
@@ -269,6 +269,22 @@ export default {
       }, 200, corsHeaders);
     }
 
+    // Short redirect for Sri Kandan Villas Uber Eats store
+    if (path === '/u' && request.method === 'GET') {
+      return Response.redirect('https://www.ubereats.com/store/sri-kandan-villas-moratuwa/eYhXmMQDSXGywsVXH7WNZg', 302);
+    }
+
+    // 1a. Admin Single-Login Endpoint (exchanges verified admin password for session token)
+    if (path === '/api/admin/login' && request.method === 'POST') {
+      const body = await request.json().catch(() => ({}));
+      const password = String(body.password || '');
+      const expectedPass = env.ADMIN_PASSWORD || env.ADMIN_API_TOKEN || '';
+      if (!expectedPass || password !== expectedPass) {
+        return jsonResponse({ error: 'Invalid admin password' }, 401, corsHeaders);
+      }
+      return jsonResponse({ ok: true, token: env.ADMIN_API_TOKEN || expectedPass }, 200, corsHeaders);
+    }
+
     // 1b. Public Edge-Cached Google Drive Image Proxy (GET /api/image/:id)
     if (path.startsWith('/api/image/') && request.method === 'GET') {
       const fileId = decodeURIComponent(path.slice('/api/image/'.length)).trim();
@@ -316,14 +332,12 @@ export default {
         if (!name || !comment) {
           return publicJsonResponse({ error: 'Name and comment are required.' }, 400, 'no-store');
         }
-        const now = new Date();
         const row = {
+          id: generateId('REV'),
           name,
           rating,
           comment,
-          date: String(body.date || now.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })).slice(0, 40),
-          submission_date: String(body.submission_date || nowIso()).slice(0, 32),
-          source: 'Website'
+          created_at: nowIso()
         };
         await sheetDb.appendRow('reviews', row);
         await invalidatePublicCache('reviews', url, ctx);
@@ -504,24 +518,13 @@ export default {
       try {
         // Dashboard Overview
         if (path === '/api/sms/dashboard' && request.method === 'GET') {
-          const [rawCustomers, rawCampaigns, rawReports] = await Promise.all([
-            sheetDb.getSheet('loyalty'),
-            sheetDb.getSheet('SMSCampaigns'),
-            sheetDb.getSheet('SMSDeliveryReports')
-          ]);
+          const rawCustomers = await sheetDb.getSheet('loyalty');
 
           const customers = (Array.isArray(rawCustomers) ? rawCustomers : []).map(normalizeCustomerRow);
-          const campaigns = Array.isArray(rawCampaigns) ? rawCampaigns : [];
-          const reports = Array.isArray(rawReports) ? rawReports : [];
 
           const optedIn = customers.filter((c) => c.sms_consent === 'OPTED_IN').length;
           const notProvided = customers.filter((c) => !c.sms_consent || c.sms_consent === 'NOT_PROVIDED').length;
           const optedOut = customers.filter((c) => c.sms_consent === 'OPTED_OUT').length;
-
-          const totalDelivered = reports.filter((r) => r.status === 'DELIVERED').length;
-          const totalFailed = reports.filter((r) => r.status === 'FAILED').length;
-          const totalSubmitted = reports.filter((r) => ['SUBMITTED', 'DELIVERED', 'FAILED'].includes(r.status)).length;
-          const deliveryRate = totalSubmitted > 0 ? `${Math.round((totalDelivered / totalSubmitted) * 100)}%` : 'N/A';
 
           return jsonResponse({
             dbConnected: true,
@@ -532,18 +535,18 @@ export default {
               optedIn,
               notProvided,
               optedOut,
-              totalCampaigns: campaigns.length,
-              totalSent: totalSubmitted,
-              totalDelivered,
-              totalFailed,
-              deliveryRate
+              totalCampaigns: 0,
+              totalSent: 0,
+              totalDelivered: 0,
+              totalFailed: 0,
+              deliveryRate: 'N/A'
             },
             balance: {
               connected: smsEnabled,
               balance: null,
               label: smsEnabled ? 'Connected' : 'Not Connected'
             },
-            recentCampaigns: campaigns.slice(0, 5)
+            recentCampaigns: []
           }, 200, corsHeaders);
         }
 
@@ -651,10 +654,9 @@ export default {
           return jsonResponse({ dbConnected: true, customer: { ...cust, ...patch } }, 200, corsHeaders);
         }
 
-        // Campaigns List & Create Draft
+        // Campaigns List & Create Draft (SMS history tables removed per simplified schema)
         if (path === '/api/sms/campaigns' && request.method === 'GET') {
-          const campaigns = await sheetDb.getSheet('SMSCampaigns');
-          return jsonResponse({ dbConnected: true, campaigns: Array.isArray(campaigns) ? campaigns : [] }, 200, corsHeaders);
+          return jsonResponse({ dbConnected: true, campaigns: [] }, 200, corsHeaders);
         }
 
         if (path === '/api/sms/campaigns' && request.method === 'POST') {
@@ -677,21 +679,14 @@ export default {
             created_at: nowIso(),
             completed_at: ''
           };
-          await sheetDb.appendRow('SMSCampaigns', campaign);
           return jsonResponse({ dbConnected: true, campaign }, 201, corsHeaders);
         }
 
         // Campaign Preview (uses real loyalty customers)
         const previewMatch = path.match(/^\/api\/sms\/campaigns\/([^/]+)\/preview$/);
         if (previewMatch && request.method === 'POST') {
-          const cmpId = decodeURIComponent(previewMatch[1]);
-          const [rawCampaigns, rawCustomers] = await Promise.all([
-            sheetDb.getSheet('SMSCampaigns'),
-            sheetDb.getSheet('loyalty')
-          ]);
-          const campaign = (Array.isArray(rawCampaigns) ? rawCampaigns : []).find((c) => c.id === cmpId);
-          if (!campaign) return jsonResponse({ error: 'Campaign not found' }, 404, corsHeaders);
-
+          const body = await request.json().catch(() => ({}));
+          const rawCustomers = await sheetDb.getSheet('loyalty');
           const customers = (Array.isArray(rawCustomers) ? rawCustomers : []).map(normalizeCustomerRow);
           const eligible = [];
           const excluded = { noConsent: 0, optedOut: 0, invalidPhone: 0 };
@@ -703,11 +698,10 @@ export default {
             else eligible.push(c);
           }
 
-          const encoding = analyzeSmsEncoding(campaign.message);
+          const encoding = analyzeSmsEncoding(String(body.message || ''));
           return jsonResponse({
             dbConnected: true,
             smsEnabled,
-            campaign,
             eligibleCount: eligible.length,
             excluded,
             encoding,
@@ -731,11 +725,14 @@ export default {
             return jsonResponse({ error: `eSMS configuration incomplete: ${cfg.warnings.join(', ')}` }, 400, corsHeaders);
           }
           const body = await request.json().catch(() => ({}));
-          const message = String(body.message || '').trim();
+          const rawMessage = String(body.message || '').trim();
           const recipients = Array.isArray(body.recipients) ? body.recipients : [];
-          if (!message || recipients.length === 0) {
+          if (!rawMessage || recipients.length === 0) {
             return jsonResponse({ error: 'message and recipients[] are required' }, 400, corsHeaders);
           }
+          const message = rawMessage.includes('srikandanvillas.com')
+            ? rawMessage
+            : `${rawMessage}\nWeb: srikandanvillas.com\nUber: srikandanvilas-sms-api.srikandanvilas1.workers.dev/u\nPickMe: pickme.lk/food`;
           const results = [];
           for (const rawPhone of recipients) {
             const norm = normalizeSriLankanPhone(String(rawPhone));

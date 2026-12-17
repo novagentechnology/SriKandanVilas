@@ -98,21 +98,35 @@
       root.innerHTML =
         renderSubnav() +
         `<div class="sms-panel-card max-w-md space-y-3">
-          <h3 class="font-bold text-[#F8F7F2]">Admin API Authentication Required</h3>
-          <p class="text-xs text-[#9D9B91]">Enter your Cloudflare Worker <code>ADMIN_API_TOKEN</code> to access SMS Marketing.</p>
+          <h3 class="font-bold text-[#F8F7F2]">Admin Login Required</h3>
+          <p class="text-xs text-[#9D9B91]">Enter your Admin Password to access SMS Marketing.</p>
           <form id="sms-auth-form" class="flex gap-2">
-            <input type="password" id="sms-auth-token-input" required placeholder="Admin API Token" class="sms-input flex-1" />
-            <button type="submit" class="px-4 py-2 rounded-lg bg-[#D8B442] text-[#0E0D0B] text-xs font-bold">Connect</button>
+            <input type="password" id="sms-auth-token-input" required placeholder="Admin Password" class="sms-input flex-1" />
+            <button type="submit" class="px-4 py-2 rounded-lg bg-[#D8B442] text-[#0E0D0B] text-xs font-bold">Login</button>
           </form>
         </div>`;
       bindSubnav();
       const authForm = document.getElementById('sms-auth-form');
       if (authForm) {
-        authForm.addEventListener('submit', (e) => {
+        authForm.addEventListener('submit', async (e) => {
           e.preventDefault();
-          const val = document.getElementById('sms-auth-token-input').value;
-          window.SmsApi.setAuthToken(val);
-          render();
+          const password = document.getElementById('sms-auth-token-input').value;
+          try {
+            const res = await fetch(`${window.SmsApi.getApiBase()}/api/admin/login`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ password })
+            });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok || !data.token) {
+              alert(data.error || 'Invalid password');
+              return;
+            }
+            window.SmsApi.setAuthToken(data.token);
+            render();
+          } catch (err) {
+            alert('Login failed: ' + err.message);
+          }
         });
       }
       return;
@@ -220,7 +234,7 @@
               <div class="flex flex-wrap gap-2 pt-2">
                 <button type="button" id="sms-save-draft-btn" class="px-4 py-2 rounded-lg border border-[#38352B] text-[#F8F7F2] text-xs font-bold hover:border-[#D8B442]">Save Draft</button>
                 <button type="submit" class="px-4 py-2 rounded-lg bg-[#D8B442] text-[#0E0D0B] text-xs font-bold hover:bg-[#F2D579]">Preview Campaign</button>
-                <button type="button" disabled title="SMS sending is unavailable until the SMS gateway has been configured." class="px-4 py-2 rounded-lg bg-[#21201B] text-[#9D9B91] border border-[#38352B] text-xs font-bold opacity-60 cursor-not-allowed">Send SMS</button>
+                <button type="button" id="sms-send-live-btn" class="px-4 py-2 rounded-lg bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-500">Send SMS</button>
               </div>
             </form>
             <div id="sms-preview-box" class="hidden border-t border-[#38352B] pt-4 space-y-2 text-xs text-[#F8F7F2]"></div>
@@ -295,6 +309,10 @@
           </div>`;
       }
     } catch (err) {
+      if (String(err.message || '').toLowerCase().includes('unauthorized')) {
+        window.SmsApi.setAuthToken('');
+        return render();
+      }
       root.innerHTML =
         renderSubnav(false, false) +
         `<div class="sms-panel-card text-sm text-rose-400 space-y-3">
@@ -373,6 +391,46 @@
     const form = document.getElementById('sms-compose-form');
     const previewBox = document.getElementById('sms-preview-box');
     const saveDraftBtn = document.getElementById('sms-save-draft-btn');
+    const sendLiveBtn = document.getElementById('sms-send-live-btn');
+    if (sendLiveBtn && form && previewBox) {
+      sendLiveBtn.addEventListener('click', async () => {
+        const fd = new FormData(form);
+        const name = String(fd.get('campaign_name') || '').trim();
+        const message = String(fd.get('message') || '').trim();
+        if (!name || !message) return alert('Campaign name and message are required.');
+        sendLiveBtn.disabled = true;
+        sendLiveBtn.textContent = 'Sending...';
+        try {
+          const custData = await window.SmsApi.getCustomers('', 'OPTED_IN');
+          const recipients = (custData.customers || []).map((c) => c.phone).filter(Boolean);
+          if (recipients.length === 0) {
+            alert('No subscribed customers found.');
+            return;
+          }
+          const created = await window.SmsApi.createCampaign({ campaign_name: name, message });
+          const res = await fetch(`${window.SmsApi.getApiBase()}/api/sms/campaigns/${encodeURIComponent(created.campaign.id)}/send`, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Authorization': `Bearer ${sessionStorage.getItem('skv_sms_admin_token') || ''}`
+            },
+            body: JSON.stringify({ message, recipients })
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+          previewBox.classList.remove('hidden');
+          const firstErr = (data.results || []).find((r) => !r.ok)?.error || '';
+          previewBox.innerHTML = data.sent > 0
+            ? `<div class="p-3 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 font-semibold">SMS Sent to ${data.sent} / ${recipients.length} recipient(s)!</div>`
+            : `<div class="p-3 rounded-lg bg-rose-500/15 border border-rose-500/30 text-rose-300 font-semibold">SMS Failed (0 / ${recipients.length}): ${esc(firstErr || 'Gateway rejected request')}</div>`;
+        } catch (err) {
+          alert('Send failed: ' + err.message);
+        } finally {
+          sendLiveBtn.disabled = false;
+          sendLiveBtn.textContent = 'Send SMS';
+        }
+      });
+    }
     if (saveDraftBtn && form && previewBox) {
       saveDraftBtn.addEventListener('click', async () => {
         const fd = new FormData(form);
