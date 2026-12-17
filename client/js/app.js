@@ -394,9 +394,13 @@
       menuSubtitle: "Freshly prepared daily with quality ingredients, pure cow ghee, and traditional spices.",
       filterAll: "All Dishes",
       filterDosas: "Dosas",
-      filterBreakfast: "Breakfast",
+      filterBreakfast: "Breads & Starters",
       filterFeasts: "Meals & Rice",
-      filterBeverages: "Drinks & Desserts",
+      filterCurries: "Curries",
+      filterFriedRice: "Nasi & Fried Rice",
+      filterKoththu: "Koththu & Noodles",
+      filterBeverages: "Drinks & Sweets",
+      navLocation: "Location & Delivery",
       expBadge: "OUR RESTAURANT",
       expTitle: "Dining & Experiences",
       expSubtitle: "A welcoming place to enjoy authentic food with family and friends.",
@@ -445,9 +449,13 @@
       menuSubtitle: "பாரம்பரிய முறையிலும் தூய நெய் மற்றும் இயற்கை மசாலாக்களாலும் தினமும் தயாரிக்கப்படுகிறது.",
       filterAll: "அனைத்தும்",
       filterDosas: "தோசை வகைகள்",
-      filterBreakfast: "காலை உணவு",
+      filterBreakfast: "ரொட்டி & சிற்றுண்டி",
       filterFeasts: "முழு சாப்பாடு",
+      filterCurries: "கறி வகைகள்",
+      filterFriedRice: "நாசி & ஃப்ரைட் ரைஸ்",
+      filterKoththu: "கொத்து & நூடுல்ஸ்",
       filterBeverages: "பானங்கள் & இனிப்புகள்",
+      navLocation: "இடம் & டெலிவரி",
       expBadge: "விருந்தோம்பல்",
       expTitle: "உணவக அனுபவம்",
       expSubtitle: "குடும்பத்தோடு அமர்ந்து சுவையான உணவை நிம்மதியாக ருசிக்க ஏற்ற இடம்.",
@@ -496,9 +504,13 @@
       menuSubtitle: "නැවුම් අමුද්‍රව්‍ය, පිරිසිදු එළඟිතෙල් සහ කුළුබඩු යොදා දිනපතා සකසන ආහාර.",
       filterAll: "සියල්ල",
       filterDosas: "තෝසේ වර්ග",
-      filterBreakfast: "උදෑසන ආහාර",
+      filterBreakfast: "රොටී සහ කෙටි ආහාර",
       filterFeasts: "බත් සහ ව්‍යංජන",
+      filterCurries: "ව්‍යංජන වර්ග",
+      filterFriedRice: "නාසි සහ ෆ්‍රයිඩ් රයිස්",
+      filterKoththu: "කොත්තු සහ නූඩ්ල්ස්",
       filterBeverages: "බීම සහ අතුරුපස",
+      navLocation: "ස්ථානය සහ බෙදාහැරීම",
       expBadge: "ආගන්තුක සත්කාරය",
       expTitle: "ආපනශාලා අත්දැකීම",
       expSubtitle: "පවුලේ සැමට එකට එක්ව රසවත් ආහාර විඳගැනීමට සුදුසුම තැනක්.",
@@ -773,7 +785,15 @@
     const lang = getLanguage();
     let filtered = currentMenuItems;
     if (activeCategory !== 'all') {
-      filtered = currentMenuItems.filter((item) => item.category === ({breakfast:'breads-starters',feasts:'meals-rice',dosas:'non-veg-dosas'}[activeCategory] || activeCategory));
+      if (activeCategory === 'dosas') {
+        filtered = currentMenuItems.filter((item) =>
+          item.category === 'dosas' ||
+          item.category === 'non-veg-dosas' ||
+          (item.name && item.name.toLowerCase().includes('dosa'))
+        );
+      } else {
+        filtered = currentMenuItems.filter((item) => item.category === ({breakfast:'breads-starters',feasts:'meals-rice'}[activeCategory] || activeCategory));
+      }
     }
 
     const itemsToShow = isMenuExpanded ? filtered : filtered.slice(0, 6);
@@ -1989,7 +2009,7 @@
             return item.category === 'cheese-kottu' || item.category === 'koththu-noodles' || (item.name && item.name.toLowerCase().includes('kottu'));
           }
           if (activeCategory === 'dosas') {
-            return item.category === 'dosas' || item.category === 'non-veg-dosas';
+            return item.category === 'dosas' || item.category === 'non-veg-dosas' || (item.name && item.name.toLowerCase().includes('dosa'));
           }
           if (activeCategory === 'meals-rice') {
             return item.category === 'meals-rice' || item.category === 'feasts';

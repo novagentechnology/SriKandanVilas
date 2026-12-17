@@ -6,20 +6,20 @@
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Noto+Serif+Tamil:wght@400;600;700&family=Noto+Serif+Sinhala:wght@400;600;700&display=swap');
 
 :root {
-  --color-dark-bg: #0A1612;
-  --color-dark-surface: #10211B;
-  --color-dark-surface-elevated: #162E25;
+  --color-dark-bg: #081B15;
+  --color-dark-surface: #102B22;
+  --color-dark-surface-elevated: #1A3D31;
   --color-leaf-green: #3B7032;
   --color-leaf-light: #4E8A42;
-  --color-ivory: #FAF7F0;
-  --color-ivory-warm: #F4EFE6;
+  --color-ivory: #FAF8F2;
+  --color-ivory-warm: #F4F0E6;
   --color-ivory-dark: #EDE4D3;
-  --color-gold: #D4AF37;
-  --color-gold-light: #E6C875;
+  --color-gold: #D8B65C;
+  --color-gold-light: #E9CD83;
   --color-gold-dark: #B38E22;
-  --color-text-main: #FAF7F0;
+  --color-text-main: #FAF8F2;
   --color-text-muted: #B8C5BE;
-  --color-border: rgba(212, 175, 55, 0.18);
+  --color-border: rgba(216, 182, 92, 0.22);
 }
 
 *, *::before, *::after {
@@ -91,6 +91,30 @@ iframe {
 [lang="si"] .font-display,
 .font-sinhala {
   font-family: 'Noto Serif Sinhala', 'Cormorant Garamond', Georgia, serif;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Accessible focus indicators */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--color-gold-light);
+  outline-offset: 2px;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 /* Custom Scrollbar */
