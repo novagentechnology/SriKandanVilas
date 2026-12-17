@@ -1,8 +1,10 @@
+
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "srikandanvilas-sms-api",
   "main": "src/index.js",
   "compatibility_date": "2025-01-01",
+
   "vars": {
     "SMS_PROVIDER": "disabled",
     "SMS_LIVE_ENABLED": "false",
@@ -14,6 +16,15 @@
     "DAILY_SMS_LIMIT": "500",
     "PUBLIC_UNSUBSCRIBE_BASE_URL": "https://srikandanvilas-sms-api.srikandanvilas1.workers.dev"
   },
+
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "srikandanvilas-db",
+      "database_id": "79f10d79-77c7-451f-8eff-8f8449fbf775"
+    }
+  ],
+
   "durable_objects": {
     "bindings": [
       {
@@ -22,12 +33,14 @@
       }
     ]
   },
+
   "migrations": [
     {
       "tag": "v1",
       "new_classes": ["CampaignCoordinator"]
     }
   ],
+
   "queues": {
     "producers": [
       {
