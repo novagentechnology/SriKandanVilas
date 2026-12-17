@@ -14,7 +14,7 @@
     const str = String(val || '').trim();
     const driveMatch = str.match(/\/file\/d\/([a-zA-Z0-9_-]+)/) || str.match(/[?&]id=([a-zA-Z0-9_-]+)/);
     if (driveMatch && driveMatch[1]) {
-      return `https://lh3.googleusercontent.com/d/${driveMatch[1]}`;
+      return `https://srikandanvilas-sms-api.srikandanvilas1.workers.dev/api/image/${driveMatch[1]}`;
     }
     return str;
   }

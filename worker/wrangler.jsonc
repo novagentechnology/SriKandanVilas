@@ -9,22 +9,21 @@
     "SMS_PROVIDER": "disabled",
     "SMS_LIVE_ENABLED": "false",
     "SMS_SENDER_ID": "",
-    "DATA_MODE": "sheetdb",
+    "DATA_MODE": "d1",
     "APP_ENV": "development",
     "ALLOWED_ORIGINS": "https://srikandanvilas.vercel.app,http://localhost:8080,http://127.0.0.1:8080",
     "MAX_CAMPAIGN_RECIPIENTS": "100",
     "DAILY_SMS_LIMIT": "500",
     "PUBLIC_UNSUBSCRIBE_BASE_URL": "https://srikandanvilas-sms-api.srikandanvilas1.workers.dev"
   },
-
   "d1_databases": [
     {
       "binding": "DB",
       "database_name": "srikandanvilas-db",
-      "database_id": "79f10d79-77c7-451f-8eff-8f8449fbf775"
+      "database_id": "79f10d79-77c7-451f-8eff-8f8449fbf775",
+      "migrations_dir": "migrations"
     }
   ],
-
   "durable_objects": {
     "bindings": [
       {
@@ -37,25 +36,7 @@
   "migrations": [
     {
       "tag": "v1",
-      "new_classes": ["CampaignCoordinator"]
+      "new_sqlite_classes": ["CampaignCoordinator"]
     }
-  ],
-
-  "queues": {
-    "producers": [
-      {
-        "binding": "SMS_QUEUE",
-        "queue": "srikandanvilas-sms-queue"
-      }
-    ],
-    "consumers": [
-      {
-        "queue": "srikandanvilas-sms-queue",
-        "max_batch_size": 10,
-        "max_batch_timeout": 5,
-        "max_retries": 3,
-        "dead_letter_queue": "srikandanvilas-sms-dlq"
-      }
-    ]
-  }
+  ]
 }

@@ -9,6 +9,7 @@ export class SheetDbRepository {
     this.username = env.SHEETDB_USERNAME || '';
     this.password = env.SHEETDB_PASSWORD || '';
     this.timeoutMs = 8000;
+    this._inFlightGets = new Map();
   }
 
   isConfigured() {
@@ -38,8 +39,9 @@ export class SheetDbRepository {
         signal: controller.signal
       });
 
-      if (res.status === 429 && retries > 0) {
-        await new Promise((r) => setTimeout(r, 400));
+      if ((res.status === 429 || res.status === 503) && retries > 0) {
+        const delayMs = 400 * Math.pow(2, 2 - retries);
+        await new Promise((r) => setTimeout(r, delayMs));
         return this.request(path, options, retries - 1);
       }
 
@@ -53,7 +55,15 @@ export class SheetDbRepository {
   }
 
   getSheet(sheetName) {
-    return this.request(`?sheet=${encodeURIComponent(sheetName)}`, { method: 'GET' });
+    const key = String(sheetName);
+    if (this._inFlightGets.has(key)) {
+      return this._inFlightGets.get(key);
+    }
+    const promise = this.request(`?sheet=${encodeURIComponent(sheetName)}`, { method: 'GET' }).finally(() => {
+      this._inFlightGets.delete(key);
+    });
+    this._inFlightGets.set(key, promise);
+    return promise;
   }
 
   appendRow(sheetName, row) {
@@ -70,6 +80,13 @@ export class SheetDbRepository {
         method: 'PATCH',
         body: JSON.stringify({ data: patch })
       }
+    );
+  }
+
+  deleteByColumn(sheetName, column, value) {
+    return this.request(
+      `/${encodeURIComponent(column)}/${encodeURIComponent(value)}?sheet=${encodeURIComponent(sheetName)}`,
+      { method: 'DELETE' }
     );
   }
 }

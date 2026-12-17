@@ -99,7 +99,7 @@
       </a>
 
       <!-- Desktop Navigation Links: Clean, Essential & Properly Aligned -->
-      <nav class="hidden lg:flex items-center gap-7 xl:gap-9">
+      <nav class="hidden md:flex items-center gap-5 lg:gap-7 xl:gap-9">
         <a href="#sanctuary" class="nav-link nav-link-hover text-xs uppercase tracking-widest text-[#FAF7F0]/80 hover:text-[#E6C875] transition-colors font-medium whitespace-nowrap" data-section="sanctuary" data-i18n="navSanctuary">About Us</a>
         <a href="#culinary-menu" class="nav-link nav-link-hover text-xs uppercase tracking-widest text-[#FAF7F0]/80 hover:text-[#E6C875] transition-colors font-medium whitespace-nowrap" data-section="culinary-menu" data-i18n="navMenu">Menu</a>
         <a href="#reviews" class="nav-link nav-link-hover text-xs uppercase tracking-widest text-[#FAF7F0]/80 hover:text-[#E6C875] transition-colors font-medium whitespace-nowrap" data-section="reviews" data-i18n="navReviews">Reviews</a>
@@ -166,7 +166,7 @@
       <button 
         type="button" 
         id="mobile-menu-toggle" 
-        class="lg:hidden p-2 sm:p-2.5 rounded-xl bg-[#10211B] border border-neutral-800 text-neutral-200 hover:text-[#E6C875] transition-colors shrink-0 ml-auto"
+        class="md:hidden p-2 sm:p-2.5 rounded-xl bg-[#10211B] border border-neutral-800 text-neutral-200 hover:text-[#E6C875] transition-colors shrink-0 ml-auto"
         aria-label="Toggle Navigation Menu">
         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"/>
@@ -177,7 +177,7 @@
   </header>
 
   <!-- MOBILE NAVIGATION DRAWER -->
-  <div id="mobile-drawer" class="fixed inset-0 z-50 bg-[#0A1612]/98 backdrop-blur-xl transform translate-x-full transition-transform duration-500 ease-in-out flex flex-col justify-between p-8 lg:hidden">
+  <div id="mobile-drawer" class="fixed inset-0 z-50 bg-[#081B15] transform translate-x-full transition-transform duration-500 ease-in-out flex flex-col justify-between p-8 lg:hidden">
     <div>
       <div class="flex items-center justify-between pb-6 border-b border-neutral-800">
         <div class="flex items-center gap-3">
@@ -588,7 +588,7 @@
         </div>
 
         <!-- Food Item List Container (Screenshot style: Left text, Right square photo with + button) -->
-        <div id="mobile-food-list" class="divide-y divide-gray-100">
+        <div id="mobile-food-list" class="divide-y divide-gray-100 max-h-[62vh] overflow-y-auto pr-1">
           <!-- Food rows populated by renderMobileFoodList() -->
         </div>
 
@@ -991,7 +991,7 @@
   </footer>
 
   <!-- Floating Bottom Cart Button (Mobile Screen: Matches Screenshot) -->
-  <div id="mobile-cart-bar" class="hidden md:hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 w-auto max-w-[90%]">
+  <div id="mobile-cart-bar" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 w-auto max-w-[90%]">
     <button 
       type="button" 
       id="mobile-cart-btn" 
@@ -1006,7 +1006,7 @@
   </div>
 
   <!-- MOBILE CART BOTTOM-SHEET MODAL -->
-  <div id="mobile-cart-modal" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs hidden items-end justify-center md:hidden">
+  <div id="mobile-cart-modal" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs hidden items-end md:items-center justify-center">
     <div class="bg-white text-gray-900 rounded-t-3xl max-w-lg w-full max-h-[85vh] flex flex-col shadow-2xl animate-slideUp">
       
       <!-- Modal Header -->

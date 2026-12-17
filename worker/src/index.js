@@ -5,10 +5,15 @@ import {
   verifyUnsubscribeToken,
   generateId
 } from './utils/identifiers.js';
-import { SheetDbRepository } from './repositories/sheetdbRepository.js';
+import { D1Repository } from './repositories/d1Repository.js';
+import { EsmsProvider } from './providers/esmsProvider.js';
 import { CampaignCoordinator } from './durable-objects/campaignCoordinator.js';
 
 export { CampaignCoordinator };
+
+function createDataRepository(env) {
+  return new D1Repository(env.DB);
+}
 
 function nowIso() {
   return new Date().toISOString().replace('T', ' ').slice(0, 19);
@@ -252,7 +257,7 @@ export default {
     }
 
     const smsEnabled = isSmsGatewayEnabled(env);
-    const sheetDb = new SheetDbRepository(env);
+    const sheetDb = createDataRepository(env);
 
     // 1. Public Health Endpoint
     if (path === '/api/health' && request.method === 'GET') {
@@ -262,6 +267,31 @@ export default {
         dataMode: env.DATA_MODE || 'sheetdb',
         smsEnabled
       }, 200, corsHeaders);
+    }
+
+    // 1b. Public Edge-Cached Google Drive Image Proxy (GET /api/image/:id)
+    if (path.startsWith('/api/image/') && request.method === 'GET') {
+      const fileId = decodeURIComponent(path.slice('/api/image/'.length)).trim();
+      if (!/^[a-zA-Z0-9_-]{10,80}$/.test(fileId)) {
+        return new Response('Invalid image ID', { status: 400 });
+      }
+      const cache = caches.default;
+      const cacheKey = new Request(url.toString(), { method: 'GET' });
+      const cached = await cache.match(cacheKey);
+      if (cached) return cached;
+
+      const upstream = await fetch(`https://lh3.googleusercontent.com/d/${fileId}`, {
+        headers: { 'User-Agent': 'SriKandanVilas-EdgeCache/1.0' }
+      });
+      if (!upstream.ok) {
+        return new Response('Image temporarily unavailable', { status: upstream.status });
+      }
+      const headers = new Headers(upstream.headers);
+      headers.set('Cache-Control', 'public, max-age=86400, s-maxage=604800');
+      headers.set('Access-Control-Allow-Origin', '*');
+      const res = new Response(upstream.body, { status: 200, headers });
+      await cache.put(cacheKey, res.clone());
+      return res;
     }
 
     // 1b. Public Cached Endpoints (for 1,000+ concurrent website visitors)
@@ -402,6 +432,62 @@ export default {
           status: 200,
           headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' }
         });
+      }
+    }
+
+    // 2b. Public Loyalty Signup (POST /api/loyalty)
+    if (path === '/api/loyalty' && request.method === 'POST') {
+      if (!sheetDb.isConfigured()) {
+        return jsonResponse({ error: 'Database is not configured.' }, 503, corsHeaders);
+      }
+      const body = await request.json().catch(() => ({}));
+      const name = String(body.name || '').trim();
+      const phoneCheck = normalizeSriLankanPhone(String(body.phone || '').replace(/^'/, ''));
+      if (!name || !phoneCheck.valid) {
+        return jsonResponse({ error: phoneCheck.error || 'Valid name and phone are required.' }, 400, corsHeaders);
+      }
+      const ts = nowIso();
+      const consentStatus = body.sms_consent === 'OPTED_IN' ? 'OPTED_IN' : 'NOT_PROVIDED';
+      const row = {
+        id: body.id || generateId('LOY'),
+        name,
+        phone: "'" + phoneCheck.normalized,
+        signup_date: body.signup_date || ts,
+        sms_consent: consentStatus,
+        consent_date: consentStatus === 'OPTED_IN' ? ts : '',
+        consent_source: consentStatus === 'OPTED_IN' ? 'WEBSITE_SIGNUP' : '',
+        unsubscribed_at: ''
+      };
+      await sheetDb.appendRow('loyalty', row);
+      return jsonResponse({ ok: true, customer: { ...row, phone: phoneCheck.normalized } }, 201, corsHeaders);
+    }
+
+    // 2c. Authenticated Admin Menu CRUD (/api/menu, /api/menu/:id)
+    if ((path === '/api/menu' || path.startsWith('/api/menu/')) && ['POST', 'PATCH', 'DELETE'].includes(request.method)) {
+      if (!isAuthorized(request, env)) {
+        return jsonResponse({ error: 'Unauthorized' }, 401, corsHeaders);
+      }
+      if (!sheetDb.isConfigured()) {
+        return jsonResponse({ error: 'Database is not configured.' }, 503, corsHeaders);
+      }
+      if (path === '/api/menu' && request.method === 'POST') {
+        const body = await request.json().catch(() => ({}));
+        if (!body.name || !body.category) {
+          return jsonResponse({ error: 'name and category are required' }, 400, corsHeaders);
+        }
+        const item = { id: body.id || generateId('MENU'), ...body };
+        await sheetDb.appendRow('menu', item);
+        return jsonResponse({ ok: true, item }, 201, corsHeaders);
+      }
+      const menuId = decodeURIComponent(path.slice('/api/menu/'.length));
+      if (request.method === 'PATCH') {
+        const patch = await request.json().catch(() => ({}));
+        await sheetDb.updateByColumn('menu', 'id', menuId, patch);
+        return jsonResponse({ ok: true, id: menuId }, 200, corsHeaders);
+      }
+      if (request.method === 'DELETE') {
+        await sheetDb.deleteByColumn('menu', 'id', menuId);
+        return jsonResponse({ ok: true, id: menuId }, 200, corsHeaders);
       }
     }
 
@@ -632,14 +718,35 @@ export default {
         // Campaign Send (Blocked while SMS gateway is disabled)
         const sendMatch = path.match(/^\/api\/sms\/campaigns\/([^/]+)\/send$/);
         if (sendMatch && request.method === 'POST') {
-          if (!smsEnabled) {
+          if (!smsEnabled || env.SMS_PROVIDER !== 'esms') {
             return jsonResponse(
               { error: 'SMS sending is unavailable until the SMS gateway has been configured.' },
               400,
               corsHeaders
             );
           }
-          return jsonResponse({ error: 'Live SMS dispatch requires configured provider queue.' }, 501, corsHeaders);
+          const provider = new EsmsProvider(env);
+          const cfg = provider.validateConfiguration();
+          if (!cfg.configured) {
+            return jsonResponse({ error: `eSMS configuration incomplete: ${cfg.warnings.join(', ')}` }, 400, corsHeaders);
+          }
+          const body = await request.json().catch(() => ({}));
+          const message = String(body.message || '').trim();
+          const recipients = Array.isArray(body.recipients) ? body.recipients : [];
+          if (!message || recipients.length === 0) {
+            return jsonResponse({ error: 'message and recipients[] are required' }, 400, corsHeaders);
+          }
+          const results = [];
+          for (const rawPhone of recipients) {
+            const norm = normalizeSriLankanPhone(String(rawPhone));
+            if (!norm.valid) {
+              results.push({ phone: rawPhone, ok: false, error: norm.error });
+              continue;
+            }
+            const res = await provider.sendSMS({ to: norm.normalized, message, senderId: env.SMS_SENDER_ID });
+            results.push({ phone: maskPhone(norm.normalized), ok: res.ok, error: res.error });
+          }
+          return jsonResponse({ ok: true, sent: results.filter((r) => r.ok).length, results }, 200, corsHeaders);
         }
 
         // Delivery Reports, Usage, Balance, Unsubscribed, Settings

@@ -63,6 +63,10 @@
       background: #14110E;
     }
     /* Thermal Print Specific Styles */
+    @page {
+      size: 80mm auto;
+      margin: 0;
+    }
     @media print {
       html, body {
         background: #fff !important;
@@ -174,9 +178,11 @@
 
       <!-- Actions -->
       <div class="flex items-center gap-2.5">
-        <a href="https://docs.google.com/spreadsheets/d/1JLFeg_p3keNsIAVdq4roPkK-Ew9CfBlkpOVzBAo45Ak/edit?usp=sharing" target="_blank" rel="noopener" class="hidden md:inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-emerald-400 bg-emerald-950/30 border border-emerald-800/40 rounded-xl hover:bg-emerald-900/40 transition-colors">
-          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 14H6v-2h6v2zm4-4H6v-2h10v2zm0-4H6V7h10v2z"/></svg>
-          Open Google Sheet
+        <a href="https://drive.google.com/drive/folders/13oXRWjIvDKA1yRgZnA945yYIaqQpf0Eo" target="_blank" rel="noopener" class="hidden md:inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-emerald-400 bg-emerald-950/30 border border-emerald-800/40 rounded-xl hover:bg-emerald-900/40 transition-colors">
+          Google Drive
+        </a>
+        <a href="https://dash.cloudflare.com/a89a30af508abc00820c28c8f6afacdd/workers/d1/databases/79f10d79-77c7-451f-8eff-8f8449fbf775/studio" target="_blank" rel="noopener" class="hidden md:inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-amber-300 bg-amber-950/30 border border-amber-800/40 rounded-xl hover:bg-amber-900/40 transition-colors">
+          Cloudflare D1
         </a>
         <a href="https://srikandanvilas.vercel.app" target="_blank" rel="noopener" data-live-site-link class="hidden lg:inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-gray-300 bg-brand-card border border-brand-border rounded-xl hover:text-white hover:border-brand-gold/50 transition-all">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
@@ -1532,8 +1538,8 @@
     (function () {
       'use strict';
 
-      const API_URL = 'https://sheetdb.io/api/v1/bn6f6pggiikm5?sheet=menu';
-      const API_BASE = 'https://sheetdb.io/api/v1/bn6f6pggiikm5';
+      const API_URL = 'https://srikandanvilas-sms-api.srikandanvilas1.workers.dev/api/public/menu';
+      const API_BASE = 'https://srikandanvilas-sms-api.srikandanvilas1.workers.dev/api/menu';
 
       let allDishes = [];
       let currentFilter = 'all';
@@ -1607,7 +1613,7 @@
         const str = String(val || '').trim();
         const driveMatch = str.match(/\/file\/d\/([a-zA-Z0-9_-]+)/) || str.match(/[?&]id=([a-zA-Z0-9_-]+)/);
         if (driveMatch && driveMatch[1]) {
-          return `https://lh3.googleusercontent.com/d/${driveMatch[1]}`;
+          return `https://srikandanvilas-sms-api.srikandanvilas1.workers.dev/api/image/${driveMatch[1]}`;
         }
         return str || 'images/menu-placeholder.svg';
       }
@@ -1865,10 +1871,13 @@
             showToast(`Added "${name}" successfully!`, 'success');
           } else {
             // PATCH existing row
-            const res = await fetch(`${API_BASE}/id/${encodeURIComponent(id)}?sheet=menu`, {
+            const res = await fetch(`${API_BASE}/${encodeURIComponent(id)}`, {
               method: 'PATCH',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ data: rowData })
+              headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${sessionStorage.getItem('skv_sms_admin_token') || ''}`
+              },
+              body: JSON.stringify(rowData)
             });
             if (!res.ok) throw new Error('Failed to update row: HTTP ' + res.status);
             showToast(`Updated "${name}" successfully!`, 'success');
@@ -1907,8 +1916,11 @@
         btnConfirmDelete.disabled = true;
 
         try {
-          const res = await fetch(`${API_BASE}/id/${encodeURIComponent(pendingDeleteId)}?sheet=menu`, {
-            method: 'DELETE'
+          const res = await fetch(`${API_BASE}/${encodeURIComponent(pendingDeleteId)}`, {
+            method: 'DELETE',
+            headers: {
+              'Authorization': `Bearer ${sessionStorage.getItem('skv_sms_admin_token') || ''}`
+            }
           });
           if (!res.ok) throw new Error('HTTP ' + res.status);
           showToast('Dish deleted from Google Sheet!', 'success');
