@@ -32,7 +32,7 @@ const RESTAURANT_CONFIG = {
   // Optional: Set to your SheetDB endpoint (e.g., 'https://sheetdb.io/api/v1/YOUR_KEY') to load dynamically from Google Sheets
   publicApiBaseUrl: "https://srikandanvilas-sms-api.srikandanvilas1.workers.dev",
   publicMenuApiUrl: "https://srikandanvilas-sms-api.srikandanvilas1.workers.dev/api/public/menu",
-  liveSiteUrl: "https://srikandanvilas.vercel.app",
+  liveSiteUrl: "https://srikandanvillas.com",
   sheetDbApiUrl: "https://sheetdb.io/api/v1/bn6f6pggiikm5?sheet=menu"
 };
 
