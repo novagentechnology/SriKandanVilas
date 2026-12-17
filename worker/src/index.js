@@ -6,9 +6,17 @@ import {
   generateId
 } from './utils/identifiers.js';
 import { SheetDbRepository } from './repositories/sheetdbRepository.js';
+import { D1Repository } from './repositories/d1Repository.js';
 import { CampaignCoordinator } from './durable-objects/campaignCoordinator.js';
 
 export { CampaignCoordinator };
+
+function createDataRepository(env) {
+  if ((env.DATA_MODE || 'sheetdb').toLowerCase() === 'd1') {
+    return new D1Repository(env.DB);
+  }
+  return new SheetDbRepository(env);
+}
 
 function nowIso() {
   return new Date().toISOString().replace('T', ' ').slice(0, 19);
@@ -252,7 +260,7 @@ export default {
     }
 
     const smsEnabled = isSmsGatewayEnabled(env);
-    const sheetDb = new SheetDbRepository(env);
+    const sheetDb = createDataRepository(env);
 
     // 1. Public Health Endpoint
     if (path === '/api/health' && request.method === 'GET') {

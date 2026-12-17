@@ -226,3 +226,38 @@ test('Public menu & reviews endpoints coalesce concurrent reads, serve cached & 
     resetPublicCacheForTests();
   }
 });
+
+import { D1Repository } from '../src/repositories/d1Repository.js';
+
+test('D1Repository uses parameterized queries and integrates with DATA_MODE=d1', async () => {
+  const queries = [];
+  const mockDb = {
+    prepare(sql) {
+      return {
+        bind(...args) {
+          queries.push({ sql, args });
+          return { run: async () => ({ success: true }) };
+        },
+        all: async () => ({ results: [{ id: 'LOY-D1-1', name: 'D1 User', phone: '+94771234567', sms_consent: 'OPTED_IN' }] })
+      };
+    }
+  };
+
+  const repo = new D1Repository(mockDb);
+  assert.equal(repo.isConfigured(), true);
+  await repo.appendRow('loyalty', { id: 'LOY-D1-1', name: 'D1 User', phone: '+94771234567', signup_date: '2026-12-17' });
+  assert.ok(queries[0].sql.includes('INSERT INTO loyalty'));
+  assert.ok(queries[0].sql.includes('VALUES (?, ?, ?, ?)'));
+
+  const d1Env = { ...TEST_ENV, DATA_MODE: 'd1', DB: mockDb };
+  const dashRes = await worker.fetch(
+    new Request('http://127.0.0.1:8787/api/sms/dashboard', {
+      headers: { Authorization: `Bearer ${TEST_ENV.ADMIN_API_TOKEN}` }
+    }),
+    d1Env
+  );
+  assert.equal(dashRes.status, 200);
+  const dash = await dashRes.json();
+  assert.equal(dash.stats.totalCustomers, 1);
+  assert.equal(dash.stats.optedIn, 1);
+});
