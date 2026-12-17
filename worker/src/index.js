@@ -513,24 +513,13 @@ export default {
       try {
         // Dashboard Overview
         if (path === '/api/sms/dashboard' && request.method === 'GET') {
-          const [rawCustomers, rawCampaigns, rawReports] = await Promise.all([
-            sheetDb.getSheet('loyalty'),
-            sheetDb.getSheet('SMSCampaigns'),
-            sheetDb.getSheet('SMSDeliveryReports')
-          ]);
+          const rawCustomers = await sheetDb.getSheet('loyalty');
 
           const customers = (Array.isArray(rawCustomers) ? rawCustomers : []).map(normalizeCustomerRow);
-          const campaigns = Array.isArray(rawCampaigns) ? rawCampaigns : [];
-          const reports = Array.isArray(rawReports) ? rawReports : [];
 
           const optedIn = customers.filter((c) => c.sms_consent === 'OPTED_IN').length;
           const notProvided = customers.filter((c) => !c.sms_consent || c.sms_consent === 'NOT_PROVIDED').length;
           const optedOut = customers.filter((c) => c.sms_consent === 'OPTED_OUT').length;
-
-          const totalDelivered = reports.filter((r) => r.status === 'DELIVERED').length;
-          const totalFailed = reports.filter((r) => r.status === 'FAILED').length;
-          const totalSubmitted = reports.filter((r) => ['SUBMITTED', 'DELIVERED', 'FAILED'].includes(r.status)).length;
-          const deliveryRate = totalSubmitted > 0 ? `${Math.round((totalDelivered / totalSubmitted) * 100)}%` : 'N/A';
 
           return jsonResponse({
             dbConnected: true,
@@ -541,18 +530,18 @@ export default {
               optedIn,
               notProvided,
               optedOut,
-              totalCampaigns: campaigns.length,
-              totalSent: totalSubmitted,
-              totalDelivered,
-              totalFailed,
-              deliveryRate
+              totalCampaigns: 0,
+              totalSent: 0,
+              totalDelivered: 0,
+              totalFailed: 0,
+              deliveryRate: 'N/A'
             },
             balance: {
               connected: smsEnabled,
               balance: null,
               label: smsEnabled ? 'Connected' : 'Not Connected'
             },
-            recentCampaigns: campaigns.slice(0, 5)
+            recentCampaigns: []
           }, 200, corsHeaders);
         }
 
