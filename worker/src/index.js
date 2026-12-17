@@ -675,21 +675,14 @@ export default {
             created_at: nowIso(),
             completed_at: ''
           };
-          await sheetDb.appendRow('SMSCampaigns', campaign);
           return jsonResponse({ dbConnected: true, campaign }, 201, corsHeaders);
         }
 
         // Campaign Preview (uses real loyalty customers)
         const previewMatch = path.match(/^\/api\/sms\/campaigns\/([^/]+)\/preview$/);
         if (previewMatch && request.method === 'POST') {
-          const cmpId = decodeURIComponent(previewMatch[1]);
-          const [rawCampaigns, rawCustomers] = await Promise.all([
-            sheetDb.getSheet('SMSCampaigns'),
-            sheetDb.getSheet('loyalty')
-          ]);
-          const campaign = (Array.isArray(rawCampaigns) ? rawCampaigns : []).find((c) => c.id === cmpId);
-          if (!campaign) return jsonResponse({ error: 'Campaign not found' }, 404, corsHeaders);
-
+          const body = await request.json().catch(() => ({}));
+          const rawCustomers = await sheetDb.getSheet('loyalty');
           const customers = (Array.isArray(rawCustomers) ? rawCustomers : []).map(normalizeCustomerRow);
           const eligible = [];
           const excluded = { noConsent: 0, optedOut: 0, invalidPhone: 0 };
@@ -701,11 +694,10 @@ export default {
             else eligible.push(c);
           }
 
-          const encoding = analyzeSmsEncoding(campaign.message);
+          const encoding = analyzeSmsEncoding(String(body.message || ''));
           return jsonResponse({
             dbConnected: true,
             smsEnabled,
-            campaign,
             eligibleCount: eligible.length,
             excluded,
             encoding,
