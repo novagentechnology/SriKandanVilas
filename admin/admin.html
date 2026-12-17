@@ -164,7 +164,7 @@
       
       <!-- Brand & Title -->
       <div class="flex items-center gap-3">
-        <a href="https://srikandanvilas.vercel.app" target="_blank" rel="noopener" data-live-site-link class="flex items-center gap-3 group">
+        <a href="https://srikandanvillas.com" target="_blank" rel="noopener" data-live-site-link class="flex items-center gap-3 group">
           <img src="images/logo.png" alt="Sri Kandan Villas" class="w-10 h-10 object-contain rounded-full border border-brand-gold/40 group-hover:scale-105 transition-transform" onerror="this.src='favicon.ico'">
           <div>
             <h1 class="font-cinzel text-lg sm:text-xl font-bold tracking-wide text-brand-gold leading-none">SRI KANDAN VILLAS</h1>
@@ -184,7 +184,7 @@
         <a href="https://dash.cloudflare.com/a89a30af508abc00820c28c8f6afacdd/workers/d1/databases/79f10d79-77c7-451f-8eff-8f8449fbf775/studio" target="_blank" rel="noopener" class="hidden md:inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-amber-300 bg-amber-950/30 border border-amber-800/40 rounded-xl hover:bg-amber-900/40 transition-colors">
           Cloudflare D1
         </a>
-        <a href="https://srikandanvilas.vercel.app" target="_blank" rel="noopener" data-live-site-link class="hidden lg:inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-gray-300 bg-brand-card border border-brand-border rounded-xl hover:text-white hover:border-brand-gold/50 transition-all">
+        <a href="https://srikandanvillas.com" target="_blank" rel="noopener" data-live-site-link class="hidden lg:inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-gray-300 bg-brand-card border border-brand-border rounded-xl hover:text-white hover:border-brand-gold/50 transition-all">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
           View Live Site
         </a>
@@ -1353,9 +1353,9 @@
         </div>
         
         <div class="grid grid-cols-2 gap-2">
-          <a id="otp-action-sms" href="#" class="py-2.5 px-3 rounded-xl bg-blue-950/40 border border-blue-800/40 text-blue-400 hover:bg-blue-900/50 text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer">
+          <button type="button" id="otp-action-sms" onclick="if(window.sendOtpViaEsms){window.sendOtpViaEsms();}" class="py-2.5 px-3 rounded-xl bg-blue-950/40 border border-blue-800/40 text-blue-400 hover:bg-blue-900/50 text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer">
             💬 Send via SMS
-          </a>
+          </button>
           <a id="otp-action-wa" href="#" target="_blank" class="py-2.5 px-3 rounded-xl bg-emerald-950/40 border border-emerald-800/40 text-emerald-400 hover:bg-emerald-900/50 text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer">
             🟢 Send WhatsApp
           </a>
@@ -1519,7 +1519,7 @@
         </div>
       </div>
       <div class="space-y-2 border-t border-brand-border pt-4">
-        <a href="https://srikandanvilas.vercel.app" target="_blank" rel="noopener" data-live-site-link class="block w-full text-center px-3.5 py-2.5 rounded-xl border border-brand-border text-xs font-semibold text-gray-200">View Live Site</a>
+        <a href="https://srikandanvillas.com" target="_blank" rel="noopener" data-live-site-link class="block w-full text-center px-3.5 py-2.5 rounded-xl border border-brand-border text-xs font-semibold text-gray-200">View Live Site</a>
         <button id="btn-mobile-logout" type="button" class="w-full px-3.5 py-2.5 rounded-xl bg-red-950/40 border border-red-900/50 text-xs font-semibold text-red-400">Logout</button>
       </div>
     </aside>
@@ -2981,6 +2981,31 @@
         return { formatted: formatted.trim(), digits: cleanDigits };
       }
 
+      window.sendOtpViaEsms = async function () {
+        if (!currentOtpSession) return;
+        const token = sessionStorage.getItem('skv_sms_admin_token') || '';
+        if (!token) { showToast('Please login in SMS tab first', 'error'); return; }
+        const btn = document.getElementById('otp-action-sms');
+        if (btn) { btn.disabled = true; btn.textContent = 'Sending...'; }
+        try {
+          const res = await fetch('https://srikandanvilas-sms-api.srikandanvilas1.workers.dev/api/sms/campaigns/otp/send', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+            body: JSON.stringify({
+              message: `Sri Kandan Villas Loyalty OTP: ${currentOtpSession.code}. Valid for 2 minutes.`,
+              recipients: [currentOtpSession.phone]
+            })
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok || !data.sent) throw new Error(data.error || 'OTP SMS failed');
+          showToast('OTP sent via eSMS!', 'success');
+        } catch (err) {
+          showToast('OTP SMS failed: ' + err.message, 'error');
+        } finally {
+          if (btn) { btn.disabled = false; btn.textContent = '💬 Send via SMS'; }
+        }
+      };
+
       // Fetch Loyalty Members from SheetDB & LocalStorage
       async function fetchLoyaltyMembers() {
         if (loyaltyRefreshIcon) loyaltyRefreshIcon.classList.add('animate-spin');
@@ -3356,18 +3381,17 @@
         const dateStr = now.toISOString().replace('T', ' ').substring(0, 19);
         const taggedDate = `${dateStr} [Verified OTP 🟢 | Walk-In]`;
 
-        // 1. Save to Google Sheet via SheetDB (prefix phone with ' to avoid Google Sheets #ERROR!)
+        // 1. Save to Cloudflare D1 via Worker /api/loyalty
         try {
-          await fetch(LOYALTY_API_URL, {
+          await fetch('https://srikandanvilas-sms-api.srikandanvilas1.workers.dev/api/loyalty', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
             body: JSON.stringify({
-              data: [{
-                id: memberId,
-                name: session.name,
-                phone: "'" + session.phone,
-                signup_date: taggedDate
-              }]
+              id: memberId,
+              name: session.name,
+              phone: session.phone,
+              signup_date: taggedDate,
+              sms_consent: 'OPTED_IN'
             })
           });
         } catch (err) {
