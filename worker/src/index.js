@@ -269,6 +269,17 @@ export default {
       }, 200, corsHeaders);
     }
 
+    // 1a. Admin Single-Login Endpoint (exchanges verified admin password for session token)
+    if (path === '/api/admin/login' && request.method === 'POST') {
+      const body = await request.json().catch(() => ({}));
+      const password = String(body.password || '');
+      const expectedPass = env.ADMIN_PASSWORD || env.ADMIN_API_TOKEN || '';
+      if (!expectedPass || password !== expectedPass) {
+        return jsonResponse({ error: 'Invalid admin password' }, 401, corsHeaders);
+      }
+      return jsonResponse({ ok: true, token: env.ADMIN_API_TOKEN || expectedPass }, 200, corsHeaders);
+    }
+
     // 1b. Public Edge-Cached Google Drive Image Proxy (GET /api/image/:id)
     if (path.startsWith('/api/image/') && request.method === 'GET') {
       const fileId = decodeURIComponent(path.slice('/api/image/'.length)).trim();
@@ -316,14 +327,12 @@ export default {
         if (!name || !comment) {
           return publicJsonResponse({ error: 'Name and comment are required.' }, 400, 'no-store');
         }
-        const now = new Date();
         const row = {
+          id: generateId('REV'),
           name,
           rating,
           comment,
-          date: String(body.date || now.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })).slice(0, 40),
-          submission_date: String(body.submission_date || nowIso()).slice(0, 32),
-          source: 'Website'
+          created_at: nowIso()
         };
         await sheetDb.appendRow('reviews', row);
         await invalidatePublicCache('reviews', url, ctx);
