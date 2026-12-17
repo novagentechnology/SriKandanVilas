@@ -46,12 +46,58 @@ function jsonResponse(data, status = 200, corsHeaders = {}) {
   });
 }
 
-function isAuthorized(request, env) {
+const loginAttempts = new Map();
+const LOGIN_MAX_ATTEMPTS = 5;
+const LOGIN_WINDOW_MS = 15 * 60 * 1000;
+
+async function sha256Hex(text) {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(String(text)));
+  return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+async function hmacSignHex(payload, secret) {
+  const key = await crypto.subtle.importKey(
+    'raw',
+    new TextEncoder().encode(secret),
+    { name: 'HMAC', hash: 'SHA-256' },
+    false,
+    ['sign']
+  );
+  const sig = await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(payload));
+  return Array.from(new Uint8Array(sig)).map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+async function createAdminSessionToken(secret) {
+  const now = Date.now();
+  const payload = btoa(JSON.stringify({ iat: now, exp: now + 12 * 60 * 60 * 1000 }));
+  const sig = await hmacSignHex(payload, secret);
+  return `skv_sess.${payload}.${sig}`;
+}
+
+async function verifyAdminSessionToken(token, secret) {
+  if (!token || !secret || !token.startsWith('skv_sess.')) return false;
+  const parts = token.split('.');
+  if (parts.length !== 3) return false;
+  const [, payload, sig] = parts;
+  const expectedSig = await hmacSignHex(payload, secret);
+  if (sig !== expectedSig) return false;
+  try {
+    const data = JSON.parse(atob(payload));
+    return typeof data.exp === 'number' && data.exp > Date.now();
+  } catch {
+    return false;
+  }
+}
+
+async function isAuthorized(request, env) {
   const authHeader = request.headers.get('Authorization') || '';
-  const expectedToken = env.ADMIN_API_TOKEN || env.ADMIN_PASSWORD || '';
-  if (!expectedToken || !authHeader.startsWith('Bearer ')) return false;
+  if (!authHeader.startsWith('Bearer ')) return false;
   const token = authHeader.slice(7).trim();
-  return token.length > 0 && token === expectedToken;
+  if (!token) return false;
+  const expectedToken = env.ADMIN_API_TOKEN || env.ADMIN_PASSWORD || '';
+  if (expectedToken && token === expectedToken) return true;
+  const sessionSecret = env.ADMIN_SESSION_SECRET || expectedToken;
+  return verifyAdminSessionToken(token, sessionSecret);
 }
 
 function isSmsGatewayEnabled(env) {
@@ -274,15 +320,43 @@ export default {
       return Response.redirect('https://www.ubereats.com/store/sri-kandan-villas-moratuwa/eYhXmMQDSXGywsVXH7WNZg', 302);
     }
 
-    // 1a. Admin Single-Login Endpoint (exchanges verified admin password for session token)
+    // 1a. Admin Single-Login Endpoint (rate-limited, verifies hashed/env PIN, returns signed session token)
     if (path === '/api/admin/login' && request.method === 'POST') {
+      const ip = request.headers.get('CF-Connecting-IP') || request.headers.get('X-Forwarded-For') || 'unknown';
+      const now = Date.now();
+      const rec = loginAttempts.get(ip) || { count: 0, resetAt: now + LOGIN_WINDOW_MS };
+      if (now > rec.resetAt) {
+        rec.count = 0;
+        rec.resetAt = now + LOGIN_WINDOW_MS;
+      }
+      if (rec.count >= LOGIN_MAX_ATTEMPTS) {
+        return jsonResponse({ error: 'Too many failed login attempts. Try again in 15 minutes.' }, 429, corsHeaders);
+      }
+
       const body = await request.json().catch(() => ({}));
       const password = String(body.password || '');
-      const expectedPass = env.ADMIN_PASSWORD || env.ADMIN_API_TOKEN || '';
-      if (!expectedPass || password !== expectedPass) {
-        return jsonResponse({ error: 'Invalid admin password' }, 401, corsHeaders);
+      let valid = false;
+      if (env.ADMIN_PIN_HASH) {
+        const enteredHash = await sha256Hex(password);
+        valid = enteredHash === String(env.ADMIN_PIN_HASH).toLowerCase();
+      } else {
+        const expectedPass = env.ADMIN_PASSWORD || env.ADMIN_API_TOKEN || '';
+        valid = Boolean(expectedPass) && password === expectedPass;
       }
-      return jsonResponse({ ok: true, token: env.ADMIN_API_TOKEN || expectedPass }, 200, corsHeaders);
+
+      if (!valid) {
+        rec.count += 1;
+        loginAttempts.set(ip, rec);
+        return jsonResponse({ error: 'Invalid admin PIN' }, 401, corsHeaders);
+      }
+
+      loginAttempts.delete(ip);
+      const sessionSecret = env.ADMIN_SESSION_SECRET || env.ADMIN_API_TOKEN || env.ADMIN_PASSWORD;
+      if (!sessionSecret) {
+        return jsonResponse({ error: 'Server session secret not configured' }, 500, corsHeaders);
+      }
+      const token = await createAdminSessionToken(sessionSecret);
+      return jsonResponse({ ok: true, token }, 200, corsHeaders);
     }
 
     // 1b. Public Edge-Cached Google Drive Image Proxy (GET /api/image/:id)
@@ -393,7 +467,7 @@ export default {
 
     // 1c. Authenticated Cache Purge (called by Admin after menu edits)
     if (path === '/api/cache/purge' && request.method === 'POST') {
-      if (!isAuthorized(request, env)) {
+      if (!(await isAuthorized(request, env))) {
         return jsonResponse({ error: 'Unauthorized' }, 401, corsHeaders);
       }
       await Promise.all([
@@ -478,7 +552,7 @@ export default {
 
     // 2c. Authenticated Admin Menu CRUD (/api/menu, /api/menu/:id)
     if ((path === '/api/menu' || path.startsWith('/api/menu/')) && ['POST', 'PATCH', 'DELETE'].includes(request.method)) {
-      if (!isAuthorized(request, env)) {
+      if (!(await isAuthorized(request, env))) {
         return jsonResponse({ error: 'Unauthorized' }, 401, corsHeaders);
       }
       if (!sheetDb.isConfigured()) {
@@ -507,7 +581,7 @@ export default {
 
     // 3. All /api/sms/* routes require server-side admin authentication
     if (path.startsWith('/api/sms/')) {
-      if (!isAuthorized(request, env)) {
+      if (!(await isAuthorized(request, env))) {
         return jsonResponse({ error: 'Unauthorized' }, 401, corsHeaders);
       }
 
@@ -794,6 +868,73 @@ export default {
       } catch (err) {
         return jsonResponse({ error: `SheetDB request failed: ${err.message}` }, 503, corsHeaders);
       }
+    }
+
+    // 4. Shared POS Sales & Special Offers (Protected Admin Endpoints)
+    if (path.startsWith('/api/pos/')) {
+      if (!(await isAuthorized(request, env))) {
+        return jsonResponse({ error: 'Unauthorized' }, 401, corsHeaders);
+      }
+      if (!env.DB) {
+        return jsonResponse({ error: 'D1 database not configured' }, 503, corsHeaders);
+      }
+
+      if (path === '/api/pos/sales' && request.method === 'GET') {
+        const { results } = await env.DB.prepare('SELECT * FROM pos_sales ORDER BY created_at DESC LIMIT 200').all();
+        return jsonResponse({ sales: results || [] }, 200, corsHeaders);
+      }
+      if (path === '/api/pos/sales' && request.method === 'POST') {
+        const b = await request.json().catch(() => ({}));
+        const id = String(b.id || `SALE_${Date.now()}`);
+        await env.DB.prepare(
+          'INSERT OR REPLACE INTO pos_sales (id, bill_no, order_type, customer_name, customer_phone, items_json, subtotal, discount_pct, total, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
+        ).bind(
+          id,
+          String(b.bill_no || id),
+          String(b.order_type || 'Dine-In'),
+          String(b.customer_name || ''),
+          String(b.customer_phone || ''),
+          typeof b.items_json === 'string' ? b.items_json : JSON.stringify(b.items || []),
+          Number(b.subtotal || 0),
+          Number(b.discount_pct || 0),
+          Number(b.total || 0),
+          String(b.created_at || new Date().toISOString())
+        ).run();
+        return jsonResponse({ ok: true, id }, 201, corsHeaders);
+      }
+      if (path.startsWith('/api/pos/sales/') && request.method === 'DELETE') {
+        const id = decodeURIComponent(path.slice('/api/pos/sales/'.length));
+        await env.DB.prepare('DELETE FROM pos_sales WHERE id = ?').bind(id).run();
+        return jsonResponse({ ok: true }, 200, corsHeaders);
+      }
+
+      if (path === '/api/pos/offers' && request.method === 'GET') {
+        const { results } = await env.DB.prepare('SELECT * FROM pos_offers ORDER BY created_at DESC').all();
+        return jsonResponse({ offers: results || [] }, 200, corsHeaders);
+      }
+      if (path === '/api/pos/offers' && request.method === 'POST') {
+        const b = await request.json().catch(() => ({}));
+        const id = String(b.id || `OFFER_${Date.now()}`);
+        await env.DB.prepare(
+          'INSERT OR REPLACE INTO pos_offers (id, title, code, discount_pct, description, active, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)'
+        ).bind(
+          id,
+          String(b.title || ''),
+          String(b.code || ''),
+          Number(b.discount_pct || 0),
+          String(b.description || ''),
+          b.active === false || b.active === 0 ? 0 : 1,
+          String(b.created_at || new Date().toISOString())
+        ).run();
+        return jsonResponse({ ok: true, id }, 201, corsHeaders);
+      }
+      if (path.startsWith('/api/pos/offers/') && request.method === 'DELETE') {
+        const id = decodeURIComponent(path.slice('/api/pos/offers/'.length));
+        await env.DB.prepare('DELETE FROM pos_offers WHERE id = ?').bind(id).run();
+        return jsonResponse({ ok: true }, 200, corsHeaders);
+      }
+
+      return jsonResponse({ error: 'Not Found' }, 404, corsHeaders);
     }
 
     return new Response('Sri Kandan Villas SMS API', { status: 200 });
