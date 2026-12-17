@@ -2550,6 +2550,24 @@
         billingRecentSales.unshift(bill);
         if (billingRecentSales.length > 50) billingRecentSales = billingRecentSales.slice(0,50);
         try { localStorage.setItem('skv_billing_sales', JSON.stringify(billingRecentSales)); } catch(_){}
+        try {
+          const tok = sessionStorage.getItem('skv_sms_admin_token') || '';
+          if (tok) {
+            fetch('https://srikandanvilas-sms-api.srikandanvilas1.workers.dev/api/pos/sales', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${tok}` },
+              body: JSON.stringify({
+                id: bill.id,
+                bill_no: bill.id,
+                order_type: bill.payMethod || 'Dine-In',
+                customer_name: bill.customer || '',
+                items_json: JSON.stringify(bill.items || []),
+                total: Number(bill.total || 0),
+                created_at: new Date().toISOString()
+              })
+            }).catch(() => {});
+          }
+        } catch(_) {}
         renderBillingSalesTable();
         updateBillingSalesStats();
       }
@@ -2649,6 +2667,112 @@
       }
       function saveStoredOffers(list) {
         try { localStorage.setItem(OFFERS_KEY, JSON.stringify(list)); } catch(_){}
+        try {
+          const tok = sessionStorage.getItem('skv_sms_admin_token') || '';
+          if (tok && Array.isArray(list)) {
+            list.forEach((o) => {
+              fetch('https://srikandanvilas-sms-api.srikandanvilas1.workers.dev/api/pos/offers', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${tok}` },
+                body: JSON.stringify({
+                  id: o.id || `OFFER_${Date.now()}`,
+                  title: o.title || '',
+                  code: o.tag || '',
+                  discount_pct: Number(o.discountPct || 0),
+                  description: o.desc || '',
+                  active: o.isActive ? 1 : 0,
+                  created_at: o.createdAt || new Date().toISOString()
+                })
+              }).catch(() => {});
+            });
+          }
+        } catch(_) {}
+      }
+
+      async function syncPosDataFromD1() {
+        const tok = sessionStorage.getItem('skv_sms_admin_token') || '';
+        if (!tok) return;
+        const headers = { 'Authorization': `Bearer ${tok}` };
+        try {
+          const [salesRes, offersRes] = await Promise.all([
+            fetch('https://srikandanvilas-sms-api.srikandanvilas1.workers.dev/api/pos/sales', { headers }),
+            fetch('https://srikandanvilas-sms-api.srikandanvilas1.workers.dev/api/pos/offers', { headers })
+          ]);
+          if (salesRes.ok) {
+            const sData = await salesRes.json();
+            const d1Sales = Array.isArray(sData.sales) ? sData.sales : [];
+            const d1Ids = new Set(d1Sales.map(s => s.id));
+            // Safe one-time migration of localStorage sales not yet in D1
+            for (const localBill of billingRecentSales) {
+              if (localBill.id && !d1Ids.has(localBill.id)) {
+                await fetch('https://srikandanvilas-sms-api.srikandanvilas1.workers.dev/api/pos/sales', {
+                  method: 'POST',
+                  headers: { ...headers, 'Content-Type': 'application/json' },
+                  body: JSON.stringify({
+                    id: localBill.id,
+                    bill_no: localBill.id,
+                    order_type: localBill.payMethod || 'Dine-In',
+                    customer_name: localBill.customer || '',
+                    items_json: JSON.stringify(localBill.items || []),
+                    total: Number(localBill.total || 0),
+                    created_at: new Date().toISOString()
+                  })
+                }).catch(() => {});
+              }
+            }
+            if (d1Sales.length > 0) {
+              billingRecentSales = d1Sales.map(s => ({
+                id: s.id,
+                time: (s.created_at || '').slice(11, 16) || '',
+                date: (s.created_at || '').slice(0, 10) || '',
+                customer: s.customer_name || 'Walk-in',
+                payMethod: s.order_type || 'Dine-In',
+                total: Number(s.total || 0),
+                items: (() => { try { return JSON.parse(s.items_json || '[]'); } catch { return []; } })(),
+                itemCount: (() => { try { return JSON.parse(s.items_json || '[]').reduce((a, b) => a + (b.qty || 1), 0); } catch { return 0; } })()
+              }));
+              renderBillingSalesTable();
+              updateBillingSalesStats();
+            }
+          }
+          if (offersRes.ok) {
+            const oData = await offersRes.json();
+            const d1Offers = Array.isArray(oData.offers) ? oData.offers : [];
+            const d1OfferIds = new Set(d1Offers.map(o => o.id));
+            for (const lo of getStoredOffers()) {
+              if (lo.id && !d1OfferIds.has(lo.id)) {
+                await fetch('https://srikandanvilas-sms-api.srikandanvilas1.workers.dev/api/pos/offers', {
+                  method: 'POST',
+                  headers: { ...headers, 'Content-Type': 'application/json' },
+                  body: JSON.stringify({
+                    id: lo.id,
+                    title: lo.title || '',
+                    code: lo.tag || '',
+                    discount_pct: Number(lo.discountPct || 0),
+                    description: lo.desc || '',
+                    active: lo.isActive ? 1 : 0,
+                    created_at: lo.createdAt || new Date().toISOString()
+                  })
+                }).catch(() => {});
+              }
+            }
+            if (d1Offers.length > 0) {
+              allOffers = d1Offers.map(o => ({
+                id: o.id,
+                title: o.title,
+                tag: o.code || '',
+                discountPct: Number(o.discount_pct || 0),
+                desc: o.description || '',
+                isActive: Boolean(o.active),
+                createdAt: o.created_at
+              }));
+              offersTabBadge.textContent = allOffers.length;
+              updateOffersKPIs();
+              renderOffersGrid();
+              populateBillingOfferDropdown();
+            }
+          }
+        } catch(_) {}
       }
 
       function loadOffers() {
@@ -3584,7 +3708,7 @@
       });
 
       // Security PIN System
-      const CORRECT_PIN = '2026';
+      // Server-side Admin PIN verification via Cloudflare Worker /api/admin/login
       const pinScreen = document.getElementById('pin-screen');
       const pinForm = document.getElementById('pin-form');
       const pinInput = document.getElementById('pin-input');
@@ -3600,6 +3724,7 @@
         loadOffers();
         renderBillingSalesTable();
         updateBillingSalesStats();
+        syncPosDataFromD1();
       }
 
       function checkAuth() {
@@ -3616,29 +3741,44 @@
         }
       }
 
-      pinForm.addEventListener('submit', (e) => {
+      pinForm.addEventListener('submit', async (e) => {
         e.preventDefault();
         const entered = pinInput.value.trim();
-        if (entered === CORRECT_PIN) {
-          sessionStorage.setItem('kandan_admin_authenticated', 'true');
-          pinScreen.classList.add('hidden');
-          pinError.classList.add('hidden');
-          pinInput.value = '';
-          showToast('Welcome! Admin Portal Unlocked 🎉', 'success');
-          switchTab('billing');
-          fetchDishes().then(() => { renderBillingMenu(); });
-          fetchLoyaltyMembers();
-          initBillingUI();
-        } else {
+        if (!entered) return;
+        try {
+          const res = await fetch('https://srikandanvilas-sms-api.srikandanvilas1.workers.dev/api/admin/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ password: entered })
+          });
+          const data = await res.json().catch(() => ({}));
+          if (res.ok && data.ok && data.token) {
+            sessionStorage.setItem('kandan_admin_authenticated', 'true');
+            sessionStorage.setItem('skv_sms_admin_token', data.token);
+            pinScreen.classList.add('hidden');
+            pinError.classList.add('hidden');
+            pinInput.value = '';
+            showToast('Welcome! Admin Portal Unlocked 🎉', 'success');
+            switchTab('billing');
+            fetchDishes().then(() => { renderBillingMenu(); });
+            fetchLoyaltyMembers();
+            initBillingUI();
+          } else {
+            pinError.textContent = data.error || 'Incorrect Admin PIN';
+            pinError.classList.remove('hidden');
+            pinInput.classList.add('border-red-500');
+            pinInput.value = '';
+            setTimeout(() => pinInput.classList.remove('border-red-500'), 1500);
+          }
+        } catch (err) {
+          pinError.textContent = 'Connection error. Please try again.';
           pinError.classList.remove('hidden');
-          pinInput.classList.add('border-red-500');
-          pinInput.value = '';
-          setTimeout(() => pinInput.classList.remove('border-red-500'), 1500);
         }
       });
 
       btnLogout.addEventListener('click', () => {
         sessionStorage.removeItem('kandan_admin_authenticated');
+        sessionStorage.removeItem('skv_sms_admin_token');
         pinScreen.classList.remove('hidden');
         pinInput.value = '';
         showToast('Logged out and locked', 'success');
