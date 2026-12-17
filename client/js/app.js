@@ -851,7 +851,7 @@
             <div class="pt-4 border-t border-neutral-800/80 flex items-center justify-end gap-2">
               <button 
                 type="button"
-                onclick="if(window.addToMobileCart){window.addToMobileCart('${menuEscape(item.id)}');}"
+                onclick="if(window.addToMobileCartById){window.addToMobileCartById('${menuEscape(item.id)}');}"
                 class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#E6C875] text-[#0A1612] font-bold text-xs uppercase tracking-wider shadow-md hover:scale-[1.02] transition-all cursor-pointer">
                 <span>+ Add to Order</span>
               </button>
@@ -2136,6 +2136,11 @@
       renderDishes();
     }
 
+    window.addToMobileCartById = function (dishId) {
+      const dish = currentMenuItems.find(function (d) { return d.id === dishId; });
+      if (dish) addToMobileCart(dish);
+    };
+
     function updateCartItemQty(dishId, delta) {
       if (!mobileCart[dishId]) return;
       mobileCart[dishId].qty += delta;
@@ -2145,6 +2150,11 @@
       updateCartUI();
       renderDishes();
     }
+
+    window.addToMobileCartById = function (dishId) {
+      const dish = currentMenuItems.find(function (d) { return d.id === dishId; });
+      if (dish) addToMobileCart(dish);
+    };
 
     function updateCartUI() {
       const items = Object.values(mobileCart);
@@ -2293,7 +2303,12 @@
       }
       updateCartUI();
       renderDishes();
-    };
+    }
+
+    window.addToMobileCartById = function (dishId) {
+      const dish = currentMenuItems.find(function (d) { return d.id === dishId; });
+      if (dish) addToMobileCart(dish);
+    };;
 
     // Show skeleton rows immediately while data loads from SheetDB
     function renderSkeletons(count = 6) {
