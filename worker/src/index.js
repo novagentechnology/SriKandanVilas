@@ -48,7 +48,7 @@ function jsonResponse(data, status = 200, corsHeaders = {}) {
 
 function isAuthorized(request, env) {
   const authHeader = request.headers.get('Authorization') || '';
-  const expectedToken = env.ADMIN_API_TOKEN || '';
+  const expectedToken = env.ADMIN_API_TOKEN || env.ADMIN_PASSWORD || '';
   if (!expectedToken || !authHeader.startsWith('Bearer ')) return false;
   const token = authHeader.slice(7).trim();
   return token.length > 0 && token === expectedToken;
