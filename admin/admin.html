@@ -2741,16 +2741,21 @@
               }
             }
             if (d1Sales.length > 0) {
-              billingRecentSales = d1Sales.map(s => ({
-                id: s.id,
-                time: (s.created_at || '').slice(11, 16) || '',
-                date: (s.created_at || '').slice(0, 10) || '',
-                customer: s.customer_name || 'Walk-in',
-                payMethod: s.order_type || 'Dine-In',
-                total: Number(s.total || 0),
-                items: (() => { try { return JSON.parse(s.items_json || '[]'); } catch { return []; } })(),
-                itemCount: (() => { try { return JSON.parse(s.items_json || '[]').reduce((a, b) => a + (b.qty || 1), 0); } catch { return 0; } })()
-              }));
+              billingRecentSales = d1Sales.map(s => {
+                const dt = s.created_at ? new Date(s.created_at) : new Date();
+                const validDt = !isNaN(dt.getTime()) ? dt : new Date();
+                return {
+                  id: s.id,
+                  time: validDt.toLocaleTimeString('en-LK', { hour: '2-digit', minute: '2-digit' }),
+                  date: validDt.toLocaleDateString('en-LK', { day: '2-digit', month: 'short', year: 'numeric' }),
+                  type: s.order_type || 'Dine-In',
+                  customer: s.customer_name || 'Walk-in',
+                  payMethod: s.order_type || 'Cash',
+                  total: Number(s.total || 0),
+                  items: (() => { try { return JSON.parse(s.items_json || '[]'); } catch { return []; } })(),
+                  itemCount: (() => { try { return JSON.parse(s.items_json || '[]').reduce((a, b) => a + (b.qty || 1), 0); } catch { return 0; } })()
+                };
+              });
               renderBillingSalesTable();
               updateBillingSalesStats();
             }
