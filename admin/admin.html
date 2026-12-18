@@ -1871,7 +1871,10 @@
             // POST new row
             const res = await fetch(API_URL, {
               method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
+              headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${sessionStorage.getItem('skv_sms_admin_token') || ''}`
+              },
               body: JSON.stringify({ data: [rowData] })
             });
             if (!res.ok) throw new Error('Failed to add row: HTTP ' + res.status);
