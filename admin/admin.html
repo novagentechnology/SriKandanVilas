@@ -546,9 +546,13 @@
             <p class="text-xs text-gray-400">All customer receipts printed from this terminal are logged here. You can reprint past bills anytime.</p>
           </div>
           
-          <div class="flex items-center gap-3">
+          <div class="flex flex-wrap items-center gap-3">
+            <div class="flex items-center gap-1.5">
+              <input type="date" id="sales-history-date" class="px-2.5 py-1.5 rounded-xl bg-[#14110E] border border-brand-border text-xs text-white focus:outline-none focus:border-brand-gold" title="Filter by Date">
+              <button type="button" id="btn-sales-all-dates" class="px-2.5 py-1.5 rounded-xl bg-[#14110E] border border-brand-border hover:border-brand-gold/50 text-xs font-semibold text-gray-300 hover:text-brand-gold transition-colors cursor-pointer">All</button>
+            </div>
             <div class="text-right">
-              <span class="text-[11px] text-gray-400 block">Today's Revenue</span>
+              <span id="stat-sales-date-label" class="text-[11px] text-gray-400 block">Today's Revenue</span>
               <span id="stat-sales-today-revenue" class="text-base font-bold font-mono text-emerald-400">LKR 0.00</span>
             </div>
             <div class="text-right border-l border-brand-border pl-3">
@@ -2592,12 +2596,21 @@
         updateBillingSalesStats();
       }
 
+      function getFilteredSalesByDate() {
+        const dateInput = document.getElementById('sales-history-date');
+        const val = dateInput ? dateInput.value : '';
+        if (!val) return billingRecentSales;
+        const target = new Date(val + 'T00:00:00').toLocaleDateString('en-LK', { day: '2-digit', month: 'short', year: 'numeric' });
+        return billingRecentSales.filter(b => b.date === target);
+      }
+
       function renderBillingSalesTable() {
-        if (!billingRecentSales.length) {
-          billingRecentSalesTbody.innerHTML = '<tr><td colspan="8" class="py-8 text-center text-xs text-gray-400">No bills recorded yet today. Print your first bill to see it here.</td></tr>';
+        const list = getFilteredSalesByDate();
+        if (!list.length) {
+          billingRecentSalesTbody.innerHTML = '<tr><td colspan="8" class="py-8 text-center text-xs text-gray-400">No bills recorded for this date.</td></tr>';
           return;
         }
-        billingRecentSalesTbody.innerHTML = billingRecentSales.map(b => `
+        billingRecentSalesTbody.innerHTML = list.map(b => `
           <tr class="hover:bg-white/[0.02]">
             <td class="py-2.5 px-3 font-bold text-brand-gold">${b.id}</td>
             <td class="py-2.5 px-3 text-gray-300">${b.time} &nbsp;<span class="text-gray-500">${b.date}</span></td>
@@ -2630,12 +2643,29 @@
       }
 
       function updateBillingSalesStats() {
-        const todayStr = new Date().toLocaleDateString('en-LK',{day:'2-digit',month:'short',year:'numeric'});
-        const todaySales = billingRecentSales.filter(b => b.date === todayStr);
-        const rev = todaySales.reduce((s,b) => s+b.total, 0);
+        const dateInput = document.getElementById('sales-history-date');
+        const labelEl = document.getElementById('stat-sales-date-label');
+        const val = dateInput ? dateInput.value : '';
+        const targetStr = val
+          ? new Date(val + 'T00:00:00').toLocaleDateString('en-LK', { day: '2-digit', month: 'short', year: 'numeric' })
+          : new Date().toLocaleDateString('en-LK', { day: '2-digit', month: 'short', year: 'numeric' });
+        if (labelEl) labelEl.textContent = val ? `${targetStr} Revenue` : "Today's Revenue";
+        const daySales = billingRecentSales.filter(b => b.date === targetStr);
+        const rev = daySales.reduce((s,b) => s+b.total, 0);
         statSalesTodayRevenue.textContent = 'LKR ' + rev.toLocaleString('en',{minimumFractionDigits:2});
-        statSalesTodayCount.textContent   = todaySales.length;
+        statSalesTodayCount.textContent   = daySales.length;
       }
+
+      document.getElementById('sales-history-date')?.addEventListener('change', () => {
+        renderBillingSalesTable();
+        updateBillingSalesStats();
+      });
+      document.getElementById('btn-sales-all-dates')?.addEventListener('click', () => {
+        const el = document.getElementById('sales-history-date');
+        if (el) el.value = '';
+        renderBillingSalesTable();
+        updateBillingSalesStats();
+      });
 
       // Print Bill button (opens preview ONLY; saves only when Print Receipt Now is clicked)
       document.getElementById('btn-print-bill').addEventListener('click', () => {
