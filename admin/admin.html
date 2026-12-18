@@ -1869,7 +1869,7 @@
         try {
           if (mode === 'add') {
             // POST new row
-            const res = await fetch(API_URL, {
+            const res = await fetch(API_BASE, {
               method: 'POST',
               headers: {
                 'Content-Type': 'application/json',
