@@ -2520,47 +2520,47 @@
           const lineTotal = price * item.qty;
           return `
             <tr>
-              <td style="padding:2px 0;max-width:140px;">${item.dish.name}</td>
-              <td style="text-align:center;padding:2px 4px;">${item.qty}</td>
-              <td style="text-align:right;padding:2px 0;">LKR ${price.toLocaleString()}</td>
-              <td style="text-align:right;padding:2px 0;">LKR ${lineTotal.toLocaleString()}</td>
+              <td style="padding:3px 0;max-width:140px;font-size:18px;font-weight:900;color:#000000;-webkit-text-stroke:0.3px #000000;">${item.dish.name}</td>
+              <td style="text-align:center;padding:3px 4px;font-size:17px;font-weight:800;color:#000000;-webkit-text-stroke:0.3px #000000;">${item.qty}</td>
+              <td style="text-align:right;padding:3px 0;font-size:17px;font-weight:800;color:#000000;-webkit-text-stroke:0.3px #000000;">LKR ${price.toLocaleString()}</td>
+              <td style="text-align:right;padding:3px 0;font-size:17px;font-weight:800;color:#000000;-webkit-text-stroke:0.3px #000000;">LKR ${lineTotal.toLocaleString()}</td>
             </tr>`;
         }).join('');
 
         return `
-          <div style="text-align:center;margin-bottom:6px;">
-            <p style="font-size:15px;font-weight:bold;letter-spacing:1px;">SRI KANDAN VILLAS</p>
-            <p style="font-size:10px;margin:1px 0;">ஸ்ரீ கந்தன் விலாஸ்</p>
-            <p style="font-size:9px;margin:1px 0;">532 Galle Rd, Katubedda, Moratuwa</p>
-            <p style="font-size:9px;margin:1px 0;">Tel: 077 512 4170 | 011 255 8920</p>
-            <p style="font-size:9px;margin:1px 0;">${dateStr} &nbsp; ${timeStr}</p>
+          <div style="text-align:center;margin-bottom:6px;color:#000000;-webkit-text-stroke:0.3px #000000;">
+            <p style="font-size:34px;font-weight:900;letter-spacing:1px;line-height:1.15;color:#000000;">SRI KANDAN VILLAS</p>
+            <p style="font-size:16px;font-weight:700;margin:2px 0;color:#000000;">ஸ்ரீ கந்தன் விலாஸ்</p>
+            <p style="font-size:14px;font-weight:700;margin:1px 0;color:#000000;">532 Galle Rd, Katubedda, Moratuwa</p>
+            <p style="font-size:14px;font-weight:700;margin:1px 0;color:#000000;">Tel: 077 512 4170 | 011 255 8920</p>
+            <p style="font-size:14px;font-weight:700;margin:1px 0;color:#000000;">${dateStr} &nbsp; ${timeStr}</p>
           </div>
-          <div style="border-top:1px dashed #666;border-bottom:1px dashed #666;padding:4px 0;margin-bottom:6px;font-size:9px;">
+          <div style="border-top:2px dashed #000;border-bottom:2px dashed #000;padding:5px 0;margin-bottom:6px;font-size:16px;font-weight:700;color:#000000;-webkit-text-stroke:0.3px #000000;">
             <div style="display:flex;justify-content:space-between;"><span>Bill No:</span><strong>${orderId}</strong></div>
             <div style="display:flex;justify-content:space-between;"><span>Type:</span><span>${orderType}</span></div>
             <div style="display:flex;justify-content:space-between;"><span>Table/Counter:</span><span>${table}</span></div>
             <div style="display:flex;justify-content:space-between;"><span>Customer:</span><span>${customer}</span></div>
             <div style="display:flex;justify-content:space-between;"><span>Payment:</span><span>${payMethod}</span></div>
           </div>
-          <table style="width:100%;font-size:9px;border-collapse:collapse;margin-bottom:4px;">
-            <thead><tr style="border-bottom:1px solid #aaa;">
-              <th style="text-align:left;padding:2px 0;">Item</th>
-              <th style="text-align:center;padding:2px 4px;">Qty</th>
-              <th style="text-align:right;padding:2px 0;">Unit</th>
-              <th style="text-align:right;padding:2px 0;">Total</th>
+          <table style="width:100%;border-collapse:collapse;margin-bottom:4px;color:#000000;">
+            <thead><tr style="border-bottom:2px solid #000;">
+              <th style="text-align:left;padding:3px 0;font-size:17px;font-weight:900;color:#000000;-webkit-text-stroke:0.3px #000000;">Item</th>
+              <th style="text-align:center;padding:3px 4px;font-size:17px;font-weight:900;color:#000000;-webkit-text-stroke:0.3px #000000;">Qty</th>
+              <th style="text-align:right;padding:3px 0;font-size:17px;font-weight:900;color:#000000;-webkit-text-stroke:0.3px #000000;">Unit</th>
+              <th style="text-align:right;padding:3px 0;font-size:17px;font-weight:900;color:#000000;-webkit-text-stroke:0.3px #000000;">Total</th>
             </tr></thead>
             <tbody>${itemRows}</tbody>
           </table>
-          <div style="border-top:1px dashed #666;padding-top:4px;font-size:9px;">
+          <div style="border-top:2px dashed #000;padding-top:5px;font-size:16px;font-weight:700;color:#000000;-webkit-text-stroke:0.3px #000000;">
             <div style="display:flex;justify-content:space-between;"><span>Subtotal:</span><span>LKR ${totals.subtotal.toLocaleString('en',{minimumFractionDigits:2})}</span></div>
-            ${totals.discount>0 ? `<div style="display:flex;justify-content:space-between;color:#1a7a1a;"><span>Discount (${billingAppliedOffer?.title||'Offer'}):</span><span>- LKR ${totals.discount.toLocaleString('en',{minimumFractionDigits:2})}</span></div>` : ''}
-            <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:bold;border-top:1px solid #333;margin-top:3px;padding-top:3px;"><span>GRAND TOTAL:</span><span>LKR ${totals.total.toLocaleString('en',{minimumFractionDigits:2})}</span></div>
+            ${totals.discount>0 ? `<div style="display:flex;justify-content:space-between;color:#000000;"><span>Discount (${billingAppliedOffer?.title||'Offer'}):</span><span>- LKR ${totals.discount.toLocaleString('en',{minimumFractionDigits:2})}</span></div>` : ''}
+            <div style="display:flex;justify-content:space-between;font-size:26px;font-weight:900;border-top:2px solid #000;margin-top:4px;padding-top:4px;color:#000000;-webkit-text-stroke:0.3px #000000;"><span>GRAND TOTAL:</span><span>LKR ${totals.total.toLocaleString('en',{minimumFractionDigits:2})}</span></div>
             ${billingCurrentPayMethod==='cash'&&parseFloat(billingCashTendered.value)>0 ? `
-              <div style="display:flex;justify-content:space-between;margin-top:2px;"><span>Cash Received:</span><span>LKR ${parseFloat(billingCashTendered.value).toLocaleString('en',{minimumFractionDigits:2})}</span></div>
+              <div style="display:flex;justify-content:space-between;margin-top:3px;"><span>Cash Received:</span><span>LKR ${parseFloat(billingCashTendered.value).toLocaleString('en',{minimumFractionDigits:2})}</span></div>
               <div style="display:flex;justify-content:space-between;"><span>Change:</span><span>LKR ${Math.max(0,parseFloat(billingCashTendered.value)-totals.total).toLocaleString('en',{minimumFractionDigits:2})}</span></div>
             ` : ''}
           </div>
-          <div style="text-align:center;margin-top:8px;font-size:8px;border-top:1px dashed #666;padding-top:6px;">
+          <div style="text-align:center;margin-top:8px;font-size:14px;font-weight:700;border-top:2px dashed #000;padding-top:6px;color:#000000;-webkit-text-stroke:0.3px #000000;">
             <p>Thank you for dining with us!</p>
             <p>நன்றி! மீண்டும் வருக!</p>
             <p style="margin-top:3px;">www.srikandanvillas.com</p>
