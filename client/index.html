@@ -506,24 +506,24 @@
         </div>
       </div>
 
-      <!-- MOBILE / PHONE MENU (< 768px): Online Food Ordering App UI Matching User Screenshot -->
-      <div class="block md:hidden bg-white text-[#111111] rounded-3xl p-4 sm:p-5 shadow-2xl font-sans overflow-hidden">
+      <!-- MOBILE / PHONE MENU (< 768px): Dark Emerald & Gold Theme Blending with Site -->
+      <div class="block md:hidden bg-[#0D2019]/95 text-white rounded-3xl p-3.5 sm:p-5 border border-[#D4AF37]/25 shadow-2xl font-sans overflow-hidden backdrop-blur-sm">
         
         <!-- Header: Search Bar & Partner Links -->
-        <div class="flex items-center justify-between pb-3 border-b border-gray-100 gap-2">
-          <div class="flex items-center gap-2.5">
-            <div class="w-8 h-8 rounded-full bg-[#10211B] border border-[#D4AF37] flex items-center justify-center text-[#E6C875] font-serif font-bold text-xs shadow-xs">
-              SK
+        <div class="flex items-center justify-between pb-3 border-b border-[#D4AF37]/15 gap-2">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-9 h-9 rounded-full bg-[#071510] border border-[#D4AF37]/70 flex items-center justify-center overflow-hidden shrink-0 shadow-xs">
+              <img src="images/logo.png" alt="Sri Kandan Villas Logo" class="w-full h-full object-cover" />
             </div>
-            <div>
-              <h3 class="font-sans font-bold text-[17px] text-gray-950 leading-tight tracking-tight">
+            <div class="min-w-0">
+              <h3 class="font-sans font-bold text-[16px] text-[#E6C875] leading-tight tracking-tight truncate">
                 Sri Kandan Villas
               </h3>
-              <p class="text-[11px] text-gray-500 font-medium flex items-center gap-1">
-                <span class="text-emerald-600 font-semibold">● Open Now</span>
-                <span>•</span>
+              <p class="text-[11px] text-gray-300 font-medium flex items-center gap-1 flex-wrap">
+                <span class="text-emerald-400 font-semibold">● Open Now</span>
+                <span class="text-gray-500">•</span>
                 <span>⭐ 4.9 (8)</span>
-                <span>•</span>
+                <span class="text-gray-500">•</span>
                 <span>Moratuwa</span>
               </p>
             </div>
@@ -532,7 +532,7 @@
           <button 
             type="button" 
             id="mobile-search-toggle-btn" 
-            class="w-9 h-9 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center text-gray-700 transition-colors cursor-pointer"
+            class="w-9 h-9 shrink-0 rounded-full bg-[#071510] border border-[#D4AF37]/30 hover:border-[#D4AF37] flex items-center justify-center text-[#E6C875] transition-colors cursor-pointer"
             aria-label="Search Menu">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
@@ -547,27 +547,27 @@
               type="text" 
               id="mobile-search-input" 
               placeholder="Search cheese kottu, dosas, curries..." 
-              class="w-full bg-gray-100 rounded-xl py-2.5 pl-10 pr-9 text-sm text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-black transition-all"
+              class="w-full bg-[#071510] border border-[#D4AF37]/25 rounded-xl py-2.5 pl-10 pr-9 text-sm text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#D4AF37]/60 transition-all"
             />
-            <svg class="w-4 h-4 absolute left-3.5 top-3 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg class="w-4 h-4 absolute left-3.5 top-3 text-[#D4AF37]/70" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
             </svg>
             <button 
               type="button" 
               id="mobile-search-clear-btn" 
-              class="hidden absolute right-3 top-2.5 text-gray-400 hover:text-gray-700 p-1 text-xs font-bold"
+              class="hidden absolute right-3 top-2.5 text-gray-400 hover:text-white p-1 text-xs font-bold"
               aria-label="Clear search">
               ✕
             </button>
           </div>
         </div>
 
-        <!-- Sticky Horizontal Category Tabs (Screenshot style: Menu icon + Underlined tabs) -->
-        <div class="sticky top-0 z-20 bg-white pt-2.5 pb-0 border-b border-gray-200 flex items-center gap-3 overflow-x-auto no-scrollbar scroll-smooth">
+        <!-- Sticky Horizontal Category Tabs -->
+        <div class="sticky top-0 z-20 bg-[#0D2019] pt-2.5 pb-0 border-b border-[#D4AF37]/20 flex items-center gap-3 overflow-x-auto no-scrollbar scroll-smooth">
           <button 
             type="button" 
             id="mobile-category-menu-btn" 
-            class="shrink-0 pb-2 text-gray-800 hover:text-black focus:outline-none cursor-pointer" 
+            class="shrink-0 pb-2 text-[#E6C875] hover:text-white focus:outline-none cursor-pointer" 
             aria-label="Category Menu">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6h16M4 12h16M4 18h7"/>
@@ -580,24 +580,24 @@
         </div>
 
         <!-- Active Category Title Heading -->
-        <div class="pt-4 pb-2 flex items-center justify-between">
-          <h2 id="mobile-category-heading" class="font-sans font-bold text-2xl text-gray-950 tracking-tight">
-            Cheese Kottu
+        <div class="pt-4 pb-2 flex items-center justify-between gap-2">
+          <h2 id="mobile-category-heading" class="font-sans font-bold text-xl text-[#E6C875] tracking-tight">
+            All Dishes
           </h2>
-          <span id="mobile-item-count-badge" class="text-xs text-gray-500 font-medium"></span>
+          <span id="mobile-item-count-badge" class="text-[11px] text-gray-300 bg-[#071510] border border-[#D4AF37]/20 px-2.5 py-0.5 rounded-full font-medium"></span>
         </div>
 
-        <!-- Food Item List Container (Screenshot style: Left text, Right square photo with + button) -->
-        <div id="mobile-food-list" class="divide-y divide-gray-100 max-h-[62vh] overflow-y-auto pr-1">
+        <!-- Food Item List Container -->
+        <div id="mobile-food-list" class="divide-y divide-white/10 max-h-[65vh] overflow-y-auto no-scrollbar">
           <!-- Food rows populated by renderMobileFoodList() -->
         </div>
 
         <!-- Empty search state -->
         <div id="mobile-empty-state" class="hidden text-center py-12 px-4 space-y-2">
           <span class="text-3xl">🔍</span>
-          <h3 class="font-bold text-gray-900 text-base">No dishes found</h3>
-          <p class="text-xs text-gray-500 max-w-xs mx-auto">Try searching for cheese kottu, dosa, idli, rice, or mutton curry.</p>
-          <button type="button" id="mobile-reset-search-btn" class="px-4 py-1.5 rounded-full bg-black text-white text-xs font-semibold cursor-pointer">
+          <h3 class="font-bold text-white text-base">No dishes found</h3>
+          <p class="text-xs text-gray-400 max-w-xs mx-auto">Try searching for cheese kottu, dosa, idli, rice, or mutton curry.</p>
+          <button type="button" id="mobile-reset-search-btn" class="px-4 py-1.5 rounded-full bg-[#D4AF37] text-[#071A14] text-xs font-bold cursor-pointer">
             View All Dishes
           </button>
         </div>

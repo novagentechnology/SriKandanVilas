@@ -2038,45 +2038,45 @@
         const itemQty = mobileCart[item.id] ? mobileCart[item.id].qty : 0;
 
         return `
-          <div class="mobile-food-row flex items-start justify-between gap-3 px-4 py-4 bg-white hover:bg-gray-50/50 transition-colors border-b border-gray-100" data-dish-id="${menuEscape(item.id)}">
+          <div class="mobile-food-row flex items-start justify-between gap-3 px-1 py-3.5 bg-transparent hover:bg-white/[0.03] transition-colors border-b border-white/10" data-dish-id="${menuEscape(item.id)}">
             
             <!-- Left Info Column -->
             <div class="flex-1 min-w-0 pr-1">
-              <h3 class="font-sans font-bold text-[15px] sm:text-base text-gray-950 leading-snug flex items-center gap-1.5 flex-wrap">
-                <span>${escapeHtml(item.name)}</span>${item.tamilName ? `<span class="text-xs">${escapeHtml(item.tamilName)}</span>` : ''}${item.portion ? `<span class="text-xs">${escapeHtml(item.portion)}</span>` : ''}
+              <h3 class="font-sans font-bold text-[15px] sm:text-base text-white leading-snug flex items-center gap-1.5 flex-wrap">
+                <span>${escapeHtml(item.name)}</span>${item.tamilName ? `<span class="text-xs text-gray-300 font-medium">${escapeHtml(item.tamilName)}</span>` : ''}${item.portion ? `<span class="text-[11px] text-gray-400 font-normal">• ${escapeHtml(item.portion)}</span>` : ''}
                 ${item.emoji ? `<span>${item.emoji}</span>` : ''}
               </h3>
               
-              <div class="flex items-center gap-2 text-xs text-gray-600 mt-1 font-medium flex-wrap">
-                <span class="font-bold text-gray-950">${escapeHtml(item.priceFormatted)}</span>
+              <div class="flex items-center gap-2 text-xs text-gray-300 mt-1 font-medium flex-wrap">
+                <span class="font-bold text-[#E6C875]">${escapeHtml(item.priceFormatted)}</span>
                 ${item.rating ? `
-                  <span class="text-gray-400">•</span>
-                  <span class="text-amber-700 flex items-center gap-0.5">👍 ${escapeHtml(item.rating)}</span>
+                  <span class="text-gray-500">•</span>
+                  <span class="text-amber-300 flex items-center gap-0.5">👍 ${escapeHtml(item.rating)}</span>
                 ` : ''}
               </div>
 
               ${item.description ? `
-                <p class="text-xs text-gray-500 line-clamp-2 mt-1 leading-relaxed font-normal">
+                <p class="text-xs text-gray-400 line-clamp-2 mt-1 leading-relaxed font-normal">
                   ${escapeHtml(item.description)}
                 </p>
               ` : ''}
 
               <div class="flex items-center gap-1.5 mt-2 flex-wrap">
                 ${item.dietTag ? `
-                  <span class="text-[10px] text-gray-600 bg-gray-100 font-medium px-2 py-0.5 rounded-full">
+                  <span class="text-[10px] text-gray-200 bg-white/10 border border-white/10 font-medium px-2 py-0.5 rounded-full">
                     ${escapeHtml(item.dietTag)}
                   </span>
                 ` : (item.isVeg ? `
-                  <span class="text-[10px] text-emerald-800 bg-emerald-50 font-medium px-2 py-0.5 rounded-full">
+                  <span class="text-[10px] text-emerald-300 bg-emerald-950/70 border border-emerald-500/30 font-medium px-2 py-0.5 rounded-full">
                     Pure Veg 🥬
                   </span>
                 ` : `
-                  <span class="text-[10px] text-amber-900 bg-amber-50 font-medium px-2 py-0.5 rounded-full">
+                  <span class="text-[10px] text-amber-300 bg-amber-950/70 border border-amber-500/30 font-medium px-2 py-0.5 rounded-full">
                     Non-Veg 🍗
                   </span>
                 `)}
                 ${itemQty > 0 ? `
-                  <span class="text-[10px] font-bold text-black bg-amber-200 px-2 py-0.5 rounded-full">
+                  <span class="text-[10px] font-bold text-[#071A14] bg-[#E6C875] px-2 py-0.5 rounded-full">
                     ✓ In Cart (${itemQty})
                   </span>
                 ` : ''}
@@ -2090,7 +2090,7 @@
                   src="${escapeHtml(item.image)}" 
                   alt="${escapeHtml(item.name)}" 
                   loading="lazy" onerror="this.onerror=null;this.src='images/menu-placeholder.svg'"
-                  class="w-24 h-24 rounded-2xl object-cover bg-gray-100 border border-gray-100 shadow-xs"
+                  class="w-24 h-24 rounded-2xl object-cover bg-[#071510] border border-[#D4AF37]/25 shadow-md"
                 />
               ` : ''}
               
@@ -2098,7 +2098,7 @@
               <button 
                 type="button" 
                 data-add-id="${menuEscape(item.id)}"
-                class="mobile-add-btn ${hasImage ? 'absolute -bottom-1 -right-1' : ''} w-9 h-9 rounded-full bg-white text-gray-950 border border-gray-200 shadow-md flex items-center justify-center font-bold text-xl hover:scale-110 active:scale-95 transition-all cursor-pointer"
+                class="mobile-add-btn ${hasImage ? 'absolute -bottom-1 -right-1' : ''} w-9 h-9 rounded-full bg-[#D4AF37] text-[#071A14] border border-[#E6C875]/70 shadow-lg flex items-center justify-center font-bold text-xl hover:bg-[#E6C875] hover:scale-110 active:scale-95 transition-all cursor-pointer"
                 aria-label="Add ${escapeHtml(item.name)} to cart">
                 +
               </button>
