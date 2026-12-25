@@ -552,13 +552,14 @@
             <h3 class="font-cinzel text-base font-bold text-white flex items-center gap-2">
               <span>📊 Today's Bills &amp; Sales Register</span>
             </h3>
-            <p class="text-xs text-gray-400">All customer receipts printed from this terminal are logged here. You can reprint past bills anytime.</p>
+            <p class="text-xs text-gray-400">Rolling 3-month bill history synced across all devices. Filter by date or search any past bill to reprint.</p>
           </div>
           
           <div class="flex flex-wrap items-center gap-3">
-            <div class="flex items-center gap-1.5">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <input type="text" id="sales-history-search" placeholder="Search bill, customer, item..." class="w-44 px-2.5 py-1.5 rounded-xl bg-[#14110E] border border-brand-border text-xs text-white placeholder-gray-500 focus:outline-none focus:border-brand-gold" title="Search Bills">
               <input type="date" id="sales-history-date" class="px-2.5 py-1.5 rounded-xl bg-[#14110E] border border-brand-border text-xs text-white focus:outline-none focus:border-brand-gold" title="Filter by Date">
-              <button type="button" id="btn-sales-all-dates" class="px-2.5 py-1.5 rounded-xl bg-[#14110E] border border-brand-border hover:border-brand-gold/50 text-xs font-semibold text-gray-300 hover:text-brand-gold transition-colors cursor-pointer">All</button>
+              <button type="button" id="btn-sales-all-dates" class="px-2.5 py-1.5 rounded-xl bg-[#14110E] border border-brand-border hover:border-brand-gold/50 text-xs font-semibold text-gray-300 hover:text-brand-gold transition-colors cursor-pointer">All (3M)</button>
             </div>
             <div class="text-right">
               <span id="stat-sales-date-label" class="text-[11px] text-gray-400 block">Today's Revenue</span>
@@ -2568,10 +2569,12 @@
       }
 
       function saveBillToRegister(totals) {
+        const nowIso = new Date().toISOString();
         const bill = {
           id: billingDisplayOrderId.textContent,
           time: new Date().toLocaleTimeString('en-LK',{hour:'2-digit',minute:'2-digit'}),
           date: new Date().toLocaleDateString('en-LK',{day:'2-digit',month:'short',year:'numeric'}),
+          createdAt: nowIso,
           table: getBillingTable(),
           orderType: billingCurrentOrderType,
           customer: billingCustomerPhone.value.trim() || '—',
@@ -2581,7 +2584,12 @@
           items: billingCart.map(i=>({name:i.dish.name, qty:i.qty, price:Number(i.dish.price)||0}))
         };
         billingRecentSales.unshift(bill);
-        if (billingRecentSales.length > 50) billingRecentSales = billingRecentSales.slice(0,50);
+        // Rolling 3-month retention (no 50-bill cap; keep last 3 months in local cache)
+        const cutoffMs = getThreeMonthCutoffMs();
+        billingRecentSales = billingRecentSales.filter(b => {
+          const ts = getBillTimestamp(b);
+          return ts === 0 || ts >= cutoffMs;
+        });
         try { localStorage.setItem('skv_billing_sales', JSON.stringify(billingRecentSales)); } catch(_){}
         try {
           const tok = sessionStorage.getItem('skv_sms_admin_token') || '';
@@ -2592,11 +2600,11 @@
               body: JSON.stringify({
                 id: bill.id,
                 bill_no: bill.id,
-                order_type: bill.payMethod || 'Dine-In',
+                order_type: bill.table || bill.orderType || 'Dine-In',
                 customer_name: bill.customer || '',
                 items_json: JSON.stringify(bill.items || []),
                 total: Number(bill.total || 0),
-                created_at: new Date().toISOString()
+                created_at: nowIso
               })
             }).catch(() => {});
           }
@@ -2605,12 +2613,44 @@
         updateBillingSalesStats();
       }
 
+      function getThreeMonthCutoffMs() {
+        const d = new Date();
+        return new Date(d.getFullYear(), d.getMonth() - 3, d.getDate()).getTime();
+      }
+
+      function getBillTimestamp(bill) {
+        if (bill.createdAt) {
+          const t = new Date(bill.createdAt).getTime();
+          if (!isNaN(t)) return t;
+        }
+        if (bill.date) {
+          const t = new Date(bill.date).getTime();
+          if (!isNaN(t)) return t;
+        }
+        return 0;
+      }
+
       function getFilteredSalesByDate() {
         const dateInput = document.getElementById('sales-history-date');
+        const searchInput = document.getElementById('sales-history-search');
         const val = dateInput ? dateInput.value : '';
-        if (!val) return billingRecentSales;
-        const target = new Date(val + 'T00:00:00').toLocaleDateString('en-LK', { day: '2-digit', month: 'short', year: 'numeric' });
-        return billingRecentSales.filter(b => b.date === target);
+        const q = (searchInput ? searchInput.value : '').trim().toLowerCase();
+        const cutoffMs = getThreeMonthCutoffMs();
+
+        return billingRecentSales.filter(b => {
+          const ts = getBillTimestamp(b);
+          if (ts > 0 && ts < cutoffMs) return false;
+          if (val) {
+            const target = new Date(val + 'T00:00:00').toLocaleDateString('en-LK', { day: '2-digit', month: 'short', year: 'numeric' });
+            if (b.date !== target) return false;
+          }
+          if (q) {
+            const itemsText = Array.isArray(b.items) ? b.items.map(i => i.name || '').join(' ') : '';
+            const hay = `${b.id || ''} ${b.customer || ''} ${b.table || ''} ${b.payMethod || ''} ${itemsText}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
       }
 
       function renderBillingSalesTable() {
@@ -2665,13 +2705,19 @@
         statSalesTodayCount.textContent   = daySales.length;
       }
 
+      document.getElementById('sales-history-search')?.addEventListener('input', () => {
+        renderBillingSalesTable();
+        updateBillingSalesStats();
+      });
       document.getElementById('sales-history-date')?.addEventListener('change', () => {
         renderBillingSalesTable();
         updateBillingSalesStats();
       });
       document.getElementById('btn-sales-all-dates')?.addEventListener('click', () => {
         const el = document.getElementById('sales-history-date');
+        const searchEl = document.getElementById('sales-history-search');
         if (el) el.value = '';
+        if (searchEl) searchEl.value = '';
         renderBillingSalesTable();
         updateBillingSalesStats();
       });
@@ -2785,8 +2831,10 @@
                 const validDt = !isNaN(dt.getTime()) ? dt : new Date();
                 return {
                   id: s.id,
+                  createdAt: validDt.toISOString(),
                   time: validDt.toLocaleTimeString('en-LK', { hour: '2-digit', minute: '2-digit' }),
                   date: validDt.toLocaleDateString('en-LK', { day: '2-digit', month: 'short', year: 'numeric' }),
+                  table: s.order_type || 'Dine-In',
                   type: s.order_type || 'Dine-In',
                   customer: s.customer_name || 'Walk-in',
                   payMethod: s.order_type || 'Cash',
@@ -2795,6 +2843,7 @@
                   itemCount: (() => { try { return JSON.parse(s.items_json || '[]').reduce((a, b) => a + (b.qty || 1), 0); } catch { return 0; } })()
                 };
               });
+              try { localStorage.setItem('skv_billing_sales', JSON.stringify(billingRecentSales)); } catch(_){}
               renderBillingSalesTable();
               updateBillingSalesStats();
             }
