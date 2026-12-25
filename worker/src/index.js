@@ -559,13 +559,26 @@ export default {
         return jsonResponse({ error: 'Database is not configured.' }, 503, corsHeaders);
       }
       if (path === '/api/menu' && request.method === 'POST') {
-        const body = await request.json().catch(() => ({}));
-        if (!body.name || !body.category) {
-          return jsonResponse({ error: 'name and category are required' }, 400, corsHeaders);
+        try {
+          const raw = await request.json().catch(() => ({}));
+          const body = Array.isArray(raw.data) && raw.data[0] ? raw.data[0] : raw;
+          if (!body.name || !body.category) {
+            return jsonResponse({ error: 'name and category are required' }, 400, corsHeaders);
+          }
+          let menuId = body.id ? String(body.id).trim() : '';
+          if (menuId && env.DB) {
+            const existing = await env.DB.prepare('SELECT id FROM menu WHERE id = ?').bind(menuId).first();
+            if (existing) menuId = '';
+          }
+          if (!menuId) {
+            menuId = `MENU_${Date.now()}_${crypto.randomUUID().slice(0, 6)}`;
+          }
+          const item = { ...body, id: menuId };
+          await sheetDb.appendRow('menu', item);
+          return jsonResponse({ ok: true, item }, 201, corsHeaders);
+        } catch (err) {
+          return jsonResponse({ error: err.message || 'Failed to add menu item' }, 500, corsHeaders);
         }
-        const item = { id: body.id || generateId('MENU'), ...body };
-        await sheetDb.appendRow('menu', item);
-        return jsonResponse({ ok: true, item }, 201, corsHeaders);
       }
       const menuId = decodeURIComponent(path.slice('/api/menu/'.length));
       if (request.method === 'PATCH') {
@@ -880,8 +893,37 @@ export default {
       }
 
       if (path === '/api/pos/sales' && request.method === 'GET') {
-        const { results } = await env.DB.prepare('SELECT * FROM pos_sales ORDER BY created_at DESC LIMIT 200').all();
-        return jsonResponse({ sales: results || [] }, 200, corsHeaders);
+        // Rolling 3-month retention window (non-destructive: older D1 rows are preserved)
+        const now = new Date();
+        const defaultCutoff = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - 3, now.getUTCDate()));
+        const fromParam = url.searchParams.get('from');
+        const toParam = url.searchParams.get('to');
+        const daysParam = url.searchParams.get('days');
+
+        let cutoffIso = defaultCutoff.toISOString();
+        if (daysParam) {
+          const days = Math.min(Math.max(parseInt(daysParam, 10) || 90, 1), 366);
+          cutoffIso = new Date(now.getTime() - days * 86400000).toISOString();
+        } else if (fromParam && /^\d{4}-\d{2}-\d{2}$/.test(fromParam)) {
+          cutoffIso = `${fromParam}T00:00:00.000Z`;
+        }
+
+        let query = 'SELECT * FROM pos_sales WHERE created_at >= ?';
+        const params = [cutoffIso];
+        if (toParam && /^\d{4}-\d{2}-\d{2}$/.test(toParam)) {
+          query += ' AND created_at <= ?';
+          params.push(`${toParam}T23:59:59.999Z`);
+        }
+        query += ' ORDER BY created_at DESC LIMIT 10000';
+
+        const { results } = await env.DB.prepare(query).bind(...params).all();
+        const sales = results || [];
+        return jsonResponse({
+          sales,
+          retentionMonths: 3,
+          cutoffDate: cutoffIso.slice(0, 10),
+          total: sales.length
+        }, 200, corsHeaders);
       }
       if (path === '/api/pos/sales' && request.method === 'POST') {
         const b = await request.json().catch(() => ({}));
